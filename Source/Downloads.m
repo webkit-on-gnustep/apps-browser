@@ -290,6 +290,29 @@ static NSTextField *rowLabel(NSRect f, NSFont *font)
         [[NSWorkspace sharedWorkspace] openFile:_item->path];
 }
 
+/* Where a file came from is worth keeping once the page is gone. */
+- (NSMenu *)menuForEvent:(NSEvent *)e
+{
+    NSMenu *m;
+
+    (void)e;
+    if (![_item->url length]) {
+        return nil;
+    }
+    m = [[[NSMenu alloc] initWithTitle:@""] autorelease];
+    [[m addItemWithTitle:@"Copy Link" action:@selector(copyLink:) keyEquivalent:@""] setTarget:self];
+    return m;
+}
+
+- (void)copyLink:(id)sender
+{
+    NSPasteboard *pb = [NSPasteboard generalPasteboard];
+
+    (void)sender;
+    [pb declareTypes:[NSArray arrayWithObject:NSStringPboardType] owner:nil];
+    [pb setString:_item->url forType:NSStringPboardType];
+}
+
 - (void)drawRect:(NSRect)r
 {
     (void)r;
