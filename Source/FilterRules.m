@@ -970,9 +970,20 @@ static NSString *FRDigest(NSData *data)
     NSCharacterSet *space = [NSCharacterSet whitespaceCharacterSet];
     NSEnumerator *e = [lines objectEnumerator];
     NSString *line;
+    NSUInteger count = 0;
+    NSAutoreleasePool *pool = [NSAutoreleasePool new];
 
     while ((line = [e nextObject])) {
-        BOOL on = [[active lastObject] boolValue];
+        BOOL on;
+
+        /* A list has hundreds of thousands of lines and every one makes
+         * thousands of temporary strings; kept until the end they grow
+         * to gigabytes. */
+        if (++count % 500 == 0) {
+            [pool release];
+            pool = [NSAutoreleasePool new];
+        }
+        on = [[active lastObject] boolValue];
 
         line = [line stringByTrimmingCharactersInSet:space];
         if ([line hasPrefix:@"!#if "]) {
@@ -998,6 +1009,7 @@ static NSString *FRDigest(NSData *data)
             [self _addLine:line];
         }
     }
+    [pool release];
 }
 
 - (NSArray *)networkRules
