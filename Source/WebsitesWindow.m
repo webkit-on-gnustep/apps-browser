@@ -10,6 +10,7 @@
 #import "CookieList.h"
 #import "AppearanceMetrics.h"
 #import "SheetControls.h"
+#import "Localized.h"
 #import <WebKit/WebKit.h>
 
 static NSString *const kForget = @"Forget";
@@ -24,13 +25,13 @@ static NSString *kindsText(WebDataTypes types)
     NSMutableArray *kinds = [NSMutableArray array];
 
     if (types & WebDataTypeCookies) {
-        [kinds addObject:@"Cookies"];
+        [kinds addObject:LZString(@"Cookies")];
     }
     if (types & WebDataTypeStorage) {
-        [kinds addObject:@"Storage"];
+        [kinds addObject:LZString(@"Storage")];
     }
     if (types & WebDataTypeCache) {
-        [kinds addObject:@"Cache"];
+        [kinds addObject:LZString(@"Cache")];
     }
     return [kinds componentsJoinedByString:@", "];
 }
@@ -56,9 +57,9 @@ static NSString *sizeText(unsigned long long bytes)
         return @"";
     }
     if (bytes < 1024 * 1024) {
-        return [NSString stringWithFormat:@"%llu KB", (bytes + 1023) / 1024];
+        return [NSString stringWithFormat:LZString(@"%llu KB"), (bytes + 1023) / 1024];
     }
-    return [NSString stringWithFormat:@"%.1f MB", bytes / (1024.0 * 1024.0)];
+    return [NSString stringWithFormat:LZString(@"%.1f MB"), bytes / (1024.0 * 1024.0)];
 }
 
 @implementation SDWebsites
@@ -101,13 +102,13 @@ static NSString *sizeText(unsigned long long bytes)
                                           styleMask:NSTitledWindowMask | NSClosableWindowMask
                                                   | NSMiniaturizableWindowMask | NSResizableWindowMask
                                             backing:NSBackingStoreBuffered defer:YES];
-    [_window setTitle:@"Cookies and Website Data"];
+    [_window setTitle:LZString(@"Cookies and Website Data")];
     [_window setReleasedWhenClosed:NO];
     /* Narrower, the introduction no longer fits beside the search field. */
     [_window setMinSize:NSMakeSize(860, 400)];
 
-    remove = [self _button:@"Remove Data" action:@selector(removeSelected:) x:m];
-    [self _button:@"Remove All Data…" action:@selector(removeAll:)
+    remove = [self _button:LZString(@"Remove Data") action:@selector(removeSelected:) x:m];
+    [self _button:LZString(@"Remove All Data…") action:@selector(removeAll:)
                 x:NSMaxX([remove frame]) + METRICS_BUTTON_HORIZ_INTERSPACE];
 
     y = METRICS_CONTENT_BOTTOM_MARGIN + METRICS_BUTTON_HEIGHT + METRICS_BUTTON_VERT_INTERSPACE;
@@ -121,7 +122,7 @@ static NSString *sizeText(unsigned long long bytes)
     [_heading setBezeled:NO];
     [_heading setBordered:NO];
     [_heading setDrawsBackground:NO];
-    [_heading setStringValue:@"Choose a site to see its cookies."];
+    [_heading setStringValue:LZString(@"Choose a site to see its cookies.")];
     [_heading setAutoresizingMask:NSViewWidthSizable | NSViewMaxYMargin];
     [[_window contentView] addSubview:_heading];
     y += 18 + METRICS_BUTTON_VERT_INTERSPACE;
@@ -129,7 +130,7 @@ static NSString *sizeText(unsigned long long bytes)
     top = h - METRICS_CONTENT_TOP_MARGIN - METRICS_TEXT_INPUT_FIELD_HEIGHT;
     _search = [[NSSearchField alloc] initWithFrame:
         NSMakeRect(w - m - 200, top, 200, METRICS_TEXT_INPUT_FIELD_HEIGHT)];
-    [[_search cell] setPlaceholderString:@"Search"];
+    [[_search cell] setPlaceholderString:LZString(@"Search")];
     [_search setTarget:self];
     [_search setAction:@selector(search:)];
     [_search setAutoresizingMask:NSViewMinXMargin | NSViewMinYMargin];
@@ -141,7 +142,7 @@ static NSString *sizeText(unsigned long long bytes)
     [intro setBezeled:NO];
     [intro setBordered:NO];
     [intro setDrawsBackground:NO];
-    [intro setStringValue:@"What sites keep on this computer, and what they may use:"];
+    [intro setStringValue:LZString(@"What sites keep on this computer, and what they may use:")];
     [intro setAutoresizingMask:NSViewWidthSizable | NSViewMinYMargin];
     [[_window contentView] addSubview:intro];
 
@@ -151,16 +152,16 @@ static NSString *sizeText(unsigned long long bytes)
     [scroll setBorderType:NSBezelBorder];
     [scroll setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
     _sites = [[NSTableView alloc] initWithFrame:[[scroll contentView] bounds]];
-    forget = [self _column:kForget title:@"Forget when I leave" width:130];
+    forget = [self _column:kForget title:LZString(@"Forget when I leave") width:130];
     box = [[[NSButtonCell alloc] init] autorelease];
     [box setButtonType:NSSwitchButton];
     [box setTitle:@""];
     [forget setDataCell:box];
     [forget setEditable:YES];
-    [self _column:kSite title:@"Site" width:inner - 130 - 150 - 180 - 90 - 30];
-    [self _column:kKinds title:@"Keeps" width:150];
-    [self _column:kPermissions title:@"Permissions" width:180];
-    [self _column:kSize title:@"Size" width:90];
+    [self _column:kSite title:LZString(@"Site") width:inner - 130 - 150 - 180 - 90 - 30];
+    [self _column:kKinds title:LZString(@"Keeps") width:150];
+    [self _column:kPermissions title:LZString(@"Permissions") width:180];
+    [self _column:kSize title:LZString(@"Size") width:90];
     [_sites setDataSource:(id)self];
     [_sites setDelegate:(id)self];
     [_sites setAllowsMultipleSelection:YES];
@@ -279,11 +280,11 @@ static NSString *sizeText(unsigned long long bytes)
     NSAlert *alert = [[[NSAlert alloc] init] autorelease];
 
     (void)sender;
-    [alert setMessageText:@"Remove the data of all websites?"];
-    [alert setInformativeText:@"You will be signed out of every site, kept cookies included. "
-                              @"Bookmarks, history and downloads stay."];
-    [alert addButtonWithTitle:@"Cancel"];
-    [alert addButtonWithTitle:@"Remove All Data"];
+    [alert setMessageText:LZString(@"Remove the data of all websites?")];
+    [alert setInformativeText:LZString(@"You will be signed out of every site, kept cookies included. "
+                                       @"Bookmarks, history and downloads stay.")];
+    [alert addButtonWithTitle:LZString(@"Cancel")];
+    [alert addButtonWithTitle:LZString(@"Remove All Data")];
     [alert beginSheetModalForWindow:_window modalDelegate:self
                      didEndSelector:@selector(removeAllDidEnd:returnCode:contextInfo:)
                         contextInfo:NULL];
@@ -351,11 +352,11 @@ static NSString *sizeText(unsigned long long bytes)
 
     (void)n;
     if ([sites count] == 1) {
-        [_heading setStringValue:[NSString stringWithFormat:@"Cookies of %@:",
+        [_heading setStringValue:[NSString stringWithFormat:LZString(@"Cookies of %@:"),
                                      [sites objectAtIndex:0]]];
         [_cookies showSite:[sites objectAtIndex:0]];
     } else {
-        [_heading setStringValue:@"Choose a site to see its cookies."];
+        [_heading setStringValue:LZString(@"Choose a site to see its cookies.")];
         [_cookies showSite:nil];
     }
 }

@@ -16,6 +16,7 @@
 #import "ContentBlocking.h"
 #import "SiteData.h"
 #import "WebsitesWindow.h"
+#import "Localized.h"
 
 @interface AppDelegate : NSObject
 { NSString *_startURL; BOOL _headless; NSString *_shotPath; }
@@ -39,55 +40,55 @@ static void addAppMenu(NSMenu *menu, NSString *name)
 {
     NSMenu *app = addSubmenu(menu, name);
 
-    [app addItemWithTitle:[NSString stringWithFormat:@"About %@", name]
+    [app addItemWithTitle:[NSString stringWithFormat:LZString(@"About %@"), name]
                    action:@selector(orderFrontStandardAboutPanel:) keyEquivalent:@""];
     [app addItem:[NSMenuItem separatorItem]];
-    [app addItemWithTitle:[NSString stringWithFormat:@"Hide %@", name]
+    [app addItemWithTitle:[NSString stringWithFormat:LZString(@"Hide %@"), name]
                    action:@selector(hide:) keyEquivalent:@"h"];
-    [app addItemWithTitle:@"Hide Others" action:@selector(hideOtherApplications:) keyEquivalent:@""];
-    [app addItemWithTitle:@"Show All" action:@selector(unhideAllApplications:) keyEquivalent:@""];
+    [app addItemWithTitle:LZString(@"Hide Others") action:@selector(hideOtherApplications:) keyEquivalent:@""];
+    [app addItemWithTitle:LZString(@"Show All") action:@selector(unhideAllApplications:) keyEquivalent:@""];
     [app addItem:[NSMenuItem separatorItem]];
-    [app addItemWithTitle:[NSString stringWithFormat:@"Quit %@", name]
+    [app addItemWithTitle:[NSString stringWithFormat:LZString(@"Quit %@"), name]
                    action:@selector(terminate:) keyEquivalent:@"q"];
 }
 
 /* After About, where every application has it; a web app has none. */
 static void addPreferencesItem(NSMenu *app)
 {
-    [app insertItemWithTitle:@"Preferences\u2026" action:@selector(showPreferences:)
+    [app insertItemWithTitle:LZString(@"Preferences…") action:@selector(showPreferences:)
                keyEquivalent:@"," atIndex:1];
     /* Next to the settings, where people look for what sites keep. */
-    [app insertItemWithTitle:@"Cookies and Website Data" action:@selector(showWebsites:)
+    [app insertItemWithTitle:LZString(@"Cookies and Website Data") action:@selector(showWebsites:)
                keyEquivalent:@"" atIndex:2];
     [app insertItem:[NSMenuItem separatorItem] atIndex:1];
 }
 
 static void addEditMenu(NSMenu *menu)
 {
-    NSMenu *edit = addSubmenu(menu, @"Edit");
+    NSMenu *edit = addSubmenu(menu, LZString(@"Edit"));
 
-    [edit addItemWithTitle:@"Cut"       action:@selector(cut:)       keyEquivalent:@"x"];
-    [edit addItemWithTitle:@"Copy"      action:@selector(copy:)      keyEquivalent:@"c"];
-    [edit addItemWithTitle:@"Paste"     action:@selector(paste:)     keyEquivalent:@"v"];
-    [edit addItemWithTitle:@"Select All" action:@selector(selectAll:) keyEquivalent:@"a"];
+    [edit addItemWithTitle:LZString(@"Cut")       action:@selector(cut:)       keyEquivalent:@"x"];
+    [edit addItemWithTitle:LZString(@"Copy")      action:@selector(copy:)      keyEquivalent:@"c"];
+    [edit addItemWithTitle:LZString(@"Paste")     action:@selector(paste:)     keyEquivalent:@"v"];
+    [edit addItemWithTitle:LZString(@"Select All") action:@selector(selectAll:) keyEquivalent:@"a"];
 }
 
 /* Where Chrome has it, so the shortcut people know works here too. */
 static void addDeveloperMenu(NSMenu *view)
 {
-    NSMenu *developer = addSubmenu(view, @"Developer");
-    NSMenuItem *tools = (NSMenuItem *)[developer addItemWithTitle:@"Developer Tools"
+    NSMenu *developer = addSubmenu(view, LZString(@"Developer"));
+    NSMenuItem *tools = (NSMenuItem *)[developer addItemWithTitle:LZString(@"Developer Tools")
                                                            action:@selector(showDeveloperTools:)
                                                     keyEquivalent:@"i"];
 
     [tools setKeyEquivalentModifierMask:NSCommandKeyMask | NSAlternateKeyMask];
-    tools = (NSMenuItem *)[developer addItemWithTitle:@"View Source"
+    tools = (NSMenuItem *)[developer addItemWithTitle:LZString(@"View Source")
                                                action:@selector(viewSource:) keyEquivalent:@"u"];
     [tools setKeyEquivalentModifierMask:NSCommandKeyMask | NSAlternateKeyMask];
     [developer addItem:[NSMenuItem separatorItem]];
-    [[developer addItemWithTitle:@"Web MIDI Test Page" action:@selector(openTestPage:)
+    [[developer addItemWithTitle:LZString(@"Web MIDI Test Page") action:@selector(openTestPage:)
                    keyEquivalent:@""] setRepresentedObject:@"WebMIDITest"];
-    [[developer addItemWithTitle:@"Web Serial Test Page" action:@selector(openTestPage:)
+    [[developer addItemWithTitle:LZString(@"Web Serial Test Page") action:@selector(openTestPage:)
                    keyEquivalent:@""] setRepresentedObject:@"WebSerialTest"];
 }
 
@@ -95,7 +96,7 @@ static void addDeveloperMenu(NSMenu *view)
    (BrowserWindowController.m); a menu item has room for one shortcut. */
 static void addFullScreenItem(NSMenu *view)
 {
-    NSMenuItem *item = (NSMenuItem *)[view addItemWithTitle:@"Enter Full Screen"
+    NSMenuItem *item = (NSMenuItem *)[view addItemWithTitle:LZString(@"Enter Full Screen")
                                                      action:@selector(toggleFullScreen:)
                                               keyEquivalent:@"F"];
 
@@ -104,29 +105,29 @@ static void addFullScreenItem(NSMenu *view)
 
 static NSMenu *buildMenu(void)
 {
-    NSMenu *menu = [[NSMenu alloc] initWithTitle:@"Browser"];
+    NSMenu *menu = [[NSMenu alloc] initWithTitle:LZString(@"Browser")];
     NSMenu *file, *view;
 
-    addAppMenu(menu, @"Browser");
+    addAppMenu(menu, LZString(@"Browser"));
     addPreferencesItem([[menu itemAtIndex:0] submenu]);
-    file = addSubmenu(menu, @"File");
-    [file addItemWithTitle:@"New Window" action:@selector(newWindow:) keyEquivalent:@"n"];
-    [file addItemWithTitle:@"New Private Window" action:@selector(newPrivateWindow:)
+    file = addSubmenu(menu, LZString(@"File"));
+    [file addItemWithTitle:LZString(@"New Window") action:@selector(newWindow:) keyEquivalent:@"n"];
+    [file addItemWithTitle:LZString(@"New Private Window") action:@selector(newPrivateWindow:)
              keyEquivalent:@"N"];
-    [file addItemWithTitle:@"New Tab"    action:@selector(newTab:)    keyEquivalent:@"t"];
-    [file addItemWithTitle:@"Open Location\u2026" action:@selector(focusURLField:) keyEquivalent:@"l"];
+    [file addItemWithTitle:LZString(@"New Tab")    action:@selector(newTab:)    keyEquivalent:@"t"];
+    [file addItemWithTitle:LZString(@"Open Location…") action:@selector(focusURLField:) keyEquivalent:@"l"];
     [file addItem:[NSMenuItem separatorItem]];
-    [file addItemWithTitle:@"Close Tab"  action:@selector(closeTab:)  keyEquivalent:@"w"];
+    [file addItemWithTitle:LZString(@"Close Tab")  action:@selector(closeTab:)  keyEquivalent:@"w"];
     [file addItem:[NSMenuItem separatorItem]];
-    [file addItemWithTitle:@"Add to Dock\u2026" action:@selector(addToDock:) keyEquivalent:@""];
+    [file addItemWithTitle:LZString(@"Add to Dock…") action:@selector(addToDock:) keyEquivalent:@""];
     addEditMenu(menu);
     /* Back and Forward are in the History menu (BookmarksHistory.h). */
-    view = addSubmenu(menu, @"View");
-    [view addItemWithTitle:@"Reload"     action:@selector(reloadOrStop:) keyEquivalent:@"r"];
+    view = addSubmenu(menu, LZString(@"View"));
+    [view addItemWithTitle:LZString(@"Reload")     action:@selector(reloadOrStop:) keyEquivalent:@"r"];
     addFullScreenItem(view);
     addDeveloperMenu(view);
     BFAddMenuItems(menu);   /* Find, View, Window › Downloads (BrowserFeatures.h) */
-    [[[menu itemWithTitle:@"Window"] submenu] addItemWithTitle:@"Cookies and Website Data"
+    [[[menu itemWithTitle:LZString(@"Window")] submenu] addItemWithTitle:LZString(@"Cookies and Website Data")
                                                         action:@selector(showWebsites:)
                                                  keyEquivalent:@""];
     return [menu autorelease];
@@ -139,16 +140,16 @@ static NSMenu *buildWebAppMenu(void)
     NSMenu *file, *view;
 
     addAppMenu(menu, WAName());
-    file = addSubmenu(menu, @"File");
-    [file addItemWithTitle:@"New Window" action:@selector(newWindow:) keyEquivalent:@"n"];
-    [file addItemWithTitle:@"Open in Browser" action:@selector(openInBrowser:) keyEquivalent:@"o"];
+    file = addSubmenu(menu, LZString(@"File"));
+    [file addItemWithTitle:LZString(@"New Window") action:@selector(newWindow:) keyEquivalent:@"n"];
+    [file addItemWithTitle:LZString(@"Open in Browser") action:@selector(openInBrowser:) keyEquivalent:@"o"];
     [file addItem:[NSMenuItem separatorItem]];
-    [file addItemWithTitle:@"Close Window" action:@selector(performClose:) keyEquivalent:@"w"];
+    [file addItemWithTitle:LZString(@"Close Window") action:@selector(performClose:) keyEquivalent:@"w"];
     addEditMenu(menu);
-    view = addSubmenu(menu, @"View");
-    [view addItemWithTitle:@"Reload"     action:@selector(reloadOrStop:) keyEquivalent:@"r"];
-    [view addItemWithTitle:@"Back"       action:@selector(goBack:)    keyEquivalent:@"["];
-    [view addItemWithTitle:@"Forward"    action:@selector(goForward:) keyEquivalent:@"]"];
+    view = addSubmenu(menu, LZString(@"View"));
+    [view addItemWithTitle:LZString(@"Reload")     action:@selector(reloadOrStop:) keyEquivalent:@"r"];
+    [view addItemWithTitle:LZString(@"Back")       action:@selector(goBack:)    keyEquivalent:@"["];
+    [view addItemWithTitle:LZString(@"Forward")    action:@selector(goForward:) keyEquivalent:@"]"];
     addFullScreenItem(view);
     addDeveloperMenu(view);
     return [menu autorelease];
@@ -318,7 +319,7 @@ static NSString *decodeSource(NSData *data, NSString *charset)
     }
     s = [[[NSString alloc] initWithData:data encoding:e] autorelease];
     /* Bytes that are not what the page claims: said so, not guessed at. */
-    return s ? s : [NSString stringWithFormat:@"[The page's source is not valid %@ text.]",
+    return s ? s : [NSString stringWithFormat:LZString(@"[The page's source is not valid %@ text.]"),
                                               charset ? charset : @"UTF-8"];
 }
 
@@ -341,8 +342,8 @@ static NSString *escapeHTML(NSString *s)
     BrowserTab *tab;
 
     if (!html) {
-        NSRunAlertPanel(@"Test Page", @"%@.html is missing from Browser's resources.",
-                        @"OK", nil, nil, name);
+        NSRunAlertPanel(LZString(@"Test Page"), LZString(@"%@.html is missing from Browser's resources."),
+                                 @"OK", nil, nil, name);
         return;
     }
     tab = [[self _controller] newTabReturningTab];
@@ -374,10 +375,11 @@ static NSString *escapeHTML(NSString *s)
                 return;
             }
             html = [NSString stringWithFormat:
-                @"<html><head><meta charset='utf-8'><title>Source of %@</title></head>"
+                @"<html><head><meta charset='utf-8'><title>%@</title></head>"
                  "<body style='margin:8px'><pre style='white-space:pre-wrap;"
                  "font:12px monospace'>%@</pre></body></html>",
-                escapeHTML(url), escapeHTML(decodeSource(data, charset))];
+                [NSString stringWithFormat:LZString(@"Source of %@"), escapeHTML(url)],
+                escapeHTML(decodeSource(data, charset))];
             [[[c newTabReturningTab] webView] loadHTMLString:html baseURL:nil];
         }];
     }];
@@ -397,7 +399,7 @@ static NSString *escapeHTML(NSString *s)
 {
     if ([item action] == @selector(toggleFullScreen:)) {
         NSWindow *w = [[self _controller] window];
-        [item setTitle:w && FSIsFullScreen(w) ? @"Exit Full Screen" : @"Enter Full Screen"];
+        [item setTitle:w && FSIsFullScreen(w) ? LZString(@"Exit Full Screen") : LZString(@"Enter Full Screen")];
         return FSCanFullScreen(w);
     }
     return YES;
@@ -405,8 +407,8 @@ static NSString *escapeHTML(NSString *s)
 - (void)openInspector:(NSString *)url
 {
     if (!url) {
-        NSRunAlertPanel(@"Developer Tools", @"WebKit does not list this page as inspectable.",
-                        @"OK", nil, nil);
+        NSRunAlertPanel(LZString(@"Developer Tools"), LZString(@"WebKit does not list this page as inspectable."),
+                                 @"OK", nil, nil);
         return;
     }
     [BrowserWindowController openNewWindowWithURL:url];

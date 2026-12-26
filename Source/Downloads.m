@@ -9,6 +9,7 @@
 #import "BrowserWindowController.h"
 #import "BrowserTab.h"
 #import "BrowserFeatures.h"
+#import "Localized.h"
 
 NSString *const BrowserDownloadsDidChangeNotification =
     @"BrowserDownloadsDidChangeNotification";
@@ -80,7 +81,7 @@ enum { DLRunning = 0, DLDone, DLFailed, DLStopped };
     if (i->state == DLRunning) {
         /* Browser quit while it ran. */
         i->state = DLFailed;
-        i->error = [@"Browser quit before it finished" copy];
+        i->error = [LZString(@"Browser quit before it finished") copy];
     }
     return i;
 }
@@ -91,36 +92,36 @@ enum { DLRunning = 0, DLDone, DLFailed, DLStopped };
 
 static NSString *byteText(long long n)
 {
-    if (n >= 1000000000LL) return [NSString stringWithFormat:@"%.1f GB", n / 1e9];
-    if (n >= 1000000LL)    return [NSString stringWithFormat:@"%.1f MB", n / 1e6];
-    if (n >= 1000LL)       return [NSString stringWithFormat:@"%.0f KB", n / 1e3];
-    return [NSString stringWithFormat:@"%lld bytes", n];
+    if (n >= 1000000000LL) return [NSString stringWithFormat:LZString(@"%.1f GB"), n / 1e9];
+    if (n >= 1000000LL)    return [NSString stringWithFormat:LZString(@"%.1f MB"), n / 1e6];
+    if (n >= 1000LL)       return [NSString stringWithFormat:LZString(@"%.0f KB"), n / 1e3];
+    return [NSString stringWithFormat:LZString(@"%lld bytes"), n];
 }
 
 static NSString *timeLeftText(double seconds)
 {
-    if (seconds < 60)   return [NSString stringWithFormat:@"%d s left", (int)seconds + 1];
-    if (seconds < 3600) return [NSString stringWithFormat:@"%d min left", (int)(seconds / 60) + 1];
-    return [NSString stringWithFormat:@"%.1f h left", seconds / 3600];
+    if (seconds < 60)   return [NSString stringWithFormat:LZString(@"%d s left"), (int)seconds + 1];
+    if (seconds < 3600) return [NSString stringWithFormat:LZString(@"%d min left"), (int)(seconds / 60) + 1];
+    return [NSString stringWithFormat:LZString(@"%.1f h left"), seconds / 3600];
 }
 
 static NSString *detailText(DownloadItem *i)
 {
     switch (i->state) {
     case DLDone:
-        return [NSString stringWithFormat:@"%@ · done", byteText(i->received)];
+        return [NSString stringWithFormat:LZString(@"%@ · done"), byteText(i->received)];
     case DLStopped:
-        return @"Stopped";
+        return LZString(@"Stopped");
     case DLFailed:
-        return [NSString stringWithFormat:@"Failed · %@", i->error ? i->error : @"unknown error"];
+        return [NSString stringWithFormat:LZString(@"Failed · %@"), i->error ? i->error : LZString(@"unknown error")];
     }
     NSMutableString *s = [NSMutableString string];
     if (i->expected > 0)
-        [s appendFormat:@"%@ of %@", byteText(i->received), byteText(i->expected)];
+        [s appendFormat:LZString(@"%@ of %@"), byteText(i->received), byteText(i->expected)];
     else
         [s appendString:byteText(i->received)];
     if (i->speed > 0) {
-        [s appendFormat:@" · %@/s", byteText((long long)i->speed)];
+        [s appendFormat:LZString(@" · %@/s"), byteText((long long)i->speed)];
         if (i->expected > 0)
             [s appendFormat:@" · %@", timeLeftText((i->expected - i->received) / i->speed)];
     }
@@ -243,7 +244,7 @@ static NSTextField *rowLabel(NSRect f, NSFont *font)
 - (void)refresh
 {
     DownloadItem *i = _item;
-    [_name setStringValue:i->name ? i->name : @"file"];
+    [_name setStringValue:i->name ? i->name : LZString(@"file")];
     [_detail setStringValue:detailText(i)];
     [_detail setTextColor:(i->state == DLFailed) ? [NSColor systemRedColor]
                                                  : [NSColor disabledControlTextColor]];
@@ -252,13 +253,13 @@ static NSTextField *rowLabel(NSRect f, NSFont *font)
     [_b1 setHidden:YES];
     [_b2 setHidden:YES];
     if (i->state == DLRunning) {
-        [self _place:_b1 title:@"Stop" tip:@"Stop this download" right:DL_SIDE];
+        [self _place:_b1 title:LZString(@"Stop") tip:LZString(@"Stop this download") right:DL_SIDE];
     } else if (i->state == DLDone) {
-        [self _place:_b1 title:@"Show" tip:@"Show the file in Workspace" right:DL_SIDE];
-        [self _place:_b2 title:@"Open" tip:@"Open the file"
+        [self _place:_b1 title:LZString(@"Show") tip:LZString(@"Show the file in Workspace") right:DL_SIDE];
+        [self _place:_b2 title:LZString(@"Open") tip:LZString(@"Open the file")
                right:DL_SIDE + DL_BUTTON_WIDTH + METRICS_BUTTON_HORIZ_INTERSPACE];
     } else {
-        [self _place:_b1 title:@"Retry" tip:@"Download it again" right:DL_SIDE];
+        [self _place:_b1 title:LZString(@"Retry") tip:LZString(@"Download it again") right:DL_SIDE];
     }
 }
 
@@ -532,7 +533,7 @@ static DownloadManager *sManager;
     i->file = [[NSFileHandle fileHandleForWritingAtPath:path] retain];
     if (!i->file) {
         i->state = DLFailed;
-        i->error = [@"the file couldn't be created" copy];
+        i->error = [LZString(@"the file couldn't be created") copy];
         [_items insertObject:i atIndex:0];
         [self _changed:YES];
         return;
@@ -566,7 +567,7 @@ static DownloadManager *sManager;
         [self _endNative:i];
         [[NSFileManager defaultManager] removeItemAtPath:i->path error:NULL];
         i->state = DLFailed;
-        i->error = [[NSString stringWithFormat:@"the server answered %ld",
+        i->error = [[NSString stringWithFormat:LZString(@"the server answered %ld"),
                          (long)code] copy];
         [self _changed:YES];
         return;
@@ -682,8 +683,8 @@ static DownloadManager *sManager;
 {
     if (!_panel) return;
     NSUInteger n = [_items count];
-    [_countField setStringValue:n == 1 ? @"1 download"
-                               : [NSString stringWithFormat:@"%lu downloads", (unsigned long)n]];
+    [_countField setStringValue:n == 1 ? LZString(@"1 download")
+                               : [NSString stringWithFormat:LZString(@"%lu downloads"), (unsigned long)n]];
     BOOL clearable = NO;
     for (DownloadItem *i in _items)
         if (i->state != DLRunning) clearable = YES;
@@ -721,7 +722,7 @@ static DownloadManager *sManager;
                               | NSResizableWindowMask | NSUtilityWindowMask
                         backing:NSBackingStoreBuffered
                           defer:NO];
-        [_panel setTitle:@"Downloads"];
+        [_panel setTitle:LZString(@"Downloads")];
         [_panel setFloatingPanel:NO];
         [_panel setHidesOnDeactivate:NO];
         [_panel setBecomesKeyOnlyIfNeeded:NO];
@@ -752,11 +753,11 @@ static DownloadManager *sManager;
         [_countField setAutoresizingMask:NSViewMaxXMargin];
         [cv addSubview:_countField];
 
-        _clearButton = [SCButton(@"Clear", self, @selector(clear:)) retain];
+        _clearButton = [SCButton(LZString(@"Clear"), self, @selector(clear:)) retain];
         [_clearButton setFrameOrigin:NSMakePoint(NSWidth(b) - METRICS_CONTENT_SIDE_MARGIN
                                                  - NSWidth([_clearButton frame]),
                                                  METRICS_CONTENT_BOTTOM_MARGIN)];
-        [_clearButton setToolTip:@"Remove finished, stopped and failed downloads from the list"];
+        [_clearButton setToolTip:LZString(@"Remove finished, stopped and failed downloads from the list")];
         [_clearButton setAutoresizingMask:NSViewMinXMargin];
         [cv addSubview:_clearButton];
 
@@ -788,7 +789,7 @@ static DownloadManager *sManager;
     if (!self) return nil;
     [self setTitle:@""];
     [self setBezelStyle:NSRegularSquareBezelStyle];
-    [self setToolTip:@"Downloads"];
+    [self setToolTip:LZString(@"Downloads")];
     [self setTarget:[DownloadManager sharedManager]];
     [self setAction:@selector(showDownloads:)];
     [[NSNotificationCenter defaultCenter]

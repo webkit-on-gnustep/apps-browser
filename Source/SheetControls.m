@@ -18,6 +18,9 @@ static CGFloat textHeight(NSString *text, NSFont *font, CGFloat width)
     NSTextContainer *container = [[[NSTextContainer alloc]
         initWithContainerSize:NSMakeSize(width - 4, 1.0e6)] autorelease];
 
+    /* Characters the font lacks are measured in the font that shows them:
+       without this they count as nothing, and Japanese as one line. */
+    [storage fixAttributesInRange:NSMakeRange(0, [storage length])];
     [layout addTextContainer:container];
     [storage addLayoutManager:layout];
     [layout glyphRangeForTextContainer:container];

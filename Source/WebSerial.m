@@ -11,6 +11,7 @@
 #include "WakeQueue.h"
 #include "WebSerialAccess.h"
 #include "WebSerialPorts.h"
+#import "Localized.h"
 
 #include <errno.h>
 #include <grp.h>
@@ -1040,7 +1041,7 @@ static const char *string(NSDictionary *d, NSString *key)
         }, ^(NSString *failure) {
             if ([delegate respondsToSelector:@selector(webView:reportSerialProblem:)]) {
                 [delegate webView:view reportSerialProblem:
-                    [NSString stringWithFormat:@"Browser could not add you to the group “%@”: %@",
+                    [NSString stringWithFormat:LZString(@"Browser could not add you to the group “%@”: %@"),
                                                group, failure]];
             }
         });

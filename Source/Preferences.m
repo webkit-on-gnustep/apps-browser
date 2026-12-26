@@ -18,6 +18,7 @@
 #import "AppearanceMetrics.h"
 #import "SheetControls.h"
 #import "DefaultBrowser.h"
+#import "Localized.h"
 #import <WebKit/WebKit.h>
 
 static const CGFloat kWidth = 500.0;          /* METRICS: the narrowest window */
@@ -136,7 +137,7 @@ static const CGFloat kPaneInset = 16.0;
                                         styleMask:NSTitledWindowMask | NSClosableWindowMask
                                           backing:NSBackingStoreBuffered
                                             defer:YES];
-    [_panel setTitle:@"Preferences"];
+    [_panel setTitle:LZString(@"Preferences")];
     /* Stays up while the user goes to a browser window to find a page for
        Set to Current Page. */
     [_panel setHidesOnDeactivate:NO];
@@ -155,8 +156,8 @@ static const CGFloat kPaneInset = 16.0;
     [tabs setFrameSize:NSMakeSize(NSWidth([tabs frame]), NSHeight([tabs frame]) - spare)];
     [[_panel contentView] addSubview:tabs];
 
-    [self _tab:@"General" in:tabs];
-    [self _label:@"Homepage:"];
+    [self _tab:LZString(@"General") in:tabs];
+    [self _label:LZString(@"Homepage:")];
     _homepage = [[NSTextField alloc] initWithFrame:
         [self _controlFrameWithHeight:METRICS_TEXT_INPUT_FIELD_HEIGHT width:0]];
     [_homepage setStringValue:[ud stringForKey:@"Homepage"]];
@@ -165,9 +166,9 @@ static const CGFloat kPaneInset = 16.0;
     [_homepage setDelegate:(id)self];
     [_pane addSubview:_homepage];
     _y -= METRICS_TEXT_INPUT_FIELD_HEIGHT + kRowGap;
-    [self _button:@"Set to Current Page" action:@selector(useCurrentPage:)];
+    [self _button:LZString(@"Set to Current Page") action:@selector(useCurrentPage:)];
     _y -= METRICS_BUTTON_HEIGHT + METRICS_SPACE_16;
-    [self _label:@"Search engine:"];
+    [self _label:LZString(@"Search engine:")];
     _engine = [[NSPopUpButton alloc] initWithFrame:
         [self _controlFrameWithHeight:METRICS_TEXT_INPUT_FIELD_HEIGHT width:180] pullsDown:NO];
     [_engine addItemsWithTitles:SEEngineNames()];
@@ -176,44 +177,44 @@ static const CGFloat kPaneInset = 16.0;
     [_engine setAction:@selector(engineChosen:)];
     [_pane addSubview:_engine];
     _y -= METRICS_TEXT_INPUT_FIELD_HEIGHT + METRICS_SPACE_16;
-    [self _label:@"At launch:"];
-    _restore = [self _checkbox:@"Reopen windows and tabs from last time"
+    [self _label:LZString(@"At launch:")];
+    _restore = [self _checkbox:LZString(@"Reopen windows and tabs from last time")
                         action:@selector(restoreChanged:)];
     _y -= METRICS_RADIO_BUTTON_LINE_SPACING + METRICS_SPACE_16;
-    [self _label:@"Default browser:"];
+    [self _label:LZString(@"Default browser:")];
     /* One or the other shows, in the same place: the button while some
        other application opens web links. */
-    _makeDefault = [[self _button:@"Make Browser the Default" action:@selector(makeDefault:)] retain];
-    _isDefault = [[self _label:@"Browser opens web links and pages."] retain];
+    _makeDefault = [[self _button:LZString(@"Make Browser the Default") action:@selector(makeDefault:)] retain];
+    _isDefault = [[self _label:LZString(@"Browser opens web links and pages.")] retain];
     [_isDefault setFrame:[self _controlFrameWithHeight:METRICS_TEXT_INPUT_FIELD_HEIGHT width:0]];
     [_isDefault setAlignment:NSLeftTextAlignment];
 
-    [self _tab:@"Privacy" in:tabs];
-    [self _label:@"Privacy:"];
-    _tracking = [self _checkbox:@"Prevent cross-site tracking" action:@selector(trackingChanged:)];
+    [self _tab:LZString(@"Privacy") in:tabs];
+    [self _label:LZString(@"Privacy:")];
+    _tracking = [self _checkbox:LZString(@"Prevent cross-site tracking") action:@selector(trackingChanged:)];
     _y -= METRICS_RADIO_BUTTON_LINE_SPACING;
-    _thirdPartyCookies = [self _checkbox:@"Block cookies from other sites"
+    _thirdPartyCookies = [self _checkbox:LZString(@"Block cookies from other sites")
                                   action:@selector(thirdPartyCookiesChanged:)];
     _y -= METRICS_RADIO_BUTTON_LINE_SPACING;
-    _doNotTrack = [self _checkbox:@"Ask websites not to track me" action:@selector(doNotTrackChanged:)];
+    _doNotTrack = [self _checkbox:LZString(@"Ask websites not to track me") action:@selector(doNotTrackChanged:)];
     _y -= METRICS_RADIO_BUTTON_LINE_SPACING;
-    _codes = [self _checkbox:@"Remove tracking codes from addresses" action:@selector(codesChanged:)];
+    _codes = [self _checkbox:LZString(@"Remove tracking codes from addresses") action:@selector(codesChanged:)];
     _y -= METRICS_RADIO_BUTTON_LINE_SPACING;
-    _autoplay = [self _checkbox:@"Keep videos quiet until I play them" action:@selector(autoplayChanged:)];
+    _autoplay = [self _checkbox:LZString(@"Keep videos quiet until I play them") action:@selector(autoplayChanged:)];
     _y -= METRICS_RADIO_BUTTON_LINE_SPACING + kRowGap;
-    [self _button:@"Cookies and Website Data\u2026" action:@selector(manageWebsites:)];
+    [self _button:LZString(@"Cookies and Website Data…") action:@selector(manageWebsites:)];
 
-    [self _tab:@"Content" in:tabs];
-    [self _label:@"Ads:"];
-    _blocking = [self _checkbox:@"Block ads, trackers and malware" action:@selector(blockingChanged:)];
+    [self _tab:LZString(@"Content") in:tabs];
+    [self _label:LZString(@"Ads:")];
+    _blocking = [self _checkbox:LZString(@"Block ads, trackers and malware") action:@selector(blockingChanged:)];
     _y -= METRICS_RADIO_BUTTON_LINE_SPACING + kRowGap;
-    [self _button:@"Filter Lists\u2026" action:@selector(showFilterLists:)];
+    [self _button:LZString(@"Filter Lists…") action:@selector(showFilterLists:)];
     _y -= METRICS_BUTTON_HEIGHT + METRICS_SPACE_16;
-    [self _label:@"Videos:"];
-    _skipSegments = [self _checkbox:@"Skip sponsors in YouTube videos"
+    [self _label:LZString(@"Videos:")];
+    _skipSegments = [self _checkbox:LZString(@"Skip sponsors in YouTube videos")
                              action:@selector(skipSegmentsChanged:)];
     _y -= METRICS_RADIO_BUTTON_LINE_SPACING + kRowGap;
-    [self _button:@"Choose What to Skip\u2026" action:@selector(chooseSegments:)];
+    [self _button:LZString(@"Choose What to Skip…") action:@selector(chooseSegments:)];
 
     [tabs selectTabViewItemAtIndex:0];
     [_panel center];

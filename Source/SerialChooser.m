@@ -12,6 +12,7 @@
 #import "BrowserWindowController.h"
 #import "SheetControls.h"
 #import "AppearanceMetrics.h"
+#import "Localized.h"
 
 /* ---- a sheet with a Cancel and a default button ---- */
 
@@ -42,7 +43,7 @@
     }
     [self setReleasedWhenClosed:NO];
     ok = [SCButton(okTitle, self, @selector(accept:)) retain];
-    cancel = SCButton(@"Cancel", self, @selector(cancel:));
+    cancel = SCButton(LZString(@"Cancel"), self, @selector(cancel:));
     [ok setKeyEquivalent:@"\r"];
     [cancel setKeyEquivalent:@"\e"];
     [ok setFrameOrigin:NSMakePoint(w - m - NSWidth([ok frame]), METRICS_CONTENT_BOTTOM_MARGIN)];
@@ -118,19 +119,19 @@
 {
     CGFloat w = METRICS_ALERT_MIN_WIDTH, m = METRICS_CONTENT_SIDE_MARGIN, inner = w - 2 * m, listH = 140.0;
     NSTextField *question = SCLabel([NSString stringWithFormat:
-        @"“%@” wants to connect to a serial port.", site], inner, METRICS_FONT_SYSTEM_BOLD_13);
+        LZString(@"“%@” wants to connect to a serial port."), site], inner, METRICS_FONT_SYSTEM_BOLD_13);
     NSTextField *empty = [list count] ? nil
-        : SCLabel(@"No compatible devices found.", inner, METRICS_FONT_SYSTEM_REGULAR_13);
+        : SCLabel(LZString(@"No compatible devices found."), inner, METRICS_FONT_SYSTEM_REGULAR_13);
     CGFloat h = METRICS_CONTENT_TOP_MARGIN + NSHeight([question frame]) + METRICS_SPACE_8 + listH
               + METRICS_BUTTON_VERT_INTERSPACE + METRICS_BUTTON_HEIGHT + METRICS_CONTENT_BOTTOM_MARGIN;
     NSScrollView *scroll;
     NSTableColumn *column;
     CGFloat y;
 
-    if (!(self = [super initWithWidth:w height:h okTitle:@"Connect"])) {
+    if (!(self = [super initWithWidth:w height:h okTitle:LZString(@"Connect")])) {
         return nil;
     }
-    [self setTitle:@"Serial Port"];
+    [self setTitle:LZString(@"Serial Port")];
     ports = [list copy];
     y = h - METRICS_CONTENT_TOP_MARGIN - NSHeight([question frame]);
     [question setFrameOrigin:NSMakePoint(m, y)];
@@ -226,16 +227,16 @@
 - (id)initWithPort:(NSString *)name group:(NSString *)group
 {
     CGFloat w = METRICS_ALERT_MIN_WIDTH, m = METRICS_CONTENT_SIDE_MARGIN, inner = w - 2 * m;
-    NSTextField *question = SCLabel(@"Browser needs permission to use serial ports.", inner,
+    NSTextField *question = SCLabel(LZString(@"Browser needs permission to use serial ports."), inner,
                                     METRICS_FONT_SYSTEM_BOLD_13);
     NSTextField *detail = SCLabel([NSString stringWithFormat:
-        @"Your account may not use “%@”. Allow Browser to give you access to it? "
-        @"You will be asked for your password.", name], inner, METRICS_FONT_SYSTEM_REGULAR_13);
+        LZString(@"Your account may not use “%@”. Allow Browser to give you access to it? "
+                 @"You will be asked for your password."), name], inner, METRICS_FONT_SYSTEM_REGULAR_13);
     /* The check box says what it does in a few words; what it changes on
        the system goes under it, where it can wrap. */
     NSTextField *groupNote = SCLabel([NSString stringWithFormat:
-        @"Adds your account to the “%@” group, so serial ports open without asking "
-        @"from your next login on.", group], inner - 20, METRICS_FONT_SYSTEM_REGULAR_11);
+        LZString(@"Adds your account to the “%@” group, so serial ports open without asking "
+                 @"from your next login on."), group], inner - 20, METRICS_FONT_SYSTEM_REGULAR_11);
     CGFloat h = METRICS_CONTENT_TOP_MARGIN + NSHeight([question frame]) + METRICS_SPACE_8
               + NSHeight([detail frame]) + METRICS_BUTTON_VERT_INTERSPACE
               + METRICS_RADIO_BUTTON_SIZE + NSHeight([groupNote frame])
@@ -243,10 +244,10 @@
               + METRICS_BUTTON_HEIGHT + METRICS_CONTENT_BOTTOM_MARGIN;
     CGFloat y;
 
-    if (!(self = [super initWithWidth:w height:h okTitle:@"Allow"])) {
+    if (!(self = [super initWithWidth:w height:h okTitle:LZString(@"Allow")])) {
         return nil;
     }
-    [self setTitle:@"Serial Port"];
+    [self setTitle:LZString(@"Serial Port")];
     y = h - METRICS_CONTENT_TOP_MARGIN - NSHeight([question frame]);
     [question setFrameOrigin:NSMakePoint(m, y)];
     [[self contentView] addSubview:question];
@@ -254,7 +255,7 @@
     [detail setFrameOrigin:NSMakePoint(m, y)];
     [[self contentView] addSubview:detail];
     y -= METRICS_BUTTON_VERT_INTERSPACE + METRICS_RADIO_BUTTON_SIZE;
-    addToGroup = [SCCheckbox(@"Also allow this from now on", nil, NULL, inner) retain];
+    addToGroup = [SCCheckbox(LZString(@"Also allow this from now on"), nil, NULL, inner) retain];
     [addToGroup setFrameOrigin:NSMakePoint(m, y)];
     /* Changing the account is more than the page asked for: only when the
        user says so. */
@@ -333,7 +334,7 @@
     NSAlert *alert = [[[NSAlert alloc] init] autorelease];
 
     (void)view;
-    [alert setMessageText:@"Serial port access"];
+    [alert setMessageText:LZString(@"Serial port access")];
     [alert setInformativeText:problem];
     [alert addButtonWithTitle:@"OK"];
     [alert runModal];

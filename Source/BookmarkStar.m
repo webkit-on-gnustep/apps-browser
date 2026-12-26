@@ -13,6 +13,7 @@
 #import "Bookmarks.h"
 #import "AddressSuggestions.h"
 #import "BrowserWindowController.h"
+#import "Localized.h"
 
 #define BBStarWidth 28.0
 
@@ -58,8 +59,8 @@ static BHWindowParts *partsFor(BrowserWindowController *c)
 {
     BOOL marked = [[BHBookmarks sharedBookmarks] hasBookmarkForURL:url];
     [star setTitle:marked ? @"★" : @"☆"];
-    [star setToolTip:marked ? @"This page is in your bookmarks. Add it again"
-                            : @"Add this page to your bookmarks"];
+    [star setToolTip:marked ? LZString(@"This page is in your bookmarks. Add it again")
+                            : LZString(@"Add this page to your bookmarks")];
 }
 
 - (void)addBookmark:(id)sender

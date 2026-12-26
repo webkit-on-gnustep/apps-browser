@@ -19,6 +19,7 @@
 #import "Bookmarks.h"
 #import "History.h"
 #import "BrowserWindowController.h"
+#import "Localized.h"
 
 #define LWWidth 1000.0
 #define LWHeight 560.0
@@ -102,11 +103,11 @@ void BHShowLibrary(BOOL history)
     _moveTo = [[[NSPopUpButton alloc] initWithFrame:
         NSMakeRect(0, 0, METRICS_BUTTON_MIN_WIDTH, METRICS_TEXT_INPUT_FIELD_HEIGHT)
                                           pullsDown:YES] autorelease];
-    [_moveTo addItemWithTitle:@"Move"];
-    [_moveTo addItemWithTitle:@"Up"];
+    [_moveTo addItemWithTitle:LZString(@"Move")];
+    [_moveTo addItemWithTitle:LZString(@"Up")];
     [[_moveTo lastItem] setTarget:self];
     [[_moveTo lastItem] setAction:@selector(moveUp:)];
-    [_moveTo addItemWithTitle:@"Down"];
+    [_moveTo addItemWithTitle:LZString(@"Down")];
     [[_moveTo lastItem] setTarget:self];
     [[_moveTo lastItem] setAction:@selector(moveDown:)];
     [[_moveTo menu] addItem:[NSMenuItem separatorItem]];
@@ -178,14 +179,14 @@ void BHShowLibrary(BOOL history)
                                                  name:NSControlTextDidChangeNotification object:_search];
 
     _historyButtons = [[NSMutableArray alloc] initWithObjects:
-        [self _button:@"Delete" action:@selector(deleteSelected:)],
-        [self _button:@"Clear History…" action:@selector(clearHistory:)], nil];
+        [self _button:LZString(@"Delete") action:@selector(deleteSelected:)],
+        [self _button:LZString(@"Clear History…") action:@selector(clearHistory:)], nil];
     _bookmarkButtons = [[NSMutableArray alloc] initWithObjects:
-        [self _button:@"New Folder" action:@selector(newFolder:)],
-        [self _button:@"Rename" action:@selector(rename:)],
+        [self _button:LZString(@"New Folder") action:@selector(newFolder:)],
+        [self _button:LZString(@"Rename") action:@selector(rename:)],
         [self _moveToButton],
-        [self _button:@"Delete" action:@selector(deleteSelected:)],
-        [self _button:@"Import…" action:@selector(importBookmarks:)], nil];
+        [self _button:LZString(@"Delete") action:@selector(deleteSelected:)],
+        [self _button:LZString(@"Import…") action:@selector(importBookmarks:)], nil];
     /* Right to left from the right edge; the window may not get so narrow
        that the buttons run into the search field. */
     minWidth = 0;
@@ -207,11 +208,11 @@ void BHShowLibrary(BOOL history)
     col = [self _column:@"icon" title:@"" width:20];
     [col setDataCell:[[[NSImageCell alloc] init] autorelease]];
     [_table addTableColumn:col];
-    col = [self _column:@"title" title:@"Title" width:330];
+    col = [self _column:@"title" title:LZString(@"Title") width:330];
     [col setEditable:YES];   /* only while renaming: see -tableView:shouldEditTableColumn:row: */
     [_table addTableColumn:col];
-    [_table addTableColumn:[self _column:@"address" title:@"Address" width:300]];
-    _timeColumn = [self _column:@"time" title:@"Visited" width:70];
+    [_table addTableColumn:[self _column:@"address" title:LZString(@"Address") width:300]];
+    _timeColumn = [self _column:@"time" title:LZString(@"Visited") width:70];
     [_table addTableColumn:_timeColumn];
     [_table setDataSource:(id)self];
     [_table setDelegate:(id)self];
@@ -262,7 +263,7 @@ void BHShowLibrary(BOOL history)
 - (void)_reloadCollections
 {
     NSMutableArray *a = [NSMutableArray arrayWithObject:
-        [NSDictionary dictionaryWithObjectsAndKeys:@"History", BHTitle,
+        [NSDictionary dictionaryWithObjectsAndKeys:LZString(@"History"), BHTitle,
                                                    [NSNumber numberWithInt:0], @"Depth", nil]];
     BOOL found = (_folder == nil);
     NSInteger i, row = 0;
@@ -290,7 +291,7 @@ void BHShowLibrary(BOOL history)
         NSMenuItem *it;
         [_moveTo addItemWithTitle:[NSString stringWithFormat:@"%ld", (long)i]];
         it = (NSMenuItem *)[_moveTo lastItem];
-        [it setTitle:[@"Into " stringByAppendingString:
+        [it setTitle:[NSString stringWithFormat:LZString(@"Into %@"),
             [[self tableView:_sidebar objectValueForTableColumn:nil row:i]
                 stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]]]];
         [it setTag:i];
@@ -306,10 +307,10 @@ void BHShowLibrary(BOOL history)
 
 static NSString *dayLabel(NSTimeInterval t)
 {
-    if (t >= BHStartOfDay(0)) return @"Today";
-    if (t >= BHStartOfDay(1)) return @"Yesterday";
+    if (t >= BHStartOfDay(0)) return LZString(@"Today");
+    if (t >= BHStartOfDay(1)) return LZString(@"Yesterday");
     return [[NSCalendarDate dateWithTimeIntervalSince1970:t]
-               descriptionWithCalendarFormat:@"%A, %e %B %Y"];
+               descriptionWithCalendarFormat:LZString(@"%A, %e %B %Y")];
 }
 
 - (void)reload
@@ -328,13 +329,13 @@ static NSString *dayLabel(NSTimeInterval t)
             }
             [_rows addObject:e];
         }
-        [_empty setStringValue:[text length] ? @"No pages in your history match." : @"No history"];
+        [_empty setStringValue:[text length] ? LZString(@"No pages in your history match.") : LZString(@"No history")];
     } else if ([text length]) {
         [_rows addObjectsFromArray:[[BHBookmarks sharedBookmarks] bookmarksMatching:text]];
-        [_empty setStringValue:@"No bookmarks match."];
+        [_empty setStringValue:LZString(@"No bookmarks match.")];
     } else {
         [_rows addObjectsFromArray:[_folder objectForKey:BHChildren]];
-        [_empty setStringValue:@"No bookmarks in this folder"];
+        [_empty setStringValue:LZString(@"No bookmarks in this folder")];
     }
     [_empty setHidden:[_rows count] > 0];
     [_table deselectAll:nil];
@@ -342,10 +343,10 @@ static NSString *dayLabel(NSTimeInterval t)
 
     for (NSButton *b in _historyButtons) [b setHidden:!history];
     for (NSButton *b in _bookmarkButtons) [b setHidden:history];
-    [[_timeColumn headerCell] setStringValue:history ? @"Visited" : @""];
+    [[_timeColumn headerCell] setStringValue:history ? LZString(@"Visited") : @""];
     [[_table headerView] setNeedsDisplay:YES];
-    [[_search cell] setPlaceholderString:history ? @"Search history" : @"Search bookmarks"];
-    [_window setTitle:history ? @"History" : [NSString stringWithFormat:@"Bookmarks - %@",
+    [[_search cell] setPlaceholderString:history ? LZString(@"Search history") : LZString(@"Search bookmarks")];
+    [_window setTitle:history ? LZString(@"History") : [NSString stringWithFormat:LZString(@"Bookmarks - %@"),
                                                  [_folder objectForKey:BHTitle]]];
 }
 
@@ -442,8 +443,8 @@ static NSString *dayLabel(NSTimeInterval t)
         for (NSDictionary *r in sel)
             if (BHIsFolder(r) && [[r objectForKey:BHChildren] count]) {
                 /* Cancel is the default: Return must not delete bookmarks. */
-                if (NSRunAlertPanel(@"Delete the folder and the bookmarks in it?",
-                                    @"“%@” has %lu items.", @"Cancel", @"Delete", nil,
+                if (NSRunAlertPanel(LZString(@"Delete the folder and the bookmarks in it?"),
+                                    LZString(@"“%@” has %lu items."), LZString(@"Cancel"), LZString(@"Delete"), nil,
                                     [r objectForKey:BHTitle],
                                     (unsigned long)[[r objectForKey:BHChildren] count])
                     != NSAlertAlternateReturn)
@@ -486,7 +487,7 @@ static NSString *dayLabel(NSTimeInterval t)
     if (!_folder)
         return;
     [_search setStringValue:@""];
-    f = [[BHBookmarks sharedBookmarks] addFolderTitled:@"Untitled Folder"
+    f = [[BHBookmarks sharedBookmarks] addFolderTitled:LZString(@"Untitled Folder")
                                               toFolder:(NSMutableDictionary *)_folder];
     [self _reloadAll];
     [self _selectItem:f edit:YES];
@@ -578,7 +579,8 @@ static NSString *dayLabel(NSTimeInterval t)
     if ([ident isEqualToString:@"address"]) {
         if (BHIsFolder(r)) {
             NSUInteger n = [[r objectForKey:BHChildren] count];
-            return [NSString stringWithFormat:@"Folder, %lu item%@", (unsigned long)n, n == 1 ? @"" : @"s"];
+            return [NSString stringWithFormat:n == 1 ? LZString(@"Folder, %lu item")
+                                                     : LZString(@"Folder, %lu items"), (unsigned long)n];
         }
         return BHShortURL([r objectForKey:BHURL]);
     }

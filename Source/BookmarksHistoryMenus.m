@@ -14,6 +14,7 @@
 #import "History.h"
 #import "BrowserWindowController.h"
 #import "WebApp.h"
+#import "Localized.h"
 
 #define BHTodayInMenu 15
 #define BHMenuTitleLength 50
@@ -152,7 +153,7 @@ NSMenu *BHMenuForFolder(NSDictionary *folder, NSString *title)
         }
     }
     if ([m numberOfItems] == 0)
-        [[m addItemWithTitle:@"(Empty)" action:NULL keyEquivalent:@""] setEnabled:NO];
+        [[m addItemWithTitle:LZString(@"(Empty)") action:NULL keyEquivalent:@""] setEnabled:NO];
     return m;
 }
 
@@ -168,15 +169,15 @@ static void emptyMenu(NSMenu *m)
 {
     BHHistory *h = [BHHistory sharedHistory];
     NSArray *closed = [h recentlyClosed], *today = [h todaysEntries:BHTodayInMenu];
-    NSMenu *rc = [[[NSMenu alloc] initWithTitle:@"Recently Closed"] autorelease];
+    NSMenu *rc = [[[NSMenu alloc] initWithTitle:LZString(@"Recently Closed")] autorelease];
     NSMenuItem *i;
     NSUInteger k;
 
     emptyMenu(history);
-    addItem(history, @"Back", @selector(goBack:), @"[");
-    addItem(history, @"Forward", @selector(goForward:), @"]");
-    addItem(history, @"Home", @selector(goHome:), @"H");
-    addItem(history, @"Show All History", @selector(showAllHistory:), @"y");
+    addItem(history, LZString(@"Back"), @selector(goBack:), @"[");
+    addItem(history, LZString(@"Forward"), @selector(goForward:), @"]");
+    addItem(history, LZString(@"Home"), @selector(goHome:), @"H");
+    addItem(history, LZString(@"Show All History"), @selector(showAllHistory:), @"y");
     [history addItem:[NSMenuItem separatorItem]];
 
     for (k = 0; k < [closed count]; k++) {
@@ -187,13 +188,13 @@ static void emptyMenu(NSMenu *m)
         [i setImage:SIIconForURL([d objectForKey:BHEntryURL])];
     }
     if ([closed count] == 0)
-        [[rc addItemWithTitle:@"(None)" action:NULL keyEquivalent:@""] setEnabled:NO];
-    i = addItem(history, @"Recently Closed", NULL, nil);
+        [[rc addItemWithTitle:LZString(@"(None)") action:NULL keyEquivalent:@""] setEnabled:NO];
+    i = addItem(history, LZString(@"Recently Closed"), NULL, nil);
     [history setSubmenu:rc forItem:i];
 
     if ([today count]) {
         [history addItem:[NSMenuItem separatorItem]];
-        [addItem(history, @"Today", NULL, nil) setEnabled:NO];
+        [addItem(history, LZString(@"Today"), NULL, nil) setEnabled:NO];
         for (NSDictionary *e in today) {
             i = addItem(history, menuTitle([e objectForKey:BHEntryTitle], [e objectForKey:BHEntryURL]),
                         @selector(openURLOfItem:), nil);
@@ -202,7 +203,7 @@ static void emptyMenu(NSMenu *m)
         }
     }
     [history addItem:[NSMenuItem separatorItem]];
-    addItem(history, @"Clear History…", @selector(clearHistory:), nil);
+    addItem(history, LZString(@"Clear History…"), @selector(clearHistory:), nil);
 }
 
 - (void)rebuildBookmarks
@@ -212,12 +213,12 @@ static void emptyMenu(NSMenu *m)
     NSMenu *menu;
 
     emptyMenu(bookmarks);
-    addItem(bookmarks, @"Add Bookmark…", @selector(addBookmark:), @"d");
-    i = addItem(bookmarks, @"Show All Bookmarks", @selector(showAllBookmarks:), @"b");
+    addItem(bookmarks, LZString(@"Add Bookmark…"), @selector(addBookmark:), @"d");
+    i = addItem(bookmarks, LZString(@"Show All Bookmarks"), @selector(showAllBookmarks:), @"b");
     [i setKeyEquivalentModifierMask:NSCommandKeyMask | NSAlternateKeyMask];
-    addItem(bookmarks, @"Import Bookmarks…", @selector(importBookmarks:), nil);
-    addItem(bookmarks, @"Export Bookmarks…", @selector(exportBookmarks:), nil);
-    menu = BHMenuForFolder([b menu], @"Bookmarks Menu");
+    addItem(bookmarks, LZString(@"Import Bookmarks…"), @selector(importBookmarks:), nil);
+    addItem(bookmarks, LZString(@"Export Bookmarks…"), @selector(exportBookmarks:), nil);
+    menu = BHMenuForFolder([b menu], LZString(@"Bookmarks Menu"));
     if ([[[b menu] objectForKey:BHChildren] count]) {
         [bookmarks addItem:[NSMenuItem separatorItem]];
         while ([menu numberOfItems]) {
@@ -330,24 +331,24 @@ void BHInstallMenus(NSMenu *main)
     sMenus = [BHMenuController new];
 
     /* Reopen Closed Tab, after Close Tab in the File menu. */
-    file = [[main itemWithTitle:@"File"] submenu];
+    file = [[main itemWithTitle:LZString(@"File")] submenu];
     i = indexOfAction(file, @selector(closeTab:));
-    item = [[[NSMenuItem alloc] initWithTitle:@"Reopen Closed Tab"
+    item = [[[NSMenuItem alloc] initWithTitle:LZString(@"Reopen Closed Tab")
                                        action:@selector(reopenClosedTab:)
                                 keyEquivalent:@"T"] autorelease];
     [item setTarget:sMenus];
     [file insertItem:item atIndex:i >= 0 ? i + 1 : 0];
 
     /* View, History and Bookmarks go before Window. */
-    at = [main indexOfItemWithTitle:@"Window"];
+    at = [main indexOfItemWithTitle:LZString(@"Window")];
     if (at < 0) at = [main numberOfItems];
 
-    view = submenuTitled(main, @"View", at);
+    view = submenuTitled(main, LZString(@"View"), at);
     if ([main indexOfItemWithSubmenu:view] == at) at++;
 
-    sMenus->history = [submenuTitled(main, @"History", at) retain];
+    sMenus->history = [submenuTitled(main, LZString(@"History"), at) retain];
     at = [main indexOfItemWithSubmenu:sMenus->history] + 1;
-    sMenus->bookmarks = [submenuTitled(main, @"Bookmarks", at) retain];
+    sMenus->bookmarks = [submenuTitled(main, LZString(@"Bookmarks"), at) retain];
     [sMenus->history setAutoenablesItems:YES];
     [sMenus->bookmarks setAutoenablesItems:YES];
     [sMenus rebuildHistory];

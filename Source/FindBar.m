@@ -7,6 +7,7 @@
 #import "BrowserWindowController.h"
 #import "BrowserTab.h"
 #import "BrowserFeatures.h"
+#import "Localized.h"
 
 #define FIND_BAR_HEIGHT 30.0
 
@@ -135,7 +136,7 @@ static NSString *jsString(NSString *s)
 
     CGFloat x = 8.0, y = 4.0, h = 22.0;
     _field = [[NSTextField alloc] initWithFrame:NSMakeRect(x, y, 220, h)];
-    [[_field cell] setPlaceholderString:@"Find in page"];
+    [[_field cell] setPlaceholderString:LZString(@"Find in page")];
     [[_field cell] setScrollable:YES];
     [_field setDelegate:(id)self];
     [_field setTarget:self];
@@ -145,15 +146,15 @@ static NSString *jsString(NSString *s)
     x += 224;
 
     _prev = [self _button:@"<" frame:NSMakeRect(x, y, 28, h) action:@selector(findPrevious:)];
-    [_prev setToolTip:@"Find Previous (⇧⌘G)"];
+    [_prev setToolTip:LZString(@"Find Previous (⇧⌘G)")];
     x += 30;
     _next = [self _button:@">" frame:NSMakeRect(x, y, 28, h) action:@selector(findNext:)];
-    [_next setToolTip:@"Find Next (⌘G)"];
+    [_next setToolTip:LZString(@"Find Next (⌘G)")];
     x += 38;
 
     _matchCase = [[NSButton alloc] initWithFrame:NSMakeRect(x, y, 96, h)];
     [_matchCase setButtonType:NSSwitchButton];
-    [_matchCase setTitle:@"Match case"];
+    [_matchCase setTitle:LZString(@"Match case")];
     [_matchCase setFont:[NSFont systemFontOfSize:11.0]];
     [_matchCase setTarget:self];
     [_matchCase setAction:@selector(_optionsChanged:)];
@@ -172,7 +173,7 @@ static NSString *jsString(NSString *s)
     [self addSubview:_status];
     [_status release];
 
-    _done = [self _button:@"Done" frame:NSMakeRect(NSWidth(f) - 70, y, 62, h)
+    _done = [self _button:LZString(@"Done") frame:NSMakeRect(NSWidth(f) - 70, y, 62, h)
                    action:@selector(done:)];
     [_done setAutoresizingMask:NSViewMinXMargin];
     return self;
@@ -255,14 +256,14 @@ static NSString *jsString(NSString *s)
             NS_ENDHANDLER
         }
         if (![r isKindOfClass:[NSDictionary class]]) {
-            [me _setStatus:@"Can't search this page" red:YES];
+            [me _setStatus:LZString(@"Can't search this page") red:YES];
         } else {
             int n = [[r objectForKey:@"n"] intValue], i = [[r objectForKey:@"i"] intValue];
             BOOL max = [[r objectForKey:@"max"] boolValue];
             if (n == 0)
-                [me _setStatus:@"Not found" red:YES];
+                [me _setStatus:LZString(@"Not found") red:YES];
             else
-                [me _setStatus:[NSString stringWithFormat:@"%d of %d%@", i + 1, n, max ? @"+" : @""]
+                [me _setStatus:[NSString stringWithFormat:LZString(@"%d of %d%@"), i + 1, n, max ? @"+" : @""]
                            red:NO];
         }
         [me release];

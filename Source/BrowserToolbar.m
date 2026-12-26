@@ -17,6 +17,7 @@
 #import "AppearanceMetrics.h"
 #import "SearchEngines.h"
 #import "SiteIcons.h"
+#import "Localized.h"
 #import <WebKit/WebKit.h>
 
 static NSString *const kToolbar = @"BrowserToolbar";
@@ -81,7 +82,7 @@ static NSString *const kSearch = @"BrowserSearch";
 {
     WebBackForwardList *list = [[self _currentWebView] backForwardList];
     NSArray *items = forward ? [list forwardListWithLimit:15] : [list backListWithLimit:15];
-    NSMenu *menu = [[[NSMenu alloc] initWithTitle:forward ? @"Forward" : @"Back"] autorelease];
+    NSMenu *menu = [[[NSMenu alloc] initWithTitle:forward ? LZString(@"Forward") : LZString(@"Back")] autorelease];
 
     for (WebHistoryItem *item in items) {
         NSString *title = [[item title] length] ? [item title] : BHShortURL([item URLString]);
@@ -133,13 +134,13 @@ static NSString *const kSearch = @"BrowserSearch";
     [_navControl setImage:BGGlyphImage(BGForward, METRICS_BEVEL_ICON_SIDE) forSegment:1];
     [_navControl setWidth:METRICS_BEVEL_BUTTON_WIDTH forSegment:0];
     [_navControl setWidth:METRICS_BEVEL_BUTTON_WIDTH forSegment:1];
-    [[_navControl cell] setToolTip:@"Back" forSegment:0];
-    [[_navControl cell] setToolTip:@"Forward" forSegment:1];
+    [[_navControl cell] setToolTip:LZString(@"Back") forSegment:0];
+    [[_navControl cell] setToolTip:LZString(@"Forward") forSegment:1];
     [_navControl setTarget:self];
     [_navControl setAction:@selector(_navigate:)];
 
     _reloadButton = [[self _toolbarButton:BGReload action:@selector(reloadOrStop:)
-                                  toolTip:@"Reload this page"] retain];
+                                  toolTip:LZString(@"Reload this page")] retain];
 
     /* The address field with what belongs to it: the loading bar inside it,
        the star and the Downloads button after it. */
@@ -170,7 +171,7 @@ static NSString *const kSearch = @"BrowserSearch";
     [_urlField setAutoresizingMask:NSViewWidthSizable];
     [_urlField setTarget:self];
     [_urlField setAction:@selector(urlEntered:)];
-    [[_urlField cell] setPlaceholderString:@"Enter a URL or search term"];
+    [[_urlField cell] setPlaceholderString:LZString(@"Enter a URL or search term")];
     [[_urlField cell] setScrollable:YES];
     [_addressView addSubview:_urlField];
     _progress = [[LoadingBar alloc] initWithFrame:NSZeroRect];
@@ -235,20 +236,20 @@ static NSString *const kSearch = @"BrowserSearch";
     (void)flag;
     if ([identifier isEqualToString:kNavigation]) {
         CGFloat w = NSWidth([_navControl frame]);
-        return [self _item:identifier label:@"Back/Forward" view:_navControl minWidth:w maxWidth:w];
+        return [self _item:identifier label:LZString(@"Back/Forward") view:_navControl minWidth:w maxWidth:w];
     }
     if ([identifier isEqualToString:kReload]) {
-        return [self _item:identifier label:@"Reload" view:_reloadButton
+        return [self _item:identifier label:LZString(@"Reload") view:_reloadButton
                   minWidth:METRICS_BEVEL_BUTTON_WIDTH maxWidth:METRICS_BEVEL_BUTTON_WIDTH];
     }
     if ([identifier isEqualToString:kAddress]) {
         /* The only item that changes width: the toolbar hands spare width
            out in one pass. */
-        return [self _item:identifier label:@"Address" view:_addressView
+        return [self _item:identifier label:LZString(@"Address") view:_addressView
                   minWidth:METRICS_TOOLBAR_FIELD_MIN_WIDTH maxWidth:100000.0];
     }
     if ([identifier isEqualToString:kSearch]) {
-        return [self _item:identifier label:@"Search" view:_searchField
+        return [self _item:identifier label:LZString(@"Search") view:_searchField
                   minWidth:METRICS_TOOLBAR_SEARCH_WIDTH maxWidth:METRICS_TOOLBAR_SEARCH_WIDTH];
     }
     return nil;

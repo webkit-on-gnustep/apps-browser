@@ -6,6 +6,7 @@
 #import "AppearanceMetrics.h"
 #import "SheetControls.h"
 #import "WebApp.h"
+#import "Localized.h"
 #import <WebKit/WebKit.h>
 #include <objc/runtime.h>
 
@@ -63,7 +64,7 @@ static NSArray *WAApplicationFolders(void)
 }
 
 /* The Browser.app a web app came from, or a Browser.app in a domain. */
-static NSString *WABrowserBundle(void)
+NSString *WABrowserBundle(void)
 {
     NSString *from = [WAInfo() objectForKey:@"NBWebAppBrowser"];
 
@@ -655,11 +656,11 @@ static NSString *WAMakeBundle(NSString *name, NSString *url, NSImage *icon, NSSt
     }
     res = [path stringByAppendingPathComponent:@"Resources"];
     if (![fm createDirectoryAtPath:res withIntermediateDirectories:YES attributes:nil error:NULL]) {
-        *why = [NSString stringWithFormat:@"Can't create %@.", path];
+        *why = [NSString stringWithFormat:LZString(@"Can't create %@."), path];
         return nil;
     }
     if (!WAInstallPrograms([[NSBundle mainBundle] bundlePath], path, base, &changed)) {
-        *why = @"Can't copy Browser into the new app.";
+        *why = LZString(@"Can't copy Browser into the new app.");
         return nil;
     }
     info = [NSMutableDictionary dictionary];
@@ -679,7 +680,7 @@ static NSString *WAMakeBundle(NSString *name, NSString *url, NSImage *icon, NSSt
     }
     if (![info writeToFile:[res stringByAppendingPathComponent:@"Info-gnustep.plist"]
                 atomically:YES]) {
-        *why = @"Can't write the new app's Info-gnustep.plist.";
+        *why = LZString(@"Can't write the new app's Info-gnustep.plist.");
         return nil;
     }
     return path;
@@ -706,7 +707,7 @@ static NSString *WAAskName(NSString *name, NSImage *icon, NSString *url)
 {
     /* The label, the site under it, the field, then the buttons; the
        label wraps, as a translation may need. */
-    NSTextField *label = SCLabel(@"Add this website to the Dock as an app:", WATextWidth,
+    NSTextField *label = SCLabel(LZString(@"Add this website to the Dock as an app:"), WATextWidth,
                                  METRICS_FONT_SYSTEM_REGULAR_13);
     NSTextField *site = SCLabel([[NSURL URLWithString:url] host] ?: url, WATextWidth,
                                 METRICS_FONT_SYSTEM_REGULAR_11);
@@ -734,18 +735,18 @@ static NSString *WAAskName(NSString *name, NSImage *icon, NSString *url)
     NSInteger answer;
     NSString *result = nil;
 
-    [panel setTitle:@"Add to Dock"];
+    [panel setTitle:LZString(@"Add to Dock")];
     [iv setImage:icon];
     [iv setImageScaling:NSImageScaleProportionallyUpOrDown];
     [label setFrameOrigin:NSMakePoint(WATextLeft, height - WAMargin - NSHeight([label frame]))];
     [site setFrameOrigin:NSMakePoint(WATextLeft, NSMinY([label frame]) - WALabelGap
                                                  - NSHeight([site frame]))];
     [field setStringValue:name];
-    [add setTitle:@"Add"];
+    [add setTitle:LZString(@"Add")];
     [add setKeyEquivalent:@"\r"];
     [add setTarget:NSApp]; [add setAction:@selector(stopModal)];
     [add setTag:NSModalResponseOK];
-    [cancel setTitle:@"Cancel"];
+    [cancel setTitle:LZString(@"Cancel")];
     [cancel setKeyEquivalent:@"\033"];
     [cancel setTarget:NSApp]; [cancel setAction:@selector(abortModal)];
     [cv addSubview:iv]; [cv addSubview:label]; [cv addSubview:site];
@@ -876,8 +877,8 @@ static NSString *WAAskName(NSString *name, NSImage *icon, NSString *url)
         why = [NSString stringWithFormat:@"%@", [localException reason]];
     NS_ENDHANDLER
     if (!path) {
-        NSRunAlertPanel(@"Add to Dock", @"%@", @"OK", nil, nil,
-                        why ?: @"The web app couldn't be made.");
+        NSRunAlertPanel(LZString(@"Add to Dock"), @"%@", @"OK", nil, nil,
+                        why ?: LZString(@"The web app couldn't be made."));
         return;
     }
     [[NSDistributedNotificationCenter defaultCenter]
@@ -897,8 +898,9 @@ void WAAddToDock(WebView *view, NSString *title, NSWindow *parent)
 
     (void)parent;
     if (![pageURL hasPrefix:@"http"]) {
-        NSRunAlertPanel(@"Add to Dock", @"Only a website (http or https) can be added to the Dock.",
-                        @"OK", nil, nil);
+        NSRunAlertPanel(LZString(@"Add to Dock"),
+                                 LZString(@"Only a website (http or https) can be added to the Dock."),
+                                 @"OK", nil, nil);
         return;
     }
     job = [[WAAddToDockJob alloc] init];

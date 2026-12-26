@@ -8,6 +8,7 @@
 #import <AppKit/AppKit.h>
 #import "Bookmarks.h"
 #import "BookmarksHistory.h"
+#import "Localized.h"
 
 NSString *const BHBookmarksDidChangeNotification = @"BHBookmarksDidChange";
 NSString *const BHTitle = @"Title";
@@ -44,7 +45,7 @@ static NSMutableDictionary *cleanFolder(id plist, NSString *title)
         if (![c isKindOfClass:[NSDictionary class]])
             continue;
         if (BHIsFolder(c)) {
-            [[f objectForKey:BHChildren] addObject:cleanFolder(c, @"Untitled Folder")];
+            [[f objectForKey:BHChildren] addObject:cleanFolder(c, LZString(@"Untitled Folder"))];
         } else {
             NSString *u = [c objectForKey:BHURL], *t = [c objectForKey:BHTitle];
             if (![u isKindOfClass:[NSString class]] || ![u length])
@@ -112,13 +113,13 @@ static NSMutableDictionary *cleanFolder(id plist, NSString *title)
         plist = nil;
     _root = [[NSMutableDictionary alloc] init];
     [_root setObject:[NSNumber numberWithInt:1] forKey:@"Version"];
-    [_root setObject:cleanFolder([plist objectForKey:@"BookmarksMenu"], @"Bookmarks Menu")
+    [_root setObject:cleanFolder([plist objectForKey:@"BookmarksMenu"], LZString(@"Bookmarks Menu"))
               forKey:@"BookmarksMenu"];
-    [[self menu] setObject:@"Bookmarks Menu" forKey:BHTitle];
+    [[self menu] setObject:LZString(@"Bookmarks Menu") forKey:BHTitle];
     /* Browser had a bookmarks bar, with its own folder. Bookmarks saved
        there move to the top of the Bookmarks Menu, once. */
     if ([plist objectForKey:@"BookmarksBar"]) {
-        NSArray *old = [cleanFolder([plist objectForKey:@"BookmarksBar"], @"Bookmarks Bar")
+        NSArray *old = [cleanFolder([plist objectForKey:@"BookmarksBar"], LZString(@"Bookmarks Bar"))
                            objectForKey:BHChildren];
         [[[self menu] objectForKey:BHChildren] replaceObjectsInRange:NSMakeRange(0, 0)
                                                  withObjectsFromArray:old];
@@ -236,7 +237,7 @@ static NSMutableDictionary *cleanFolder(id plist, NSString *title)
 
 - (NSMutableDictionary *)addFolderTitled:(NSString *)title toFolder:(NSMutableDictionary *)folder
 {
-    NSMutableDictionary *f = newFolder([title length] ? title : @"Untitled Folder");
+    NSMutableDictionary *f = newFolder([title length] ? title : LZString(@"Untitled Folder"));
     if (!folder) folder = [self menu];
     [[folder objectForKey:BHChildren] addObject:f];
     [self _changed];
@@ -420,7 +421,7 @@ static void appendFolder(NSMutableString *out, NSDictionary *folder, NSUInteger 
     appendFolder(out, [self menu], 0);
     if (![out writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:&error]) {
         if (why) {
-            *why = [error localizedDescription] ?: @"The file could not be written.";
+            *why = [error localizedDescription] ?: LZString(@"The file could not be written.");
         }
         return NO;
     }
@@ -439,21 +440,21 @@ static void appendFolder(NSMutableString *out, NSDictionary *folder, NSUInteger 
     BOOL sawList = NO;
 
     if (!data) {
-        if (why) *why = @"The file can't be read.";
+        if (why) *why = LZString(@"The file can't be read.");
         return 0;
     }
     s = [[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] autorelease];
     if (!s)
         s = [[[NSString alloc] initWithData:data encoding:NSISOLatin1StringEncoding] autorelease];
     if ([s rangeOfString:@"<DL" options:NSCaseInsensitiveSearch].location == NSNotFound) {
-        if (why) *why = @"The file isn't a bookmarks file exported from a browser.";
+        if (why) *why = LZString(@"The file isn't a bookmarks file exported from a browser.");
         return 0;
     }
 
-    title = @"Imported";
+    title = LZString(@"Imported");
     for (NSDictionary *c in [[self menu] objectForKey:BHChildren])
         if ([[c objectForKey:BHTitle] isEqualToString:title])
-            title = [NSString stringWithFormat:@"Imported %lu", (unsigned long)++n];
+            title = [NSString stringWithFormat:LZString(@"Imported %lu"), (unsigned long)++n];
     imported = newFolder(title);
 
     len = [s length];
@@ -490,7 +491,7 @@ static void appendFolder(NSMutableString *out, NSDictionary *folder, NSUInteger 
                 [stack addObject:imported];
             } else if ([stack count]) {
                 NSMutableDictionary *f = newFolder([pendingFolder length] ? pendingFolder
-                                                                          : @"Untitled Folder");
+                                                                          : LZString(@"Untitled Folder"));
                 [[[stack lastObject] objectForKey:BHChildren] addObject:f];
                 [stack addObject:f];
             }
@@ -502,7 +503,7 @@ static void appendFolder(NSMutableString *out, NSDictionary *folder, NSUInteger 
     }
 
     if (count == 0) {
-        if (why) *why = @"No bookmarks were found in the file.";
+        if (why) *why = LZString(@"No bookmarks were found in the file.");
         return 0;
     }
     [[[self menu] objectForKey:BHChildren] addObject:imported];
@@ -539,10 +540,10 @@ static void runAddBookmarkPanel(NSString *title, NSString *url, NSWindow *parent
     BHBookmarks *store = [BHBookmarks sharedBookmarks];
     NSArray *folders = [store allFolders];
     CGFloat m = METRICS_CONTENT_SIDE_MARGIN, inner = ABWidth - 2 * m;
-    NSTextField *head = SCLabel(@"Add this page to your bookmarks:", inner,
+    NSTextField *head = SCLabel(LZString(@"Add this page to your bookmarks:"), inner,
                                 METRICS_FONT_SYSTEM_REGULAR_13);
     NSTextField *site = SCLabel(BHShortURL(url), inner, METRICS_FONT_SYSTEM_REGULAR_11);
-    NSTextField *nameLabel = rowLabel(@"Name:"), *folderLabel = rowLabel(@"Folder:");
+    NSTextField *nameLabel = rowLabel(LZString(@"Name:")), *folderLabel = rowLabel(LZString(@"Folder:"));
     /* The labels' column is as wide as the widest of them. */
     CGFloat labelW = MAX(NSWidth([nameLabel frame]), NSWidth([folderLabel frame]));
     CGFloat fieldX = m + labelW + METRICS_SPACE_8, fieldW = ABWidth - m - fieldX;
@@ -592,15 +593,15 @@ static void runAddBookmarkPanel(NSString *title, NSString *url, NSWindow *parent
                 [folder selectItemAtIndex:i];
     }
 
-    add = SCButton(@"Add", NSApp, @selector(stopModal));
+    add = SCButton(LZString(@"Add"), NSApp, @selector(stopModal));
     [add setFrameOrigin:NSMakePoint(ABWidth - m - NSWidth([add frame]), METRICS_CONTENT_BOTTOM_MARGIN)];
     [add setKeyEquivalent:@"\r"];
-    cancel = SCButton(@"Cancel", NSApp, @selector(abortModal));
+    cancel = SCButton(LZString(@"Cancel"), NSApp, @selector(abortModal));
     [cancel setFrameOrigin:NSMakePoint(NSMinX([add frame]) - METRICS_BUTTON_HORIZ_INTERSPACE
                                        - NSWidth([cancel frame]), METRICS_CONTENT_BOTTOM_MARGIN)];
     [cancel setKeyEquivalent:@"\033"];
 
-    [panel setTitle:@"Add Bookmark"];
+    [panel setTitle:LZString(@"Add Bookmark")];
     [cv addSubview:head]; [cv addSubview:site]; [cv addSubview:name];
     [cv addSubview:folder]; [cv addSubview:add]; [cv addSubview:cancel];
     if (parent) {
@@ -663,7 +664,7 @@ void BHRunExportPanel(void)
     NSSavePanel *sp = [NSSavePanel savePanel];
     NSString *why = nil;
 
-    [sp setTitle:@"Export Bookmarks"];
+    [sp setTitle:LZString(@"Export Bookmarks")];
     [sp setRequiredFileType:@"html"];
     /* Without a folder the panel starts in the app's own, which is not
        writable. */
@@ -673,7 +674,7 @@ void BHRunExportPanel(void)
         return;
     }
     if (![[BHBookmarks sharedBookmarks] exportHTMLFile:[sp filename] error:&why]) {
-        NSRunAlertPanel(@"The bookmarks couldn't be exported.", @"%@", @"OK", nil, nil, why);
+        NSRunAlertPanel(LZString(@"The bookmarks couldn't be exported."), @"%@", @"OK", nil, nil, why);
     }
 }
 
@@ -683,7 +684,7 @@ void BHRunImportPanel(void)
     NSString *path, *why = nil, *folder = nil;
     NSUInteger n;
 
-    [op setTitle:@"Import Bookmarks"];
+    [op setTitle:LZString(@"Import Bookmarks")];
     [op setCanChooseDirectories:NO];
     [op setAllowsMultipleSelection:NO];
     /* Where another browser's exported file usually is; without a folder
@@ -699,9 +700,9 @@ void BHRunImportPanel(void)
         return;
     n = [[BHBookmarks sharedBookmarks] importHTMLFile:path folderTitle:&folder error:&why];
     if (n == 0)
-        NSRunAlertPanel(@"The bookmarks couldn't be imported.", @"%@", @"OK", nil, nil, why);
+        NSRunAlertPanel(LZString(@"The bookmarks couldn't be imported."), @"%@", @"OK", nil, nil, why);
     else
-        NSRunAlertPanel(@"Bookmarks imported",
-                        @"%lu bookmarks are in the folder “%@” in the Bookmarks Menu.",
-                        @"OK", nil, nil, (unsigned long)n, folder);
+        NSRunAlertPanel(LZString(@"Bookmarks imported"),
+                        LZString(@"%lu bookmarks are in the folder “%@” in the Bookmarks Menu."),
+                                 @"OK", nil, nil, (unsigned long)n, folder);
 }

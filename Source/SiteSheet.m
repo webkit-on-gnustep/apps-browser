@@ -13,6 +13,7 @@
 #import "AppearanceMetrics.h"
 #import "SheetControls.h"
 #import "WebSerial.h"
+#import "Localized.h"
 #import <WebKit/WebKit.h>
 
 /* What the page captures now, for the sheet; nil when nothing. */
@@ -22,13 +23,13 @@ static NSString *captureText(WebView *view)
     BOOL microphone = [view microphoneCaptureState] != WebMediaCaptureNone;
 
     if (camera && microphone) {
-        return @"This page is using your camera and microphone.";
+        return LZString(@"This page is using your camera and microphone.");
     }
     if (camera) {
-        return @"This page is using your camera.";
+        return LZString(@"This page is using your camera.");
     }
     if (microphone) {
-        return @"This page is using your microphone.";
+        return LZString(@"This page is using your microphone.");
     }
     return nil;
 }
@@ -58,19 +59,19 @@ static NSString *captureText(WebView *view)
     CGFloat labelW = 110.0, popupW = 120.0;
     NSUInteger i;
     NSTextField *summary = SCLabel(CSSummary(view), inner, METRICS_FONT_SYSTEM_REGULAR_13);
-    NSTextField *note = SCLabel(@"Its cookies, storage and cache are removed 30 seconds after you "
-                                @"leave it, and when Browser quits. Cookies you keep stay.",
+    NSTextField *note = SCLabel(LZString(@"Its cookies, storage and cache are removed 30 seconds after you "
+                                         @"leave it, and when Browser quits. Cookies you keep stay."),
                                 inner - 20, METRICS_FONT_SYSTEM_REGULAR_11);
-    NSTextField *heading = SCLabel([NSString stringWithFormat:@"Cookies of %@:", site], inner,
+    NSTextField *heading = SCLabel([NSString stringWithFormat:LZString(@"Cookies of %@:"), site], inner,
                                    METRICS_FONT_SYSTEM_REGULAR_13);
     NSButton *certificate = [view serverCertificate]
-        ? SCButton(@"Show Certificate…", self, @selector(showCertificate:)) : nil;
+        ? SCButton(LZString(@"Show Certificate…"), self, @selector(showCertificate:)) : nil;
     NSString *capturing = captureText(view);
     NSTextField *capture = capturing ? SCLabel(capturing, inner, METRICS_FONT_SYSTEM_BOLD_13) : nil;
-    NSButton *stop = capturing ? SCButton(@"Stop", self, @selector(stopCapture:)) : nil;
-    NSButton *done = SCButton(@"Done", self, @selector(done:));
-    NSButton *all = SCButton(@"All Websites…", self, @selector(allWebsites:));
-    NSButton *clear = SCButton(@"Clear Site Now", self, @selector(clearSite:));
+    NSButton *stop = capturing ? SCButton(LZString(@"Stop"), self, @selector(stopCapture:)) : nil;
+    NSButton *done = SCButton(LZString(@"Done"), self, @selector(done:));
+    NSButton *all = SCButton(LZString(@"All Websites…"), self, @selector(allWebsites:));
+    NSButton *clear = SCButton(LZString(@"Clear Site Now"), self, @selector(clearSite:));
     CGFloat h = METRICS_CONTENT_TOP_MARGIN + NSHeight([summary frame])
               + (certificate ? METRICS_SPACE_8 + METRICS_BUTTON_HEIGHT : 0)
               + (capture ? METRICS_BUTTON_VERT_INTERSPACE + NSHeight([capture frame])
@@ -112,7 +113,7 @@ static NSString *captureText(WebView *view)
     }
 
     y -= METRICS_BUTTON_VERT_INTERSPACE + METRICS_RADIO_BUTTON_SIZE;
-    _forget = [SCCheckbox(@"Forget this site when I leave", self, @selector(forgetChanged:), inner)
+    _forget = [SCCheckbox(LZString(@"Forget this site when I leave"), self, @selector(forgetChanged:), inner)
                   retain];
     [_forget setFrameOrigin:NSMakePoint(m, y)];
     [_forget setState:SDForgetsSite(site) ? NSOnState : NSOffState];
@@ -125,7 +126,7 @@ static NSString *captureText(WebView *view)
     y -= METRICS_BUTTON_VERT_INTERSPACE - rowGap;
     for (i = 0; i < [permissions count]; i++) {
         WebPermissions p = [[permissions objectAtIndex:i] unsignedIntegerValue];
-        NSTextField *name = SCLabel([PMNameOfPermission(p) stringByAppendingString:@":"], labelW,
+        NSTextField *name = SCLabel([PMTitleOfPermission(p) stringByAppendingString:@":"], labelW,
                                     METRICS_FONT_SYSTEM_REGULAR_13);
         y -= rowGap + rowH;
         [name setAlignment:NSRightTextAlignment];
@@ -139,13 +140,13 @@ static NSString *captureText(WebView *view)
        that back. */
     for (i = 0; i < [serialPorts count]; i++) {
         NSDictionary *granted = [serialPorts objectAtIndex:i];
-        NSButton *forget = SCButton(@"Forget", self, @selector(forgetSerialPort:));
+        NSButton *forget = SCButton(LZString(@"Forget"), self, @selector(forgetSerialPort:));
         CGFloat nameW = inner - labelW - METRICS_SPACE_8 - NSWidth([forget frame]) - METRICS_SPACE_8;
         NSTextField *portName = SCLabel([granted objectForKey:@"name"], nameW,
                                         METRICS_FONT_SYSTEM_REGULAR_13);
         y -= rowGap + rowH;
         if (i == 0) {
-            NSTextField *name = SCLabel(@"Serial ports:", labelW, METRICS_FONT_SYSTEM_REGULAR_13);
+            NSTextField *name = SCLabel(LZString(@"Serial ports:"), labelW, METRICS_FONT_SYSTEM_REGULAR_13);
             [name setAlignment:NSRightTextAlignment];
             [name setFrameOrigin:NSMakePoint(m, y + (rowH - NSHeight([name frame])) / 2)];
             [cv addSubview:name];
@@ -200,7 +201,7 @@ static NSString *captureText(WebView *view)
 - (void)forgetSerialPort:(id)sender
 {
     WSForgetPort(_site, [[sender cell] representedObject]);
-    [sender setTitle:@"Forgotten"];
+    [sender setTitle:LZString(@"Forgotten")];
     [sender setEnabled:NO];
 }
 

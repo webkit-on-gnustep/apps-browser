@@ -34,6 +34,8 @@ BOOL WAIsWebApp(void);
 /* The web app's site and name. */
 NSString *WAStartURL(void);
 NSString *WAName(void);
+/* The Browser.app a web app was made from, or another if it is gone. */
+NSString *WABrowserBundle(void);
 
 /* A web app's start script put its Browser's WebKit first in
    LD_LIBRARY_PATH: put it back as it was, so nothing the web app starts

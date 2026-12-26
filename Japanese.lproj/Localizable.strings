@@ -1,0 +1,1130 @@
+/* Source/Bookmarks.m, Source/LibraryWindow.m */
+"Untitled Folder" = "名称未設定フォルダ";
+
+/* Source/Bookmarks.m, Source/BookmarksHistoryMenus.m */
+"Bookmarks Menu" = "ブックマークメニュー";
+
+/* Source/Bookmarks.m */
+"Bookmarks Bar" = "ブックマークバー";
+
+/* Source/Bookmarks.m */
+"The file could not be written." = "ファイルを書き込めませんでした。";
+
+/* Source/Bookmarks.m */
+"The file can't be read." = "ファイルを読み込めません。";
+
+/* Source/Bookmarks.m */
+"The file isn't a bookmarks file exported from a browser." = "ブラウザから書き出したブックマークのファイルではありません。";
+
+/* Source/Bookmarks.m */
+"Imported" = "読み込んだブックマーク";
+
+/* Source/Bookmarks.m */
+"Imported %lu" = "読み込んだブックマーク %lu";
+
+/* Source/Bookmarks.m */
+"No bookmarks were found in the file." = "ファイルにブックマークが見つかりませんでした。";
+
+/* Source/Bookmarks.m */
+"Add this page to your bookmarks:" = "このページをブックマークに追加:";
+
+/* Source/Bookmarks.m */
+"Name:" = "名前:";
+
+/* Source/Bookmarks.m */
+"Folder:" = "フォルダ:";
+
+/* Source/Bookmarks.m, Source/FilterListsWindow.m, Source/WebApp.m */
+"Add" = "追加";
+
+/* Source/Bookmarks.m, Source/FilterListsWindow.m, Source/History.m, Source/LibraryWindow.m, Source/PageDialogs.m, Source/SerialChooser.m, Source/WebApp.m, Source/WebsitesWindow.m */
+"Cancel" = "キャンセル";
+
+/* Source/Bookmarks.m */
+"Add Bookmark" = "ブックマークを追加";
+
+/* Source/Bookmarks.m */
+"Export Bookmarks" = "ブックマークを書き出す";
+
+/* Source/Bookmarks.m */
+"The bookmarks couldn't be exported." = "ブックマークを書き出せませんでした。";
+
+/* Source/Bookmarks.m */
+"Import Bookmarks" = "ブックマークを読み込む";
+
+/* Source/Bookmarks.m */
+"The bookmarks couldn't be imported." = "ブックマークを読み込めませんでした。";
+
+/* Source/Bookmarks.m */
+"Bookmarks imported" = "ブックマークを読み込みました";
+
+/* Source/Bookmarks.m */
+"%lu bookmarks are in the folder “%@” in the Bookmarks Menu." = "%1$lu 個のブックマークを、ブックマークメニューのフォルダ「%2$@」に入れました。";
+
+/* Source/BookmarksHistoryMenus.m */
+"(Empty)" = "(空)";
+
+/* Source/BookmarksHistoryMenus.m */
+"Recently Closed" = "最近閉じた項目";
+
+/* Source/BookmarksHistoryMenus.m, Source/BrowserToolbar.m, Source/ContextMenu.m, Source/main.m */
+"Back" = "戻る";
+
+/* Source/BookmarksHistoryMenus.m, Source/BrowserToolbar.m, Source/ContextMenu.m, Source/main.m */
+"Forward" = "進む";
+
+/* Source/BookmarksHistoryMenus.m */
+"Home" = "ホーム";
+
+/* Source/BookmarksHistoryMenus.m */
+"Show All History" = "すべての履歴を表示";
+
+/* Source/BookmarksHistoryMenus.m */
+"(None)" = "(なし)";
+
+/* Source/BookmarksHistoryMenus.m, Source/LibraryWindow.m */
+"Today" = "今日";
+
+/* Source/BookmarksHistoryMenus.m, Source/LibraryWindow.m */
+"Clear History…" = "履歴を消去...";
+
+/* Source/BookmarksHistoryMenus.m */
+"Add Bookmark…" = "ブックマークを追加...";
+
+/* Source/BookmarksHistoryMenus.m */
+"Show All Bookmarks" = "すべてのブックマークを表示";
+
+/* Source/BookmarksHistoryMenus.m */
+"Import Bookmarks…" = "ブックマークを読み込む...";
+
+/* Source/BookmarksHistoryMenus.m */
+"Export Bookmarks…" = "ブックマークを書き出す...";
+
+/* Source/BookmarksHistoryMenus.m, Source/main.m */
+"File" = "ファイル";
+
+/* Source/BookmarksHistoryMenus.m */
+"Reopen Closed Tab" = "閉じたタブを開き直す";
+
+/* Source/BookmarksHistoryMenus.m, Source/BrowserFeatures.m, Source/main.m */
+"Window" = "ウインドウ";
+
+/* Source/BookmarksHistoryMenus.m, Source/BrowserFeatures.m, Source/main.m */
+"View" = "表示";
+
+/* Source/BookmarksHistoryMenus.m, Source/LibraryWindow.m */
+"History" = "履歴";
+
+/* Source/BookmarksHistoryMenus.m */
+"Bookmarks" = "ブックマーク";
+
+/* Source/BookmarkStar.m */
+"This page is in your bookmarks. Add it again" = "このページはブックマークにあります。もう一度追加します";
+
+/* Source/BookmarkStar.m */
+"Add this page to your bookmarks" = "このページをブックマークに追加します";
+
+/* Source/BrowserFeatures.m, Source/main.m */
+"Edit" = "編集";
+
+/* Source/BrowserFeatures.m */
+"Find" = "検索";
+
+/* Source/BrowserFeatures.m */
+"Find…" = "検索...";
+
+/* Source/BrowserFeatures.m */
+"Find Next" = "次を検索";
+
+/* Source/BrowserFeatures.m */
+"Find Previous" = "前を検索";
+
+/* Source/BrowserFeatures.m */
+"Use Selection for Find" = "選択部分を検索に使用";
+
+/* Source/BrowserFeatures.m */
+"Zoom In" = "拡大";
+
+/* Source/BrowserFeatures.m */
+"Zoom Out" = "縮小";
+
+/* Source/BrowserFeatures.m */
+"Actual Size" = "実際のサイズ";
+
+/* Source/BrowserFeatures.m, Source/BrowserTab.m, Source/Downloads.m */
+"Downloads" = "ダウンロード";
+
+/* Source/BrowserTab.m, Source/History.m, Source/main.m */
+"New Tab" = "新規タブ";
+
+/* Source/BrowserTab.m, Source/History.m */
+"Untitled" = "名称未設定";
+
+/* Source/BrowserTab.m, Source/History.m */
+"Failed to load" = "読み込めませんでした";
+
+/* Source/BrowserTab.m */
+"Could not open this page" = "このページを開けませんでした";
+
+/* Source/BrowserTab.m, Source/Downloads.m */
+"file" = "ファイル";
+
+/* Source/BrowserTab.m, Source/Downloads.m */
+"%.1f GB" = "%.1f GB";
+
+/* Source/BrowserTab.m */
+"%.0f MB" = "%.0f MB";
+
+/* Source/BrowserTab.m, Source/Downloads.m */
+"%.0f KB" = "%.0f KB";
+
+/* Source/BrowserTab.m, Source/Downloads.m */
+"%lld bytes" = "%lld バイト";
+
+/* Source/BrowserTab.m */
+"Downloading %@..." = "%@ をダウンロード中...";
+
+/* Source/BrowserTab.m */
+"Downloading %@ - %d%% (%@ of %@)" = "%1$@ をダウンロード中 - %2$d%% (%4$@ 中 %3$@)";
+
+/* Source/BrowserTab.m */
+"Downloading %@ - %@" = "%1$@ をダウンロード中 - %2$@";
+
+/* Source/BrowserTab.m */
+"Downloaded %@ to %@" = "%1$@ を %2$@ にダウンロードしました";
+
+/* Source/BrowserTab.m */
+"Stopped downloading %@" = "%@ のダウンロードを停止しました";
+
+/* Source/BrowserTab.m */
+"Download of %@ failed: %@" = "%1$@ をダウンロードできませんでした: %2$@";
+
+/* Source/BrowserToolbar.m, Source/BrowserWindowController.m */
+"Reload this page" = "このページを再読み込みします";
+
+/* Source/BrowserToolbar.m */
+"Enter a URL or search term" = "URL または検索語を入力";
+
+/* Source/BrowserToolbar.m */
+"Back/Forward" = "戻る/進む";
+
+/* Source/BrowserToolbar.m, Source/ContextMenu.m, Source/main.m */
+"Reload" = "再読み込み";
+
+/* Source/BrowserToolbar.m, Source/LibraryWindow.m */
+"Address" = "アドレス";
+
+/* Source/BrowserToolbar.m, Source/WebsitesWindow.m */
+"Search" = "検索";
+
+/* Source/BrowserWindowController.m, Source/main.m */
+"Browser" = "ブラウザ";
+
+/* Source/BrowserWindowController.m */
+" (Private)" = " (プライベート)";
+
+/* Source/BrowserWindowController.m */
+"Stop loading this page" = "このページの読み込みを停止します";
+
+/* Source/BrowserWindowController.m */
+"Loading..." = "読み込み中...";
+
+/* Source/ConnectionSecurity.m */
+"it is not signed by an authority this computer trusts" = "このコンピュータが信頼する認証局の署名がありません";
+
+/* Source/ConnectionSecurity.m */
+"it was made for a different site" = "別のサイトのために作られています";
+
+/* Source/ConnectionSecurity.m */
+"it is not valid yet" = "まだ有効期間になっていません";
+
+/* Source/ConnectionSecurity.m */
+"it has expired" = "有効期限が切れています";
+
+/* Source/ConnectionSecurity.m */
+"it has been revoked" = "失効しています";
+
+/* Source/ConnectionSecurity.m */
+"it uses weak encryption" = "弱い暗号を使っています";
+
+/* Source/ConnectionSecurity.m */
+"it could not be checked" = "確認できませんでした";
+
+/* Source/ConnectionSecurity.m */
+", and " = "。また、";
+
+/* Source/ConnectionSecurity.m */
+"The connection to %@ is not encrypted. Others on the network could read or change what you send and see, so do not enter passwords or card numbers here." = "%@ への接続は暗号化されていません。送信する内容や表示される内容を、ネットワーク上の他人に読まれたり変えられたりするおそれがあります。パスワードやカード番号を入力しないでください。";
+
+/* Source/ConnectionSecurity.m */
+"The connection to %@ is encrypted, and %@ vouches that you are connected to %@." = "%1$@ への接続は暗号化されています。接続先が %3$@ であることは、%2$@ が保証しています。";
+
+/* Source/ConnectionSecurity.m */
+"an authority" = "認証局";
+
+/* Source/ConnectionSecurity.m */
+"The connection to %@ is encrypted, and %@ has checked that the site is run by %@." = "%1$@ への接続は暗号化されています。サイトの運営者が %3$@ であることは、%2$@ が確認しています。";
+
+/* Source/ConnectionSecurity.m */
+"the organization named in its certificate" = "証明書に記載された組織";
+
+/* Source/ConnectionSecurity.m */
+"The certificate of %@ cannot be trusted: %@. You chose to visit the site anyway." = "%1$@ の証明書は信頼できません: %2$@。それでもサイトを開くことを選びました。";
+
+/* Source/ConnectionSecurity.m */
+"The connection to %@ is encrypted, but parts of this page were loaded without encryption, so others could have changed them." = "%@ への接続は暗号化されていますが、このページの一部は暗号化されずに読み込まれたため、他人に変えられているおそれがあります。";
+
+/* Source/ConnectionSecurity.m */
+"This page did not come over the network." = "このページはネットワークから読み込まれたものではありません。";
+
+/* Source/ConnectionSecurity.m */
+"Not secure" = "保護されていません";
+
+/* Source/ConnectionSecurity.m */
+"Secure connection" = "保護された接続";
+
+/* Source/ConnectionSecurity.m */
+"Secure connection to %@" = "%@ への保護された接続";
+
+/* Source/ConnectionSecurity.m */
+"Not fully secure" = "完全には保護されていません";
+
+/* Source/ConnectionSecurity.m */
+"Issued to\n    %@\n\n" = "発行先\n    %@\n\n";
+
+/* Source/ConnectionSecurity.m */
+"Issued by\n    %@\n\n" = "発行者\n    %@\n\n";
+
+/* Source/ConnectionSecurity.m */
+"Valid from\n    %@\nuntil\n    %@\n\n" = "有効期間の開始\n    %@\n有効期間の終了\n    %@\n\n";
+
+/* Source/ConnectionSecurity.m */
+"For the sites\n    %@\n\n" = "対象のサイト\n    %@\n\n";
+
+/* Source/ConnectionSecurity.m */
+"SHA-256 fingerprint\n    %@\n" = "SHA-256 フィンガープリント\n    %@\n";
+
+/* Source/ConnectionSecurity.m */
+"Certificate" = "証明書";
+
+/* Source/ConnectionSecurity.m, Source/FindBar.m, Source/SiteSheet.m, Source/SponsorSkip.m */
+"Done" = "完了";
+
+/* Source/ConnectionSecurity.m */
+"Connection" = "接続";
+
+/* Source/ConnectionSecurity.m */
+"This connection is not private" = "この接続は安全ではありません";
+
+/* Source/ConnectionSecurity.m */
+"The certificate of %@ cannot be trusted: %@. Someone may be trying to read or change what you send to it, such as passwords or card numbers." = "%1$@ の証明書は信頼できません: %2$@。パスワードやカード番号など、送信する内容を誰かが読み取ったり変えたりしようとしているおそれがあります。";
+
+/* Source/ConnectionSecurity.m */
+"Go Back" = "戻る";
+
+/* Source/ConnectionSecurity.m, Source/SiteSheet.m */
+"Show Certificate…" = "証明書を表示...";
+
+/* Source/ConnectionSecurity.m */
+"Visit Anyway" = "それでも開く";
+
+/* Source/ConnectionSecurity.m */
+"The certificate of %@ cannot be trusted: %@." = "%1$@ の証明書は信頼できません: %2$@。";
+
+/* Source/ContentBlocking.m */
+"%@ rules from %lu list in force." = "%2$lu 個のリストの %1$@ 件のルールが有効です。";
+
+/* Source/ContentBlocking.m */
+"%@ rules from %lu lists in force." = "%2$lu 個のリストの %1$@ 件のルールが有効です。";
+
+/* Source/ContentBlocking.m */
+"Not a filter list" = "フィルタリストではありません";
+
+/* Source/ContentBlocking.m */
+"Could not be downloaded" = "ダウンロードできませんでした";
+
+/* Source/ContentBlocking.m */
+"Could not be saved" = "保存できませんでした";
+
+/* Source/ContentBlocking.m */
+"The scriptlets could not be saved." = "スクリプトレットを保存できませんでした。";
+
+/* Source/ContentBlocking.m */
+"No filter list is on." = "オンになっているフィルタリストはありません。";
+
+/* Source/ContentBlocking.m */
+"Preparing the rules… (%lu of %lu)" = "ルールを準備中... (%1$lu / %2$lu)";
+
+/* Source/ContentBlocking.m */
+"The rules could not be prepared: %@" = "ルールを準備できませんでした: %@";
+
+/* Source/ContentBlocking.m */
+"Preparing the rules…" = "ルールを準備中...";
+
+/* Source/ContentBlocking.m */
+"Reading the filter lists…" = "フィルタリストを読み込み中...";
+
+/* Source/ContentBlocking.m */
+"Downloading the filter lists…" = "フィルタリストをダウンロード中...";
+
+/* Source/ContentBlocking.m */
+"Content blocking is off." = "コンテンツのブロックはオフです。";
+
+/* Source/ContextMenu.m */
+"Save Image" = "イメージを保存";
+
+/* Source/ContextMenu.m */
+"Open Link in New Tab" = "リンクを新規タブで開く";
+
+/* Source/ContextMenu.m */
+"Open Link in New Window" = "リンクを新規ウインドウで開く";
+
+/* Source/ContextMenu.m */
+"Download Linked File" = "リンク先のファイルをダウンロード";
+
+/* Source/ContextMenu.m */
+"Copy Link" = "リンクをコピー";
+
+/* Source/ContextMenu.m */
+"Save Image…" = "イメージを保存...";
+
+/* Source/ContextMenu.m */
+"Copy Image" = "イメージをコピー";
+
+/* Source/ContextMenu.m, Source/main.m */
+"Cut" = "カット";
+
+/* Source/ContextMenu.m, Source/main.m */
+"Copy" = "コピー";
+
+/* Source/ContextMenu.m, Source/main.m */
+"Paste" = "ペースト";
+
+/* Source/ContextMenu.m */
+"Search %@ for “%@”" = "%1$@ で「%2$@」を検索";
+
+/* Source/CookieList.m */
+"Keep" = "保持";
+
+/* Source/CookieList.m */
+"Name" = "名前";
+
+/* Source/CookieList.m */
+"Expires" = "有効期限";
+
+/* Source/CookieList.m */
+"When Browser quits" = "ブラウザの終了時";
+
+/* Source/Downloads.m */
+"Browser quit before it finished" = "完了する前にブラウザが終了しました";
+
+/* Source/Downloads.m, Source/WebsitesWindow.m */
+"%.1f MB" = "%.1f MB";
+
+/* Source/Downloads.m */
+"%d s left" = "残り %d 秒";
+
+/* Source/Downloads.m */
+"%d min left" = "残り %d 分";
+
+/* Source/Downloads.m */
+"%.1f h left" = "残り %.1f 時間";
+
+/* Source/Downloads.m */
+"%@ · done" = "%@ · 完了";
+
+/* Source/Downloads.m */
+"Stopped" = "停止しました";
+
+/* Source/Downloads.m */
+"Failed · %@" = "失敗 · %@";
+
+/* Source/Downloads.m */
+"unknown error" = "不明なエラー";
+
+/* Source/Downloads.m */
+"%@ of %@" = "%2$@ 中 %1$@";
+
+/* Source/Downloads.m */
+" · %@/s" = " · %@/秒";
+
+/* Source/Downloads.m, Source/SiteSheet.m */
+"Stop" = "停止";
+
+/* Source/Downloads.m */
+"Stop this download" = "このダウンロードを停止します";
+
+/* Source/Downloads.m */
+"Show" = "表示";
+
+/* Source/Downloads.m */
+"Show the file in Workspace" = "ファイルを Workspace で表示します";
+
+/* Source/Downloads.m */
+"Open" = "開く";
+
+/* Source/Downloads.m */
+"Open the file" = "ファイルを開きます";
+
+/* Source/Downloads.m */
+"Retry" = "再試行";
+
+/* Source/Downloads.m */
+"Download it again" = "もう一度ダウンロードします";
+
+/* Source/Downloads.m */
+"the file couldn't be created" = "ファイルを作成できませんでした";
+
+/* Source/Downloads.m */
+"the server answered %ld" = "サーバの応答: %ld";
+
+/* Source/Downloads.m */
+"1 download" = "1 件のダウンロード";
+
+/* Source/Downloads.m */
+"%lu downloads" = "%lu 件のダウンロード";
+
+/* Source/Downloads.m */
+"Clear" = "消去";
+
+/* Source/Downloads.m */
+"Remove finished, stopped and failed downloads from the list" = "完了、停止、失敗したダウンロードをリストから消します";
+
+/* Source/FilterListsWindow.m */
+"Filter Lists" = "フィルタリスト";
+
+/* Source/FilterListsWindow.m */
+"Update Now" = "今すぐ更新";
+
+/* Source/FilterListsWindow.m */
+"Add a filter list by its address" = "アドレスを指定してフィルタリストを追加します";
+
+/* Source/FilterListsWindow.m */
+"Remove the chosen list of your own" = "選択した自分のリストを取り除きます";
+
+/* Source/FilterListsWindow.m */
+"Ads, trackers and malware are blocked with these lists, as in uBlock Origin:" = "uBlock Origin と同じく、次のリストで広告、追跡、マルウェアをブロックします:";
+
+/* Source/FilterListsWindow.m */
+"On" = "オン";
+
+/* Source/FilterListsWindow.m */
+"List" = "リスト";
+
+/* Source/FilterListsWindow.m */
+"Kind" = "種類";
+
+/* Source/FilterListsWindow.m */
+"Updated" = "更新日時";
+
+/* Source/FilterListsWindow.m */
+"Address of a filter list in uBlock Origin's or a hosts file's format:" = "フィルタリストのアドレス (uBlock Origin または hosts ファイルの形式):";
+
+/* Source/FilterListsWindow.m */
+"Not yet" = "未取得";
+
+/* Source/FindBar.m */
+"Find in page" = "ページ内を検索";
+
+/* Source/FindBar.m */
+"Find Previous (⇧⌘G)" = "前を検索 (⇧⌘G)";
+
+/* Source/FindBar.m */
+"Find Next (⌘G)" = "次を検索 (⌘G)";
+
+/* Source/FindBar.m */
+"Match case" = "大小を区別";
+
+/* Source/FindBar.m */
+"Can't search this page" = "このページは検索できません";
+
+/* Source/FindBar.m */
+"Not found" = "見つかりません";
+
+/* Source/FindBar.m */
+"%d of %d%@" = "%1$d / %2$d%3$@";
+
+/* Source/History.m */
+"Clear the pages you visited in:" = "次の期間に表示したページの履歴を消去:";
+
+/* Source/History.m */
+"Recently Closed is cleared too. Bookmarks are kept." = "「最近閉じた項目」も消去されます。ブックマークは残ります。";
+
+/* Source/History.m */
+"Clear History" = "履歴を消去";
+
+/* Source/History.m */
+"the last hour" = "この 1 時間";
+
+/* Source/History.m */
+"today" = "今日";
+
+/* Source/History.m */
+"today and yesterday" = "今日と昨日";
+
+/* Source/History.m */
+"all history" = "すべての履歴";
+
+/* Source/LibraryWindow.m */
+"Move" = "移動";
+
+/* Source/LibraryWindow.m */
+"Up" = "上";
+
+/* Source/LibraryWindow.m */
+"Down" = "下";
+
+/* Source/LibraryWindow.m */
+"Delete" = "削除";
+
+/* Source/LibraryWindow.m */
+"New Folder" = "新規フォルダ";
+
+/* Source/LibraryWindow.m */
+"Rename" = "名前変更";
+
+/* Source/LibraryWindow.m */
+"Import…" = "読み込み...";
+
+/* Source/LibraryWindow.m */
+"Title" = "タイトル";
+
+/* Source/LibraryWindow.m */
+"Visited" = "表示時刻";
+
+/* Source/LibraryWindow.m */
+"Into %@" = "%@ の中へ";
+
+/* Source/LibraryWindow.m */
+"Yesterday" = "昨日";
+
+/* Source/LibraryWindow.m */
+"%A, %e %B %Y" = "%Y年%m月%d日 (%a)";
+
+/* Source/LibraryWindow.m */
+"No pages in your history match." = "一致するページは履歴にありません。";
+
+/* Source/LibraryWindow.m */
+"No history" = "履歴なし";
+
+/* Source/LibraryWindow.m */
+"No bookmarks match." = "一致するブックマークはありません。";
+
+/* Source/LibraryWindow.m */
+"No bookmarks in this folder" = "このフォルダにブックマークはありません";
+
+/* Source/LibraryWindow.m */
+"Search history" = "履歴を検索";
+
+/* Source/LibraryWindow.m */
+"Search bookmarks" = "ブックマークを検索";
+
+/* Source/LibraryWindow.m */
+"Bookmarks - %@" = "ブックマーク - %@";
+
+/* Source/LibraryWindow.m */
+"Delete the folder and the bookmarks in it?" = "フォルダと、その中のブックマークを削除しますか?";
+
+/* Source/LibraryWindow.m */
+"“%@” has %lu items." = "「%1$@」には %2$lu 項目あります。";
+
+/* Source/LibraryWindow.m */
+"Folder, %lu item" = "フォルダ、%lu 項目";
+
+/* Source/LibraryWindow.m */
+"Folder, %lu items" = "フォルダ、%lu 項目";
+
+/* Source/main.m */
+"About %@" = "%@ について";
+
+/* Source/main.m */
+"Hide %@" = "%@ を隠す";
+
+/* Source/main.m */
+"Hide Others" = "ほかを隠す";
+
+/* Source/main.m */
+"Show All" = "すべてを表示";
+
+/* Source/main.m */
+"Quit %@" = "%@ を終了";
+
+/* Source/main.m */
+"Preferences…" = "環境設定...";
+
+/* Source/main.m, Source/WebsitesWindow.m */
+"Cookies and Website Data" = "Cookie と Web サイトのデータ";
+
+/* Source/main.m */
+"Select All" = "すべてを選択";
+
+/* Source/main.m */
+"Developer" = "開発";
+
+/* Source/main.m */
+"Developer Tools" = "開発ツール";
+
+/* Source/main.m */
+"View Source" = "ソースを表示";
+
+/* Source/main.m */
+"Web MIDI Test Page" = "Web MIDI テストページ";
+
+/* Source/main.m */
+"Web Serial Test Page" = "Web Serial テストページ";
+
+/* Source/main.m */
+"Enter Full Screen" = "フルスクリーンにする";
+
+/* Source/main.m */
+"New Window" = "新規ウインドウ";
+
+/* Source/main.m */
+"New Private Window" = "新規プライベートウインドウ";
+
+/* Source/main.m */
+"Open Location…" = "アドレスを開く...";
+
+/* Source/main.m, Source/TabStrip.m */
+"Close Tab" = "タブを閉じる";
+
+/* Source/main.m */
+"Add to Dock…" = "Dock に追加...";
+
+/* Source/main.m */
+"Open in Browser" = "ブラウザで開く";
+
+/* Source/main.m */
+"Close Window" = "ウインドウを閉じる";
+
+/* Source/main.m */
+"[The page's source is not valid %@ text.]" = "[ページのソースは正しい %@ テキストではありません。]";
+
+/* Source/main.m */
+"Test Page" = "テストページ";
+
+/* Source/main.m */
+"%@.html is missing from Browser's resources." = "%@.html がブラウザのリソースにありません。";
+
+/* Source/main.m */
+"Source of %@" = "%@ のソース";
+
+/* Source/main.m */
+"Exit Full Screen" = "フルスクリーンを解除";
+
+/* Source/main.m */
+"WebKit does not list this page as inspectable." = "WebKit は、このページを調査できるページとして挙げていません。";
+
+/* Source/PageDialogs.m */
+"The page at %@ says:" = "%@ のページからのメッセージ:";
+
+/* Source/PageDialogs.m */
+"This page says:" = "このページからのメッセージ:";
+
+/* Source/PageDialogs.m */
+"Leave this page?" = "このページを離れますか?";
+
+/* Source/PageDialogs.m */
+"Changes you made on it may not be saved." = "ページで行った変更が保存されないことがあります。";
+
+/* Source/PageDialogs.m */
+"Stay on Page" = "ページにとどまる";
+
+/* Source/PageDialogs.m */
+"Leave Page" = "ページを離れる";
+
+/* Source/PageDialogs.m */
+"Log In to the Proxy %@" = "プロキシ %@ にログイン";
+
+/* Source/PageDialogs.m */
+"Log In to %@" = "%@ にログイン";
+
+/* Source/PageDialogs.m */
+"The user name or password was not accepted. Try again." = "ユーザ名またはパスワードが受け付けられませんでした。もう一度入力してください。";
+
+/* Source/PageDialogs.m */
+"The site says: “%@”" = "サイトからのメッセージ:「%@」";
+
+/* Source/PageDialogs.m */
+"The site asks for a user name and password." = "サイトがユーザ名とパスワードを求めています。";
+
+/* Source/PageDialogs.m */
+"User name:" = "ユーザ名:";
+
+/* Source/PageDialogs.m */
+"Password:" = "パスワード:";
+
+/* Source/PageDialogs.m */
+"Log In" = "ログイン";
+
+/* Source/PageRecovery.m */
+"It used more memory than a page may." = "ページに許された量を超えるメモリを使いました。";
+
+/* Source/PageRecovery.m */
+"You stopped it because it was not responding." = "応答しなかったため、停止しました。";
+
+/* Source/PageRecovery.m */
+"Something went wrong while showing it." = "表示中に問題が起きました。";
+
+/* Source/PageRecovery.m */
+"Page stopped working" = "ページが動作を停止しました";
+
+/* Source/PageRecovery.m */
+"This page stopped working" = "このページは動作を停止しました";
+
+/* Source/PageRecovery.m */
+"The rest of Browser is not affected." = "ブラウザのほかの部分に影響はありません。";
+
+/* Source/PageRecovery.m */
+"Load the page again" = "ページをもう一度読み込む";
+
+/* Source/PageRecovery.m */
+"This page is not responding" = "このページは応答していません";
+
+/* Source/PageRecovery.m */
+"“%@” is busy and does not answer. You can wait for it, or stop it; the other tabs keep working either way." = "「%@」は処理中で応答しません。このまま待つか、停止できます。どちらの場合も、ほかのタブは引き続き使えます。";
+
+/* Source/PageRecovery.m */
+"Wait" = "待つ";
+
+/* Source/PageRecovery.m */
+"Stop Page" = "ページを停止";
+
+/* Source/PageZoom.m */
+"Zoom %d%%" = "拡大率 %d%%";
+
+/* Source/Permissions.m */
+"Camera" = "カメラ";
+
+/* Source/Permissions.m */
+"Microphone" = "マイク";
+
+/* Source/Permissions.m */
+"Notifications" = "通知";
+
+/* Source/Permissions.m */
+"%@ allowed" = "%@: 許可";
+
+/* Source/Permissions.m */
+"%@ blocked" = "%@: 禁止";
+
+/* Source/Permissions.m */
+"Ask" = "確認";
+
+/* Source/Permissions.m, Source/SerialChooser.m */
+"Allow" = "許可";
+
+/* Source/Permissions.m */
+"Block" = "禁止";
+
+/* Source/Permissions.m */
+"use your camera and microphone" = "カメラとマイクの使用";
+
+/* Source/Permissions.m */
+"use your camera" = "カメラの使用";
+
+/* Source/Permissions.m */
+"use your microphone" = "マイクの使用";
+
+/* Source/Permissions.m */
+"use your MIDI devices, including changing their settings" = "MIDI 装置の使用 (設定の変更を含む)";
+
+/* Source/Permissions.m */
+"use your MIDI devices" = "MIDI 装置の使用";
+
+/* Source/Permissions.m */
+"show notifications" = "通知の表示";
+
+/* Source/Permissions.m */
+"Allow “%@” to %@?" = "「%1$@」に%2$@を許可しますか?";
+
+/* Source/Permissions.m */
+"Browser remembers your answer for this site. You can change it from the lock in the address field." = "ブラウザは、このサイトへの回答を記憶します。アドレス欄の錠前から変更できます。";
+
+/* Source/Permissions.m */
+"Don't Allow" = "許可しない";
+
+/* Source/Permissions.m */
+"Allow “%@” to use its cookies and website data on “%@”?" = "「%2$@」で「%1$@」が自分の Cookie と Web サイトのデータを使うことを許可しますか?";
+
+/* Source/Permissions.m */
+"This lets it sign you in or remember you here, as a sign-in box from another site needs to. It also lets “%@” see that you use “%@”." = "許可すると、別のサイトのサインイン欄のように、ここでサインインしたり、あなたを記憶したりできます。また、あなたが「%2$@」を使っていることが「%1$@」に分かります。";
+
+/* Source/Preferences.m */
+"Preferences" = "環境設定";
+
+/* Source/Preferences.m */
+"General" = "一般";
+
+/* Source/Preferences.m */
+"Homepage:" = "ホームページ:";
+
+/* Source/Preferences.m */
+"Set to Current Page" = "現在のページに設定";
+
+/* Source/Preferences.m */
+"Search engine:" = "検索エンジン:";
+
+/* Source/Preferences.m */
+"At launch:" = "起動時:";
+
+/* Source/Preferences.m */
+"Reopen windows and tabs from last time" = "前回のウインドウとタブを開き直す";
+
+/* Source/Preferences.m */
+"Default browser:" = "標準のブラウザ:";
+
+/* Source/Preferences.m */
+"Make Browser the Default" = "ブラウザを標準にする";
+
+/* Source/Preferences.m */
+"Browser opens web links and pages." = "Web のリンクとページはブラウザで開きます。";
+
+/* Source/Preferences.m */
+"Privacy" = "プライバシー";
+
+/* Source/Preferences.m */
+"Privacy:" = "プライバシー:";
+
+/* Source/Preferences.m */
+"Prevent cross-site tracking" = "サイト間の追跡を防ぐ";
+
+/* Source/Preferences.m */
+"Block cookies from other sites" = "ほかのサイトの Cookie をブロック";
+
+/* Source/Preferences.m */
+"Ask websites not to track me" = "Web サイトに追跡しないよう求める";
+
+/* Source/Preferences.m */
+"Remove tracking codes from addresses" = "アドレスから追跡用のコードを取り除く";
+
+/* Source/Preferences.m */
+"Keep videos quiet until I play them" = "再生するまでビデオの音を出さない";
+
+/* Source/Preferences.m */
+"Cookies and Website Data…" = "Cookie と Web サイトのデータ...";
+
+/* Source/Preferences.m */
+"Content" = "コンテンツ";
+
+/* Source/Preferences.m */
+"Ads:" = "広告:";
+
+/* Source/Preferences.m */
+"Block ads, trackers and malware" = "広告、追跡、マルウェアをブロック";
+
+/* Source/Preferences.m */
+"Filter Lists…" = "フィルタリスト...";
+
+/* Source/Preferences.m */
+"Videos:" = "ビデオ:";
+
+/* Source/Preferences.m */
+"Skip sponsors in YouTube videos" = "YouTube ビデオのスポンサー部分を飛ばす";
+
+/* Source/Preferences.m */
+"Choose What to Skip…" = "飛ばす部分を選択...";
+
+/* Source/SerialChooser.m */
+"“%@” wants to connect to a serial port." = "「%@」がシリアルポートに接続しようとしています。";
+
+/* Source/SerialChooser.m */
+"No compatible devices found." = "対応する装置が見つかりません。";
+
+/* Source/SerialChooser.m */
+"Connect" = "接続";
+
+/* Source/SerialChooser.m */
+"Serial Port" = "シリアルポート";
+
+/* Source/SerialChooser.m */
+"Browser needs permission to use serial ports." = "シリアルポートを使うには、ブラウザに許可が必要です。";
+
+/* Source/SerialChooser.m */
+"Your account may not use “%@”. Allow Browser to give you access to it? You will be asked for your password." = "あなたのアカウントでは「%@」を使えません。使えるようにすることをブラウザに許可しますか? パスワードの入力が必要です。";
+
+/* Source/SerialChooser.m */
+"Adds your account to the “%@” group, so serial ports open without asking from your next login on." = "アカウントをグループ「%@」に追加します。次のログインからは、確認なしでシリアルポートを開けます。";
+
+/* Source/SerialChooser.m */
+"Also allow this from now on" = "今後も許可する";
+
+/* Source/SerialChooser.m */
+"Serial port access" = "シリアルポートの使用";
+
+/* Source/SiteSheet.m */
+"This page is using your camera and microphone." = "このページはカメラとマイクを使用中です。";
+
+/* Source/SiteSheet.m */
+"This page is using your camera." = "このページはカメラを使用中です。";
+
+/* Source/SiteSheet.m */
+"This page is using your microphone." = "このページはマイクを使用中です。";
+
+/* Source/SiteSheet.m */
+"Its cookies, storage and cache are removed 30 seconds after you leave it, and when Browser quits. Cookies you keep stay." = "サイトを離れて 30 秒後と、ブラウザの終了時に、Cookie、ストレージ、キャッシュを削除します。保持する Cookie は残ります。";
+
+/* Source/SiteSheet.m, Source/WebsitesWindow.m */
+"Cookies of %@:" = "%@ の Cookie:";
+
+/* Source/SiteSheet.m */
+"All Websites…" = "すべての Web サイト...";
+
+/* Source/SiteSheet.m */
+"Clear Site Now" = "今すぐサイトを消去";
+
+/* Source/SiteSheet.m */
+"Forget this site when I leave" = "離れたらこのサイトのデータを削除";
+
+/* Source/SiteSheet.m */
+"Forget" = "取り消す";
+
+/* Source/SiteSheet.m */
+"Serial ports:" = "シリアルポート:";
+
+/* Source/SiteSheet.m */
+"Forgotten" = "取り消し済み";
+
+/* Source/SponsorSegments.m */
+"Sponsors" = "スポンサー";
+
+/* Source/SponsorSegments.m */
+"Unpaid and self promotion" = "無償の宣伝と自己宣伝";
+
+/* Source/SponsorSegments.m */
+"Reminders to like or subscribe" = "高評価や登録のお願い";
+
+/* Source/SponsorSegments.m */
+"Intermissions and intro animations" = "休憩とオープニング";
+
+/* Source/SponsorSegments.m */
+"End cards and credits" = "終了画面とクレジット";
+
+/* Source/SponsorSegments.m */
+"Previews and recaps" = "予告とこれまでのあらすじ";
+
+/* Source/SponsorSegments.m */
+"Filler and tangents" = "余談と脱線";
+
+/* Source/SponsorSegments.m */
+"Non-music parts of music videos" = "ミュージックビデオの音楽以外の部分";
+
+/* Source/SponsorSkip.m */
+"Skip these parts of YouTube videos, as SponsorBlock's contributors marked them:" = "SponsorBlock の協力者が印を付けた、YouTube ビデオの次の部分を飛ばします:";
+
+/* Source/SponsorSkip.m */
+"Segments from SponsorBlock (sponsor.ajay.app) by its contributors, under CC BY-NC-SA 4.0. Only the start of a hash of the video goes there, not which video you watch." = "区間の情報は SponsorBlock (sponsor.ajay.app) の協力者によるもので、CC BY-NC-SA 4.0 で提供されています。送信するのはビデオのハッシュの先頭だけで、どのビデオを見ているかは送りません。";
+
+/* Source/SponsorSkip.m */
+"Skipping in Videos" = "ビデオで飛ばす部分";
+
+/* Source/TabStrip.m */
+"Tab" = "タブ";
+
+/* Source/TabStrip.m */
+"Unmute Tab" = "タブの消音を解除";
+
+/* Source/TabStrip.m */
+"Mute Tab" = "タブを消音";
+
+/* Source/TabStrip.m */
+"Unpin Tab" = "タブの固定を解除";
+
+/* Source/TabStrip.m */
+"Pin Tab" = "タブを固定";
+
+/* Source/TabStrip.m */
+"Duplicate Tab" = "タブを複製";
+
+/* Source/TabStrip.m */
+"Close Other Tabs" = "ほかのタブを閉じる";
+
+/* Source/WebApp.m */
+"Can't create %@." = "%@ を作成できません。";
+
+/* Source/WebApp.m */
+"Can't copy Browser into the new app." = "ブラウザを新しいアプリにコピーできません。";
+
+/* Source/WebApp.m */
+"Can't write the new app's Info-gnustep.plist." = "新しいアプリの Info-gnustep.plist を書き込めません。";
+
+/* Source/WebApp.m */
+"Add this website to the Dock as an app:" = "この Web サイトをアプリとして Dock に追加:";
+
+/* Source/WebApp.m */
+"Add to Dock" = "Dock に追加";
+
+/* Source/WebApp.m */
+"The web app couldn't be made." = "Web アプリを作成できませんでした。";
+
+/* Source/WebApp.m */
+"Only a website (http or https) can be added to the Dock." = "Dock に追加できるのは Web サイト (http または https) だけです。";
+
+/* Source/WebSerial.m */
+"Browser could not add you to the group “%@”: %@" = "あなたをグループ「%1$@」に追加できませんでした: %2$@";
+
+/* Source/WebsitesWindow.m */
+"Cookies" = "Cookie";
+
+/* Source/WebsitesWindow.m */
+"Storage" = "ストレージ";
+
+/* Source/WebsitesWindow.m */
+"Cache" = "キャッシュ";
+
+/* Source/WebsitesWindow.m */
+"%llu KB" = "%llu KB";
+
+/* Source/WebsitesWindow.m */
+"Remove Data" = "データを削除";
+
+/* Source/WebsitesWindow.m */
+"Remove All Data…" = "すべてのデータを削除...";
+
+/* Source/WebsitesWindow.m */
+"Choose a site to see its cookies." = "サイトを選択すると Cookie が表示されます。";
+
+/* Source/WebsitesWindow.m */
+"What sites keep on this computer, and what they may use:" = "サイトがこのコンピュータに保存しているデータと、サイトに許可していること:";
+
+/* Source/WebsitesWindow.m */
+"Forget when I leave" = "離れたら削除";
+
+/* Source/WebsitesWindow.m */
+"Site" = "サイト";
+
+/* Source/WebsitesWindow.m */
+"Keeps" = "保存データ";
+
+/* Source/WebsitesWindow.m */
+"Permissions" = "許可";
+
+/* Source/WebsitesWindow.m */
+"Size" = "サイズ";
+
+/* Source/WebsitesWindow.m */
+"Remove the data of all websites?" = "すべての Web サイトのデータを削除しますか?";
+
+/* Source/WebsitesWindow.m */
+"You will be signed out of every site, kept cookies included. Bookmarks, history and downloads stay." = "保持する Cookie も含めて削除され、すべてのサイトからサインアウトします。ブックマーク、履歴、ダウンロードは残ります。";
+
+/* Source/WebsitesWindow.m */
+"Remove All Data" = "すべて削除";
+
+/* a group in Resources/FilterLists.plist */
+"uBlock Origin" = "uBlock Origin";
+
+/* a group in Resources/FilterLists.plist */
+"Ads" = "広告";
+
+/* a group in Resources/FilterLists.plist */
+"Malware" = "マルウェア";
+
+/* a group in Resources/FilterLists.plist */
+"Multipurpose" = "多目的";
+
+/* a group in Resources/FilterLists.plist */
+"Annoyances" = "迷惑な表示";
+
+/* a group in Resources/FilterLists.plist */
+"Custom" = "カスタム";

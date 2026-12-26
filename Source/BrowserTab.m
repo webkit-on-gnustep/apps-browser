@@ -18,6 +18,7 @@
 #import "WebMIDI.h"
 #import "SiteIcons.h"
 #import "WebSerial.h"
+#import "Localized.h"
 
 @implementation BrowserTab
 
@@ -27,7 +28,7 @@
     if (!self) return nil;
 
     _controller = controller;
-    _title = [@"New Tab" copy];
+    _title = [LZString(@"New Tab") copy];
 
     _webView = [[BrowserWebView alloc] initWithFrame:NSMakeRect(0, 0, 1024, 700)
                                  usesPrivateBrowsing:[controller isPrivate]];
@@ -162,7 +163,7 @@ static NSString *BrowserTitleForUntitledPage(NSString *address)
 {
     if (t == _title) return;
     [_title release];
-    _title = [([t length] ? t : @"Untitled") copy];
+    _title = [([t length] ? t : LZString(@"Untitled")) copy];
 
     /* Keep tab labels short enough to stay readable. */
     NSString *label = _title;
@@ -399,7 +400,7 @@ static NSString *const BrowserReturnSubmitsLikeClick =
     BFPageDidFinish(self);   /* zoom, right-click menu, find */
     _loading = NO;
     _progress = 1.0;
-    if (![_title length] || [_title isEqualToString:@"New Tab"]) {
+    if (![_title length] || [_title isEqualToString:LZString(@"New Tab")]) {
         NSString *t = [s mainFrameTitle];
         if (![t length]) {
             t = BrowserTitleForUntitledPage([s mainFrameURL]);
@@ -452,17 +453,18 @@ static NSString *const BrowserReturnSubmitsLikeClick =
 
     /* Show the failure in the page itself, the way a real browser does. */
     NSString *html = [NSString stringWithFormat:
-        @"<html><head><meta charset='utf-8'><title>Failed to load</title></head>"
+        @"<html><head><meta charset='utf-8'><title>%@</title></head>"
          "<body style=\"font:14px sans-serif;margin:3em;color:#333\">"
-         "<h2 style='font-weight:600'>Could not open this page</h2>"
+         "<h2 style='font-weight:600'>%@</h2>"
          "<p style='color:#666'>%@</p></body></html>",
+        LZString(@"Failed to load"), LZString(@"Could not open this page"),
         [e localizedDescription]];
     /* An address that doesn't load (a typo, a server that's down) doesn't
        go into History or the address suggestions: the commit of this
        error page isn't recorded as a visit. */
     _showingError = YES;
     [s loadHTMLString:html baseURL:nil];
-    [self _setTitle:@"Failed to load"];
+    [self _setTitle:LZString(@"Failed to load")];
     [_controller tabDidChangeState:self];
 }
 
@@ -477,25 +479,25 @@ static NSString *downloadName(WebDownload *d)
         name = [d suggestedFilename];
     if (![name length])
         name = [[[d URL] path] lastPathComponent];
-    return [name length] ? name : @"file";
+    return [name length] ? name : LZString(@"file");
 }
 
 static NSString *byteCount(long long n)
 {
     if (n >= 1000000000LL)
-        return [NSString stringWithFormat:@"%.1f GB", n / 1e9];
+        return [NSString stringWithFormat:LZString(@"%.1f GB"), n / 1e9];
     if (n >= 1000000LL)
-        return [NSString stringWithFormat:@"%.0f MB", n / 1e6];
+        return [NSString stringWithFormat:LZString(@"%.0f MB"), n / 1e6];
     if (n >= 1000LL)
-        return [NSString stringWithFormat:@"%.0f KB", n / 1e3];
-    return [NSString stringWithFormat:@"%lld bytes", n];
+        return [NSString stringWithFormat:LZString(@"%.0f KB"), n / 1e3];
+    return [NSString stringWithFormat:LZString(@"%lld bytes"), n];
 }
 
 - (void)webView:(WebView *)s downloadDidBegin:(WebDownload *)d
 {
     (void)s;
     [[DownloadManager sharedManager] webDownloadDidBegin:d];
-    [_controller setDownloadStatus:[NSString stringWithFormat:@"Downloading %@...", downloadName(d)]];
+    [_controller setDownloadStatus:[NSString stringWithFormat:LZString(@"Downloading %@..."), downloadName(d)]];
 }
 
 - (void)webView:(WebView *)s downloadDidChangeProgress:(WebDownload *)d
@@ -505,10 +507,10 @@ static NSString *byteCount(long long n)
     long long got = (long long)[d receivedLength], total = [d expectedLength];
     NSString *status;
     if (total > 0)
-        status = [NSString stringWithFormat:@"Downloading %@ - %d%% (%@ of %@)", downloadName(d),
+        status = [NSString stringWithFormat:LZString(@"Downloading %@ - %d%% (%@ of %@)"), downloadName(d),
                      (int)(100.0 * got / total), byteCount(got), byteCount(total)];
     else
-        status = [NSString stringWithFormat:@"Downloading %@ - %@", downloadName(d), byteCount(got)];
+        status = [NSString stringWithFormat:LZString(@"Downloading %@ - %@"), downloadName(d), byteCount(got)];
     [_controller setDownloadStatus:status];
 }
 
@@ -517,8 +519,8 @@ static NSString *byteCount(long long n)
     (void)s;
     [[DownloadManager sharedManager] webDownloadDidFinish:d];
     NSString *folder = [[[d destinationPath] stringByDeletingLastPathComponent] lastPathComponent];
-    [_controller setDownloadStatus:[NSString stringWithFormat:@"Downloaded %@ to %@",
-                                       downloadName(d), [folder length] ? folder : @"Downloads"]];
+    [_controller setDownloadStatus:[NSString stringWithFormat:LZString(@"Downloaded %@ to %@"),
+                                       downloadName(d), [folder length] ? folder : LZString(@"Downloads")]];
 }
 
 - (void)webView:(WebView *)s download:(WebDownload *)d didFailWithError:(NSError *)e
@@ -527,11 +529,11 @@ static NSString *byteCount(long long n)
     BOOL stopped = [[DownloadManager sharedManager] isStopping:d];
     [[DownloadManager sharedManager] webDownload:d didFailWithError:e];
     if (stopped) {
-        [_controller setDownloadStatus:[NSString stringWithFormat:@"Stopped downloading %@",
+        [_controller setDownloadStatus:[NSString stringWithFormat:LZString(@"Stopped downloading %@"),
                                            downloadName(d)]];
         return;
     }
-    [_controller setDownloadStatus:[NSString stringWithFormat:@"Download of %@ failed: %@",
+    [_controller setDownloadStatus:[NSString stringWithFormat:LZString(@"Download of %@ failed: %@"),
                                        downloadName(d), [e localizedDescription]]];
 }
 

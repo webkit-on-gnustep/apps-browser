@@ -9,6 +9,7 @@
  * page runs in a process of its own. */
 #import "BrowserTab.h"
 #import "BrowserWindowController.h"
+#import "Localized.h"
 
 /* In BrowserTab.m. */
 @interface BrowserTab (Title)
@@ -38,29 +39,31 @@ static NSMapTable *sHangSheets;
     [self _endHangSheet];
     switch (reason) {
     case WebProcessExceededMemoryLimit:
-        why = @"It used more memory than a page may.";
+        why = LZString(@"It used more memory than a page may.");
         break;
     case WebProcessTerminatedByApplication:
-        why = @"You stopped it because it was not responding.";
+        why = LZString(@"You stopped it because it was not responding.");
         break;
     default:
-        why = @"Something went wrong while showing it.";
+        why = LZString(@"Something went wrong while showing it.");
         break;
     }
     /* The page keeps its address, so Reload and the session bring the page
        back, not this one; and it is not a visit for History. */
     html = [NSString stringWithFormat:
-        @"<html><head><meta charset='utf-8'><title>Page stopped working</title></head>"
+        @"<html><head><meta charset='utf-8'><title>%@</title></head>"
          "<body style=\"font:14px sans-serif;margin:3em;color:#333\">"
-         "<h2 style='font-weight:600'>This page stopped working</h2>"
-         "<p style='color:#666'>%@ The rest of Browser is not affected.</p>"
-         "<p><a href=\"%@\">Load the page again</a></p></body></html>",
-        why, escapeHTML([url length] ? url : @"about:blank")];
+         "<h2 style='font-weight:600'>%@</h2>"
+         "<p style='color:#666'>%@ %@</p>"
+         "<p><a href=\"%@\">%@</a></p></body></html>",
+        LZString(@"Page stopped working"), LZString(@"This page stopped working"),
+        why, LZString(@"The rest of Browser is not affected."),
+        escapeHTML([url length] ? url : @"about:blank"), LZString(@"Load the page again")];
     _loading = NO;
     _progress = 0.0;
     _showingError = YES;
     [s loadHTMLString:html baseURL:[url length] ? url : nil];
-    [self _setTitle:@"Page stopped working"];
+    [self _setTitle:LZString(@"Page stopped working")];
     [_controller tabDidChangeState:self];
 }
 
@@ -78,12 +81,12 @@ static NSMapTable *sHangSheets;
     }
     title = [self title];
     alert = [[NSAlert alloc] init];
-    [alert setMessageText:@"This page is not responding"];
+    [alert setMessageText:LZString(@"This page is not responding")];
     [alert setInformativeText:[NSString stringWithFormat:
-        @"“%@” is busy and does not answer. You can wait for it, or stop it; "
-         "the other tabs keep working either way.", [title length] ? title : [self pageURL]]];
-    [alert addButtonWithTitle:@"Wait"];
-    [alert addButtonWithTitle:@"Stop Page"];
+        LZString(@"“%@” is busy and does not answer. You can wait for it, or stop it; "
+                  "the other tabs keep working either way."), [title length] ? title : [self pageURL]]];
+    [alert addButtonWithTitle:LZString(@"Wait")];
+    [alert addButtonWithTitle:LZString(@"Stop Page")];
     if (!sHangSheets) {
         sHangSheets = [[NSMapTable mapTableWithKeyOptions:NSPointerFunctionsObjectPointerPersonality
                                              valueOptions:NSPointerFunctionsStrongMemory] retain];

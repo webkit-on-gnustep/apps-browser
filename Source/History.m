@@ -9,6 +9,7 @@
 #import <sqlite3.h>
 #import "History.h"
 #import "BookmarksHistory.h"
+#import "Localized.h"
 
 NSString *const BHHistoryDidChangeNotification = @"BHHistoryDidChange";
 NSString *const BHEntryID = @"ID";
@@ -277,7 +278,8 @@ static NSString *columnText(sqlite3_stmt *st, int i)
     if (!BHIsRecordableURL(url))
         return;
     /* The tab's own placeholders say nothing about the page. */
-    if ([[NSArray arrayWithObjects:@"Untitled", @"New Tab", @"Failed to load", nil] containsObject:title])
+    if ([[NSArray arrayWithObjects:LZString(@"Untitled"), LZString(@"New Tab"),
+                                   LZString(@"Failed to load"), nil] containsObject:title])
         title = BHShortURL(url);
     [_closed addObject:[NSDictionary dictionaryWithObjectsAndKeys:
         url, BHEntryURL, [title length] ? title : url, BHEntryTitle, nil]];
@@ -312,12 +314,12 @@ static NSString *columnText(sqlite3_stmt *st, int i)
 void BHRunClearHistoryPanel(NSWindow *parent)
 {
     CGFloat m = METRICS_CONTENT_SIDE_MARGIN, inner = CHWidth - 2 * m;
-    NSTextField *label = SCLabel(@"Clear the pages you visited in:", inner,
+    NSTextField *label = SCLabel(LZString(@"Clear the pages you visited in:"), inner,
                                  METRICS_FONT_SYSTEM_REGULAR_13);
-    NSTextField *note = SCLabel(@"Recently Closed is cleared too. Bookmarks are kept.", inner,
+    NSTextField *note = SCLabel(LZString(@"Recently Closed is cleared too. Bookmarks are kept."), inner,
                                 METRICS_FONT_SYSTEM_REGULAR_11);
-    NSButton *clear = SCButton(@"Clear History", NSApp, @selector(stopModal));
-    NSButton *cancel = SCButton(@"Cancel", NSApp, @selector(abortModal));
+    NSButton *clear = SCButton(LZString(@"Clear History"), NSApp, @selector(stopModal));
+    NSButton *cancel = SCButton(LZString(@"Cancel"), NSApp, @selector(abortModal));
     CGFloat h = METRICS_CONTENT_TOP_MARGIN + NSHeight([label frame]) + METRICS_SPACE_8
               + METRICS_TEXT_INPUT_FIELD_HEIGHT + METRICS_SPACE_8 + NSHeight([note frame])
               + METRICS_BUTTON_VERT_INTERSPACE + METRICS_BUTTON_HEIGHT + METRICS_CONTENT_BOTTOM_MARGIN;
@@ -341,9 +343,9 @@ void BHRunClearHistoryPanel(NSWindow *parent)
     [cancel setFrameOrigin:NSMakePoint(NSMinX([clear frame]) - METRICS_BUTTON_HORIZ_INTERSPACE
                                        - NSWidth([cancel frame]), METRICS_CONTENT_BOTTOM_MARGIN)];
 
-    [panel setTitle:@"Clear History"];
-    [range addItemsWithTitles:[NSArray arrayWithObjects:@"the last hour", @"today",
-                                  @"today and yesterday", @"all history", nil]];
+    [panel setTitle:LZString(@"Clear History")];
+    [range addItemsWithTitles:[NSArray arrayWithObjects:LZString(@"the last hour"), LZString(@"today"),
+                                  LZString(@"today and yesterday"), LZString(@"all history"), nil]];
     [range selectItemAtIndex:1];
     [clear setKeyEquivalent:@"\r"];
     [cancel setKeyEquivalent:@"\033"];

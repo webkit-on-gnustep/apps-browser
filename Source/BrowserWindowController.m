@@ -17,6 +17,7 @@
 #import "SearchEngines.h"
 #import "Session.h"
 #import "SiteData.h"
+#import "Localized.h"
 
 #define STATUS_HEIGHT ([BrowserStatusBar preferredHeight])
 
@@ -110,8 +111,8 @@ static NSMutableArray *sWindows = nil;
    tab in them is private. */
 - (NSString *)_windowTitle:(NSString *)title
 {
-    NSString *t = [title length] ? title : (WAIsWebApp() ? WAName() : @"Browser");
-    return _private ? [t stringByAppendingString:@" (Private)"] : t;
+    NSString *t = [title length] ? title : (WAIsWebApp() ? WAName() : LZString(@"Browser"));
+    return _private ? [t stringByAppendingString:LZString(@" (Private)")] : t;
 }
 
 /* A fixed 1100x800 is taller than a 1280x800 screen once the menu bar and the
@@ -522,7 +523,7 @@ static NSMutableArray *sWindows = nil;
     [_navControl setEnabled:[w canGoBack] forSegment:0];
     [_navControl setEnabled:[w canGoForward] forSegment:1];
     [_reloadButton setImage:BGGlyphImage([w isLoading] ? BGStop : BGReload, METRICS_BEVEL_ICON_SIDE)];
-    [_reloadButton setToolTip:[w isLoading] ? @"Stop loading this page" : @"Reload this page"];
+    [_reloadButton setToolTip:[w isLoading] ? LZString(@"Stop loading this page") : LZString(@"Reload this page")];
 
     NSString *u = [w mainFrameURL];
     /* An empty page is there before the bar could show anything, so a
@@ -560,7 +561,7 @@ static NSMutableArray *sWindows = nil;
     if ([_hoverLink length]) {
         [_status setText:_hoverLink];
     } else if ([[self _currentWebView] isLoading]) {
-        [_status setText:@"Loading..."];
+        [_status setText:LZString(@"Loading...")];
     } else {
         [_status setText:_downloadStatus ? _downloadStatus : @""];
     }

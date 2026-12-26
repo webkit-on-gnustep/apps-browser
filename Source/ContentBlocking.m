@@ -10,6 +10,7 @@
 #import "BookmarksHistory.h"
 #import "BrowserWindowController.h"
 #import "BrowserTab.h"
+#import "Localized.h"
 #import <AppKit/AppKit.h>
 #import <WebKit/WebKit.h>
 
@@ -276,9 +277,10 @@ static NSString *CBRulesStatus(NSUInteger rules, NSUInteger lists)
     NSNumberFormatter *f = [[[NSNumberFormatter alloc] init] autorelease];
 
     [f setNumberStyle:NSNumberFormatterDecimalStyle];
-    return [NSString stringWithFormat:@"%@ rules from %lu %@ in force.",
+    return [NSString stringWithFormat:lists == 1 ? LZString(@"%@ rules from %lu list in force.")
+                                                 : LZString(@"%@ rules from %lu lists in force."),
             [f stringFromNumber:[NSNumber numberWithUnsignedInteger:rules]],
-            (unsigned long)lists, lists == 1 ? @"list" : @"lists"];
+            (unsigned long)lists];
 }
 
 static void CBFinished(void)
@@ -317,11 +319,12 @@ static void CBFinished(void)
         /* An error page is no filter list: keep the list there was. */
         if (![text length] || [text rangeOfString:@"<html" options:NSCaseInsensitiveSearch
                                             range:NSMakeRange(0, MIN([text length], 512))].location != NSNotFound) {
-            [errors setObject:data ? @"Not a filter list" : @"Could not be downloaded" forKey:ident];
+            [errors setObject:data ? LZString(@"Not a filter list") : LZString(@"Could not be downloaded")
+                       forKey:ident];
             continue;
         }
         if (![data writeToFile:CBPathForList(ident) atomically:YES]) {
-            [errors setObject:@"Could not be saved" forKey:ident];
+            [errors setObject:LZString(@"Could not be saved") forKey:ident];
         }
     }
     [self performSelectorOnMainThread:@selector(downloaded:) withObject:errors waitUntilDone:NO];
@@ -401,7 +404,7 @@ static void CBFinished(void)
     [[NSFileManager defaultManager] createDirectoryAtPath:CBRulesDirectory()
                               withIntermediateDirectories:YES attributes:nil error:NULL];
     if (![[result objectForKey:kScriptletsFile] writeToFile:CBScriptletsPath() atomically:YES]) {
-        CBSetStatus(@"The scriptlets could not be saved.");
+        CBSetStatus(LZString(@"The scriptlets could not be saved."));
         CBFinished();
         return;
     }
@@ -416,7 +419,7 @@ static void CBFinished(void)
             }];
         }
     }
-    CBSetStatus(lists ? CBRulesStatus(count, lists) : @"No filter list is on.");
+    CBSetStatus(lists ? CBRulesStatus(count, lists) : LZString(@"No filter list is on."));
     CBFinished();
 }
 
@@ -453,13 +456,13 @@ static void CBFinished(void)
     make = ^{
         NSDate *began = [NSDate date];
 
-        CBSetStatus([NSString stringWithFormat:@"Preparing the rules\u2026 (%lu of %lu)",
+        CBSetStatus([NSString stringWithFormat:LZString(@"Preparing the rules… (%lu of %lu)"),
                      (unsigned long)(total - [pending count]), (unsigned long)total]);
         [CBStore() compileContentRuleListForIdentifier:ident
                                 encodedContentRuleList:[unit objectForKey:@"json"]
                                      completionHandler:^(WebContentRuleList *list, NSError *error) {
             if (!list) {
-                CBSetStatus([NSString stringWithFormat:@"The rules could not be prepared: %@",
+                CBSetStatus([NSString stringWithFormat:LZString(@"The rules could not be prepared: %@"),
                              [error localizedDescription]]);
                 CBFinished();
                 return;
@@ -498,7 +501,7 @@ static void CBFinished(void)
     NSMutableArray *units = [NSMutableArray arrayWithArray:[result objectForKey:@"units"]];
 
     [r setObject:CBSignature() forKey:@"signature"];
-    CBSetStatus(@"Preparing the rules\u2026");
+    CBSetStatus(LZString(@"Preparing the rules…"));
     [self compile:units into:[NSMutableArray array] made:[NSMutableDictionary dictionary]
            result:r total:[units count]];
 }
@@ -568,7 +571,7 @@ static void CBRebuild(void)
                 @"Version", nil]];
         }
     }
-    CBSetStatus(@"Reading the filter lists…");
+    CBSetStatus(LZString(@"Reading the filter lists…"));
     [NSThread detachNewThreadSelector:@selector(convert:) toTarget:[CBWorker class] withObject:paths];
 }
 
@@ -601,7 +604,7 @@ static void CBCheck(BOOL force)
         return;
     }
     [sErrors removeObjectsForKeys:[due valueForKey:@"Identifier"]];
-    CBSetStatus(@"Downloading the filter lists…");
+    CBSetStatus(LZString(@"Downloading the filter lists…"));
     [NSThread detachNewThreadSelector:@selector(download:) toTarget:[CBWorker class] withObject:due];
 }
 
@@ -618,7 +621,7 @@ void CBStart(void)
                                                   repeats:YES] retain];
     }
     if (!CBBlocksContent()) {
-        CBSetStatus(@"Content blocking is off.");
+        CBSetStatus(LZString(@"Content blocking is off."));
         return;
     }
     if (![[compiled objectForKey:@"Signature"] length]) {
@@ -636,7 +639,7 @@ void CBSetBlocksContent(BOOL flag)
     [[NSUserDefaults standardUserDefaults] setBool:flag forKey:kBlocksKey];
     if (!flag) {
         CBPutInForce(nil);
-        CBSetStatus(@"Content blocking is off.");
+        CBSetStatus(LZString(@"Content blocking is off."));
         return;
     }
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:kCompiledKey];

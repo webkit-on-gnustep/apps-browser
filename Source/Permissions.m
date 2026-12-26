@@ -8,6 +8,7 @@
 #import "BrowserTab.h"
 #import "BrowserWindowController.h"
 #import "SiteData.h"
+#import "Localized.h"
 
 /* site -> { permission name -> "Allow" | "Block" }; a site asked about
    nothing is not in it. */
@@ -42,6 +43,20 @@ NSString *PMNameOfPermission(WebPermissions permission)
     return nil;
 }
 
+NSString *PMTitleOfPermission(WebPermissions permission)
+{
+    switch (permission) {
+    case WebPermissionCamera:
+        return LZString(@"Camera");
+    case WebPermissionMicrophone:
+        return LZString(@"Microphone");
+    case WebPermissionNotifications:
+        return LZString(@"Notifications");
+    default:
+        return PMNameOfPermission(permission);   /* MIDI: the same everywhere */
+    }
+}
+
 NSArray *PMSitesWithDecisions(void)
 {
     return [[[NSUserDefaults standardUserDefaults] dictionaryForKey:kPermissionsKey] allKeys];
@@ -55,8 +70,9 @@ NSString *PMDecisionsTextForSite(NSString *site)
         PMDecision d = PMDecisionForSite(site, [p unsignedIntegerValue]);
 
         if (d != PMAsk) {
-            [parts addObject:[NSString stringWithFormat:@"%@ %@",
-                PMNameOfPermission([p unsignedIntegerValue]), d == PMAllow ? @"allowed" : @"blocked"]];
+            [parts addObject:[NSString stringWithFormat:
+                d == PMAllow ? LZString(@"%@ allowed") : LZString(@"%@ blocked"),
+                PMTitleOfPermission([p unsignedIntegerValue])]];
         }
     }
     return [parts componentsJoinedByString:@", "];
@@ -119,7 +135,7 @@ void PMSetDecisionForSite(NSString *site, WebPermissions permission, PMDecision 
 NSPopUpButton *PMDecisionButton(NSString *site, WebPermissions permission, NSRect frame)
 {
     NSPopUpButton *b = [[[NSPopUpButton alloc] initWithFrame:frame pullsDown:NO] autorelease];
-    NSArray *titles = [NSArray arrayWithObjects:@"Ask", @"Allow", @"Block", nil];
+    NSArray *titles = [NSArray arrayWithObjects:LZString(@"Ask"), LZString(@"Allow"), LZString(@"Block"), nil];
     NSUInteger i;
 
     /* In PMDecision order, so the index is the decision. */
@@ -139,23 +155,23 @@ NSPopUpButton *PMDecisionButton(NSString *site, WebPermissions permission, NSRec
 static NSString *whatIsAsked(WebPermissions permissions)
 {
     if ((permissions & WebPermissionCamera) && (permissions & WebPermissionMicrophone)) {
-        return @"use your camera and microphone";
+        return LZString(@"use your camera and microphone");
     }
     if (permissions & WebPermissionCamera) {
-        return @"use your camera";
+        return LZString(@"use your camera");
     }
     if (permissions & WebPermissionMicrophone) {
-        return @"use your microphone";
+        return LZString(@"use your microphone");
     }
     /* System exclusive messages can rewrite a device's settings and
        firmware: say so. */
     if (permissions & WebPermissionMIDISysEx) {
-        return @"use your MIDI devices, including changing their settings";
+        return LZString(@"use your MIDI devices, including changing their settings");
     }
     if (permissions & WebPermissionMIDI) {
-        return @"use your MIDI devices";
+        return LZString(@"use your MIDI devices");
     }
-    return @"show notifications";
+    return LZString(@"show notifications");
 }
 
 /* One question on a tab's window; the answer is remembered per permission. */
@@ -249,12 +265,12 @@ static NSString *whatIsAsked(WebPermissions permissions)
     q->permissions = unanswered;
     q->listener = [(id)listener retain];
     alert = [[NSAlert alloc] init];
-    [alert setMessageText:[NSString stringWithFormat:@"Allow “%@” to %@?", site,
+    [alert setMessageText:[NSString stringWithFormat:LZString(@"Allow “%@” to %@?"), site,
                                                      whatIsAsked(permissions)]];
-    [alert setInformativeText:@"Browser remembers your answer for this site. "
-                              @"You can change it from the lock in the address field."];
-    [alert addButtonWithTitle:@"Allow"];
-    [alert addButtonWithTitle:@"Don't Allow"];
+    [alert setInformativeText:LZString(@"Browser remembers your answer for this site. "
+                                       @"You can change it from the lock in the address field.")];
+    [alert addButtonWithTitle:LZString(@"Allow")];
+    [alert addButtonWithTitle:LZString(@"Don't Allow")];
     [alert beginSheetModalForWindow:window modalDelegate:q
                      didEndSelector:@selector(alertDidEnd:returnCode:contextInfo:)
                         contextInfo:NULL];
@@ -281,12 +297,12 @@ static NSString *whatIsAsked(WebPermissions permissions)
     q->listener = [(id)listener retain];
     alert = [[NSAlert alloc] init];
     [alert setMessageText:[NSString stringWithFormat:
-        @"Allow “%@” to use its cookies and website data on “%@”?", domain, site]];
+        LZString(@"Allow “%@” to use its cookies and website data on “%@”?"), domain, site]];
     [alert setInformativeText:[NSString stringWithFormat:
-        @"This lets it sign you in or remember you here, as a sign-in box from another site "
-        @"needs to. It also lets “%@” see that you use “%@”.", domain, site]];
-    [alert addButtonWithTitle:@"Allow"];
-    [alert addButtonWithTitle:@"Don't Allow"];
+        LZString(@"This lets it sign you in or remember you here, as a sign-in box from another site "
+                 @"needs to. It also lets “%@” see that you use “%@”."), domain, site]];
+    [alert addButtonWithTitle:LZString(@"Allow")];
+    [alert addButtonWithTitle:LZString(@"Don't Allow")];
     [alert beginSheetModalForWindow:window modalDelegate:q
                      didEndSelector:@selector(alertDidEnd:returnCode:contextInfo:)
                         contextInfo:NULL];

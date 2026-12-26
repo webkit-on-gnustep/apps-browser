@@ -58,7 +58,8 @@ Browser_OBJC_FILES = \
 	Source/SheetControls.m \
 	Source/WebMIDI.m \
 	Source/WebSerial.m \
-	Source/SerialChooser.m
+	Source/SerialChooser.m \
+	Source/Localized.m
 Browser_C_FILES = \
 	Source/WakeQueue.c \
 	Source/WebMIDIBytes.c \
@@ -113,6 +114,10 @@ Browser_RESOURCE_FILES = Resources/Browser.tiff Resources/Browser.help \
 	Resources/PageBridge.js Resources/WebMIDIPage.js Resources/WebSerialPage.js \
 	Resources/WebMIDITest.html Resources/WebSerialTest.html \
 	Resources/AudioResume.js Resources/FilterLists.plist Resources/SponsorSkip.js Resources/Scriptlets.js
+# The words on screen (Source/Localized.h). Another language is one more
+# <Language>.lproj, named here.
+Browser_LANGUAGES = English Japanese
+Browser_LOCALIZED_RESOURCE_FILES = Localizable.strings
 
 include $(GNUSTEP_MAKEFILES)/application.make
 

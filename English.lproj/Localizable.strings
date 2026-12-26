@@ -1,0 +1,1130 @@
+/* Source/Bookmarks.m, Source/LibraryWindow.m */
+"Untitled Folder" = "Untitled Folder";
+
+/* Source/Bookmarks.m, Source/BookmarksHistoryMenus.m */
+"Bookmarks Menu" = "Bookmarks Menu";
+
+/* Source/Bookmarks.m */
+"Bookmarks Bar" = "Bookmarks Bar";
+
+/* Source/Bookmarks.m */
+"The file could not be written." = "The file could not be written.";
+
+/* Source/Bookmarks.m */
+"The file can't be read." = "The file can't be read.";
+
+/* Source/Bookmarks.m */
+"The file isn't a bookmarks file exported from a browser." = "The file isn't a bookmarks file exported from a browser.";
+
+/* Source/Bookmarks.m */
+"Imported" = "Imported";
+
+/* Source/Bookmarks.m */
+"Imported %lu" = "Imported %lu";
+
+/* Source/Bookmarks.m */
+"No bookmarks were found in the file." = "No bookmarks were found in the file.";
+
+/* Source/Bookmarks.m */
+"Add this page to your bookmarks:" = "Add this page to your bookmarks:";
+
+/* Source/Bookmarks.m */
+"Name:" = "Name:";
+
+/* Source/Bookmarks.m */
+"Folder:" = "Folder:";
+
+/* Source/Bookmarks.m, Source/FilterListsWindow.m, Source/WebApp.m */
+"Add" = "Add";
+
+/* Source/Bookmarks.m, Source/FilterListsWindow.m, Source/History.m, Source/LibraryWindow.m, Source/PageDialogs.m, Source/SerialChooser.m, Source/WebApp.m, Source/WebsitesWindow.m */
+"Cancel" = "Cancel";
+
+/* Source/Bookmarks.m */
+"Add Bookmark" = "Add Bookmark";
+
+/* Source/Bookmarks.m */
+"Export Bookmarks" = "Export Bookmarks";
+
+/* Source/Bookmarks.m */
+"The bookmarks couldn't be exported." = "The bookmarks couldn't be exported.";
+
+/* Source/Bookmarks.m */
+"Import Bookmarks" = "Import Bookmarks";
+
+/* Source/Bookmarks.m */
+"The bookmarks couldn't be imported." = "The bookmarks couldn't be imported.";
+
+/* Source/Bookmarks.m */
+"Bookmarks imported" = "Bookmarks imported";
+
+/* Source/Bookmarks.m */
+"%lu bookmarks are in the folder “%@” in the Bookmarks Menu." = "%lu bookmarks are in the folder “%@” in the Bookmarks Menu.";
+
+/* Source/BookmarksHistoryMenus.m */
+"(Empty)" = "(Empty)";
+
+/* Source/BookmarksHistoryMenus.m */
+"Recently Closed" = "Recently Closed";
+
+/* Source/BookmarksHistoryMenus.m, Source/BrowserToolbar.m, Source/ContextMenu.m, Source/main.m */
+"Back" = "Back";
+
+/* Source/BookmarksHistoryMenus.m, Source/BrowserToolbar.m, Source/ContextMenu.m, Source/main.m */
+"Forward" = "Forward";
+
+/* Source/BookmarksHistoryMenus.m */
+"Home" = "Home";
+
+/* Source/BookmarksHistoryMenus.m */
+"Show All History" = "Show All History";
+
+/* Source/BookmarksHistoryMenus.m */
+"(None)" = "(None)";
+
+/* Source/BookmarksHistoryMenus.m, Source/LibraryWindow.m */
+"Today" = "Today";
+
+/* Source/BookmarksHistoryMenus.m, Source/LibraryWindow.m */
+"Clear History…" = "Clear History…";
+
+/* Source/BookmarksHistoryMenus.m */
+"Add Bookmark…" = "Add Bookmark…";
+
+/* Source/BookmarksHistoryMenus.m */
+"Show All Bookmarks" = "Show All Bookmarks";
+
+/* Source/BookmarksHistoryMenus.m */
+"Import Bookmarks…" = "Import Bookmarks…";
+
+/* Source/BookmarksHistoryMenus.m */
+"Export Bookmarks…" = "Export Bookmarks…";
+
+/* Source/BookmarksHistoryMenus.m, Source/main.m */
+"File" = "File";
+
+/* Source/BookmarksHistoryMenus.m */
+"Reopen Closed Tab" = "Reopen Closed Tab";
+
+/* Source/BookmarksHistoryMenus.m, Source/BrowserFeatures.m, Source/main.m */
+"Window" = "Window";
+
+/* Source/BookmarksHistoryMenus.m, Source/BrowserFeatures.m, Source/main.m */
+"View" = "View";
+
+/* Source/BookmarksHistoryMenus.m, Source/LibraryWindow.m */
+"History" = "History";
+
+/* Source/BookmarksHistoryMenus.m */
+"Bookmarks" = "Bookmarks";
+
+/* Source/BookmarkStar.m */
+"This page is in your bookmarks. Add it again" = "This page is in your bookmarks. Add it again";
+
+/* Source/BookmarkStar.m */
+"Add this page to your bookmarks" = "Add this page to your bookmarks";
+
+/* Source/BrowserFeatures.m, Source/main.m */
+"Edit" = "Edit";
+
+/* Source/BrowserFeatures.m */
+"Find" = "Find";
+
+/* Source/BrowserFeatures.m */
+"Find…" = "Find…";
+
+/* Source/BrowserFeatures.m */
+"Find Next" = "Find Next";
+
+/* Source/BrowserFeatures.m */
+"Find Previous" = "Find Previous";
+
+/* Source/BrowserFeatures.m */
+"Use Selection for Find" = "Use Selection for Find";
+
+/* Source/BrowserFeatures.m */
+"Zoom In" = "Zoom In";
+
+/* Source/BrowserFeatures.m */
+"Zoom Out" = "Zoom Out";
+
+/* Source/BrowserFeatures.m */
+"Actual Size" = "Actual Size";
+
+/* Source/BrowserFeatures.m, Source/BrowserTab.m, Source/Downloads.m */
+"Downloads" = "Downloads";
+
+/* Source/BrowserTab.m, Source/History.m, Source/main.m */
+"New Tab" = "New Tab";
+
+/* Source/BrowserTab.m, Source/History.m */
+"Untitled" = "Untitled";
+
+/* Source/BrowserTab.m, Source/History.m */
+"Failed to load" = "Failed to load";
+
+/* Source/BrowserTab.m */
+"Could not open this page" = "Could not open this page";
+
+/* Source/BrowserTab.m, Source/Downloads.m */
+"file" = "file";
+
+/* Source/BrowserTab.m, Source/Downloads.m */
+"%.1f GB" = "%.1f GB";
+
+/* Source/BrowserTab.m */
+"%.0f MB" = "%.0f MB";
+
+/* Source/BrowserTab.m, Source/Downloads.m */
+"%.0f KB" = "%.0f KB";
+
+/* Source/BrowserTab.m, Source/Downloads.m */
+"%lld bytes" = "%lld bytes";
+
+/* Source/BrowserTab.m */
+"Downloading %@..." = "Downloading %@...";
+
+/* Source/BrowserTab.m */
+"Downloading %@ - %d%% (%@ of %@)" = "Downloading %@ - %d%% (%@ of %@)";
+
+/* Source/BrowserTab.m */
+"Downloading %@ - %@" = "Downloading %@ - %@";
+
+/* Source/BrowserTab.m */
+"Downloaded %@ to %@" = "Downloaded %@ to %@";
+
+/* Source/BrowserTab.m */
+"Stopped downloading %@" = "Stopped downloading %@";
+
+/* Source/BrowserTab.m */
+"Download of %@ failed: %@" = "Download of %@ failed: %@";
+
+/* Source/BrowserToolbar.m, Source/BrowserWindowController.m */
+"Reload this page" = "Reload this page";
+
+/* Source/BrowserToolbar.m */
+"Enter a URL or search term" = "Enter a URL or search term";
+
+/* Source/BrowserToolbar.m */
+"Back/Forward" = "Back/Forward";
+
+/* Source/BrowserToolbar.m, Source/ContextMenu.m, Source/main.m */
+"Reload" = "Reload";
+
+/* Source/BrowserToolbar.m, Source/LibraryWindow.m */
+"Address" = "Address";
+
+/* Source/BrowserToolbar.m, Source/WebsitesWindow.m */
+"Search" = "Search";
+
+/* Source/BrowserWindowController.m, Source/main.m */
+"Browser" = "Browser";
+
+/* Source/BrowserWindowController.m */
+" (Private)" = " (Private)";
+
+/* Source/BrowserWindowController.m */
+"Stop loading this page" = "Stop loading this page";
+
+/* Source/BrowserWindowController.m */
+"Loading..." = "Loading...";
+
+/* Source/ConnectionSecurity.m */
+"it is not signed by an authority this computer trusts" = "it is not signed by an authority this computer trusts";
+
+/* Source/ConnectionSecurity.m */
+"it was made for a different site" = "it was made for a different site";
+
+/* Source/ConnectionSecurity.m */
+"it is not valid yet" = "it is not valid yet";
+
+/* Source/ConnectionSecurity.m */
+"it has expired" = "it has expired";
+
+/* Source/ConnectionSecurity.m */
+"it has been revoked" = "it has been revoked";
+
+/* Source/ConnectionSecurity.m */
+"it uses weak encryption" = "it uses weak encryption";
+
+/* Source/ConnectionSecurity.m */
+"it could not be checked" = "it could not be checked";
+
+/* Source/ConnectionSecurity.m */
+", and " = ", and ";
+
+/* Source/ConnectionSecurity.m */
+"The connection to %@ is not encrypted. Others on the network could read or change what you send and see, so do not enter passwords or card numbers here." = "The connection to %@ is not encrypted. Others on the network could read or change what you send and see, so do not enter passwords or card numbers here.";
+
+/* Source/ConnectionSecurity.m */
+"The connection to %@ is encrypted, and %@ vouches that you are connected to %@." = "The connection to %@ is encrypted, and %@ vouches that you are connected to %@.";
+
+/* Source/ConnectionSecurity.m */
+"an authority" = "an authority";
+
+/* Source/ConnectionSecurity.m */
+"The connection to %@ is encrypted, and %@ has checked that the site is run by %@." = "The connection to %@ is encrypted, and %@ has checked that the site is run by %@.";
+
+/* Source/ConnectionSecurity.m */
+"the organization named in its certificate" = "the organization named in its certificate";
+
+/* Source/ConnectionSecurity.m */
+"The certificate of %@ cannot be trusted: %@. You chose to visit the site anyway." = "The certificate of %@ cannot be trusted: %@. You chose to visit the site anyway.";
+
+/* Source/ConnectionSecurity.m */
+"The connection to %@ is encrypted, but parts of this page were loaded without encryption, so others could have changed them." = "The connection to %@ is encrypted, but parts of this page were loaded without encryption, so others could have changed them.";
+
+/* Source/ConnectionSecurity.m */
+"This page did not come over the network." = "This page did not come over the network.";
+
+/* Source/ConnectionSecurity.m */
+"Not secure" = "Not secure";
+
+/* Source/ConnectionSecurity.m */
+"Secure connection" = "Secure connection";
+
+/* Source/ConnectionSecurity.m */
+"Secure connection to %@" = "Secure connection to %@";
+
+/* Source/ConnectionSecurity.m */
+"Not fully secure" = "Not fully secure";
+
+/* Source/ConnectionSecurity.m */
+"Issued to\n    %@\n\n" = "Issued to\n    %@\n\n";
+
+/* Source/ConnectionSecurity.m */
+"Issued by\n    %@\n\n" = "Issued by\n    %@\n\n";
+
+/* Source/ConnectionSecurity.m */
+"Valid from\n    %@\nuntil\n    %@\n\n" = "Valid from\n    %@\nuntil\n    %@\n\n";
+
+/* Source/ConnectionSecurity.m */
+"For the sites\n    %@\n\n" = "For the sites\n    %@\n\n";
+
+/* Source/ConnectionSecurity.m */
+"SHA-256 fingerprint\n    %@\n" = "SHA-256 fingerprint\n    %@\n";
+
+/* Source/ConnectionSecurity.m */
+"Certificate" = "Certificate";
+
+/* Source/ConnectionSecurity.m, Source/FindBar.m, Source/SiteSheet.m, Source/SponsorSkip.m */
+"Done" = "Done";
+
+/* Source/ConnectionSecurity.m */
+"Connection" = "Connection";
+
+/* Source/ConnectionSecurity.m */
+"This connection is not private" = "This connection is not private";
+
+/* Source/ConnectionSecurity.m */
+"The certificate of %@ cannot be trusted: %@. Someone may be trying to read or change what you send to it, such as passwords or card numbers." = "The certificate of %@ cannot be trusted: %@. Someone may be trying to read or change what you send to it, such as passwords or card numbers.";
+
+/* Source/ConnectionSecurity.m */
+"Go Back" = "Go Back";
+
+/* Source/ConnectionSecurity.m, Source/SiteSheet.m */
+"Show Certificate…" = "Show Certificate…";
+
+/* Source/ConnectionSecurity.m */
+"Visit Anyway" = "Visit Anyway";
+
+/* Source/ConnectionSecurity.m */
+"The certificate of %@ cannot be trusted: %@." = "The certificate of %@ cannot be trusted: %@.";
+
+/* Source/ContentBlocking.m */
+"%@ rules from %lu list in force." = "%@ rules from %lu list in force.";
+
+/* Source/ContentBlocking.m */
+"%@ rules from %lu lists in force." = "%@ rules from %lu lists in force.";
+
+/* Source/ContentBlocking.m */
+"Not a filter list" = "Not a filter list";
+
+/* Source/ContentBlocking.m */
+"Could not be downloaded" = "Could not be downloaded";
+
+/* Source/ContentBlocking.m */
+"Could not be saved" = "Could not be saved";
+
+/* Source/ContentBlocking.m */
+"The scriptlets could not be saved." = "The scriptlets could not be saved.";
+
+/* Source/ContentBlocking.m */
+"No filter list is on." = "No filter list is on.";
+
+/* Source/ContentBlocking.m */
+"Preparing the rules… (%lu of %lu)" = "Preparing the rules… (%lu of %lu)";
+
+/* Source/ContentBlocking.m */
+"The rules could not be prepared: %@" = "The rules could not be prepared: %@";
+
+/* Source/ContentBlocking.m */
+"Preparing the rules…" = "Preparing the rules…";
+
+/* Source/ContentBlocking.m */
+"Reading the filter lists…" = "Reading the filter lists…";
+
+/* Source/ContentBlocking.m */
+"Downloading the filter lists…" = "Downloading the filter lists…";
+
+/* Source/ContentBlocking.m */
+"Content blocking is off." = "Content blocking is off.";
+
+/* Source/ContextMenu.m */
+"Save Image" = "Save Image";
+
+/* Source/ContextMenu.m */
+"Open Link in New Tab" = "Open Link in New Tab";
+
+/* Source/ContextMenu.m */
+"Open Link in New Window" = "Open Link in New Window";
+
+/* Source/ContextMenu.m */
+"Download Linked File" = "Download Linked File";
+
+/* Source/ContextMenu.m */
+"Copy Link" = "Copy Link";
+
+/* Source/ContextMenu.m */
+"Save Image…" = "Save Image…";
+
+/* Source/ContextMenu.m */
+"Copy Image" = "Copy Image";
+
+/* Source/ContextMenu.m, Source/main.m */
+"Cut" = "Cut";
+
+/* Source/ContextMenu.m, Source/main.m */
+"Copy" = "Copy";
+
+/* Source/ContextMenu.m, Source/main.m */
+"Paste" = "Paste";
+
+/* Source/ContextMenu.m */
+"Search %@ for “%@”" = "Search %@ for “%@”";
+
+/* Source/CookieList.m */
+"Keep" = "Keep";
+
+/* Source/CookieList.m */
+"Name" = "Name";
+
+/* Source/CookieList.m */
+"Expires" = "Expires";
+
+/* Source/CookieList.m */
+"When Browser quits" = "When Browser quits";
+
+/* Source/Downloads.m */
+"Browser quit before it finished" = "Browser quit before it finished";
+
+/* Source/Downloads.m, Source/WebsitesWindow.m */
+"%.1f MB" = "%.1f MB";
+
+/* Source/Downloads.m */
+"%d s left" = "%d s left";
+
+/* Source/Downloads.m */
+"%d min left" = "%d min left";
+
+/* Source/Downloads.m */
+"%.1f h left" = "%.1f h left";
+
+/* Source/Downloads.m */
+"%@ · done" = "%@ · done";
+
+/* Source/Downloads.m */
+"Stopped" = "Stopped";
+
+/* Source/Downloads.m */
+"Failed · %@" = "Failed · %@";
+
+/* Source/Downloads.m */
+"unknown error" = "unknown error";
+
+/* Source/Downloads.m */
+"%@ of %@" = "%@ of %@";
+
+/* Source/Downloads.m */
+" · %@/s" = " · %@/s";
+
+/* Source/Downloads.m, Source/SiteSheet.m */
+"Stop" = "Stop";
+
+/* Source/Downloads.m */
+"Stop this download" = "Stop this download";
+
+/* Source/Downloads.m */
+"Show" = "Show";
+
+/* Source/Downloads.m */
+"Show the file in Workspace" = "Show the file in Workspace";
+
+/* Source/Downloads.m */
+"Open" = "Open";
+
+/* Source/Downloads.m */
+"Open the file" = "Open the file";
+
+/* Source/Downloads.m */
+"Retry" = "Retry";
+
+/* Source/Downloads.m */
+"Download it again" = "Download it again";
+
+/* Source/Downloads.m */
+"the file couldn't be created" = "the file couldn't be created";
+
+/* Source/Downloads.m */
+"the server answered %ld" = "the server answered %ld";
+
+/* Source/Downloads.m */
+"1 download" = "1 download";
+
+/* Source/Downloads.m */
+"%lu downloads" = "%lu downloads";
+
+/* Source/Downloads.m */
+"Clear" = "Clear";
+
+/* Source/Downloads.m */
+"Remove finished, stopped and failed downloads from the list" = "Remove finished, stopped and failed downloads from the list";
+
+/* Source/FilterListsWindow.m */
+"Filter Lists" = "Filter Lists";
+
+/* Source/FilterListsWindow.m */
+"Update Now" = "Update Now";
+
+/* Source/FilterListsWindow.m */
+"Add a filter list by its address" = "Add a filter list by its address";
+
+/* Source/FilterListsWindow.m */
+"Remove the chosen list of your own" = "Remove the chosen list of your own";
+
+/* Source/FilterListsWindow.m */
+"Ads, trackers and malware are blocked with these lists, as in uBlock Origin:" = "Ads, trackers and malware are blocked with these lists, as in uBlock Origin:";
+
+/* Source/FilterListsWindow.m */
+"On" = "On";
+
+/* Source/FilterListsWindow.m */
+"List" = "List";
+
+/* Source/FilterListsWindow.m */
+"Kind" = "Kind";
+
+/* Source/FilterListsWindow.m */
+"Updated" = "Updated";
+
+/* Source/FilterListsWindow.m */
+"Address of a filter list in uBlock Origin's or a hosts file's format:" = "Address of a filter list in uBlock Origin's or a hosts file's format:";
+
+/* Source/FilterListsWindow.m */
+"Not yet" = "Not yet";
+
+/* Source/FindBar.m */
+"Find in page" = "Find in page";
+
+/* Source/FindBar.m */
+"Find Previous (⇧⌘G)" = "Find Previous (⇧⌘G)";
+
+/* Source/FindBar.m */
+"Find Next (⌘G)" = "Find Next (⌘G)";
+
+/* Source/FindBar.m */
+"Match case" = "Match case";
+
+/* Source/FindBar.m */
+"Can't search this page" = "Can't search this page";
+
+/* Source/FindBar.m */
+"Not found" = "Not found";
+
+/* Source/FindBar.m */
+"%d of %d%@" = "%d of %d%@";
+
+/* Source/History.m */
+"Clear the pages you visited in:" = "Clear the pages you visited in:";
+
+/* Source/History.m */
+"Recently Closed is cleared too. Bookmarks are kept." = "Recently Closed is cleared too. Bookmarks are kept.";
+
+/* Source/History.m */
+"Clear History" = "Clear History";
+
+/* Source/History.m */
+"the last hour" = "the last hour";
+
+/* Source/History.m */
+"today" = "today";
+
+/* Source/History.m */
+"today and yesterday" = "today and yesterday";
+
+/* Source/History.m */
+"all history" = "all history";
+
+/* Source/LibraryWindow.m */
+"Move" = "Move";
+
+/* Source/LibraryWindow.m */
+"Up" = "Up";
+
+/* Source/LibraryWindow.m */
+"Down" = "Down";
+
+/* Source/LibraryWindow.m */
+"Delete" = "Delete";
+
+/* Source/LibraryWindow.m */
+"New Folder" = "New Folder";
+
+/* Source/LibraryWindow.m */
+"Rename" = "Rename";
+
+/* Source/LibraryWindow.m */
+"Import…" = "Import…";
+
+/* Source/LibraryWindow.m */
+"Title" = "Title";
+
+/* Source/LibraryWindow.m */
+"Visited" = "Visited";
+
+/* Source/LibraryWindow.m */
+"Into %@" = "Into %@";
+
+/* Source/LibraryWindow.m */
+"Yesterday" = "Yesterday";
+
+/* Source/LibraryWindow.m */
+"%A, %e %B %Y" = "%A, %e %B %Y";
+
+/* Source/LibraryWindow.m */
+"No pages in your history match." = "No pages in your history match.";
+
+/* Source/LibraryWindow.m */
+"No history" = "No history";
+
+/* Source/LibraryWindow.m */
+"No bookmarks match." = "No bookmarks match.";
+
+/* Source/LibraryWindow.m */
+"No bookmarks in this folder" = "No bookmarks in this folder";
+
+/* Source/LibraryWindow.m */
+"Search history" = "Search history";
+
+/* Source/LibraryWindow.m */
+"Search bookmarks" = "Search bookmarks";
+
+/* Source/LibraryWindow.m */
+"Bookmarks - %@" = "Bookmarks - %@";
+
+/* Source/LibraryWindow.m */
+"Delete the folder and the bookmarks in it?" = "Delete the folder and the bookmarks in it?";
+
+/* Source/LibraryWindow.m */
+"“%@” has %lu items." = "“%@” has %lu items.";
+
+/* Source/LibraryWindow.m */
+"Folder, %lu item" = "Folder, %lu item";
+
+/* Source/LibraryWindow.m */
+"Folder, %lu items" = "Folder, %lu items";
+
+/* Source/main.m */
+"About %@" = "About %@";
+
+/* Source/main.m */
+"Hide %@" = "Hide %@";
+
+/* Source/main.m */
+"Hide Others" = "Hide Others";
+
+/* Source/main.m */
+"Show All" = "Show All";
+
+/* Source/main.m */
+"Quit %@" = "Quit %@";
+
+/* Source/main.m */
+"Preferences…" = "Preferences…";
+
+/* Source/main.m, Source/WebsitesWindow.m */
+"Cookies and Website Data" = "Cookies and Website Data";
+
+/* Source/main.m */
+"Select All" = "Select All";
+
+/* Source/main.m */
+"Developer" = "Developer";
+
+/* Source/main.m */
+"Developer Tools" = "Developer Tools";
+
+/* Source/main.m */
+"View Source" = "View Source";
+
+/* Source/main.m */
+"Web MIDI Test Page" = "Web MIDI Test Page";
+
+/* Source/main.m */
+"Web Serial Test Page" = "Web Serial Test Page";
+
+/* Source/main.m */
+"Enter Full Screen" = "Enter Full Screen";
+
+/* Source/main.m */
+"New Window" = "New Window";
+
+/* Source/main.m */
+"New Private Window" = "New Private Window";
+
+/* Source/main.m */
+"Open Location…" = "Open Location…";
+
+/* Source/main.m, Source/TabStrip.m */
+"Close Tab" = "Close Tab";
+
+/* Source/main.m */
+"Add to Dock…" = "Add to Dock…";
+
+/* Source/main.m */
+"Open in Browser" = "Open in Browser";
+
+/* Source/main.m */
+"Close Window" = "Close Window";
+
+/* Source/main.m */
+"[The page's source is not valid %@ text.]" = "[The page's source is not valid %@ text.]";
+
+/* Source/main.m */
+"Test Page" = "Test Page";
+
+/* Source/main.m */
+"%@.html is missing from Browser's resources." = "%@.html is missing from Browser's resources.";
+
+/* Source/main.m */
+"Source of %@" = "Source of %@";
+
+/* Source/main.m */
+"Exit Full Screen" = "Exit Full Screen";
+
+/* Source/main.m */
+"WebKit does not list this page as inspectable." = "WebKit does not list this page as inspectable.";
+
+/* Source/PageDialogs.m */
+"The page at %@ says:" = "The page at %@ says:";
+
+/* Source/PageDialogs.m */
+"This page says:" = "This page says:";
+
+/* Source/PageDialogs.m */
+"Leave this page?" = "Leave this page?";
+
+/* Source/PageDialogs.m */
+"Changes you made on it may not be saved." = "Changes you made on it may not be saved.";
+
+/* Source/PageDialogs.m */
+"Stay on Page" = "Stay on Page";
+
+/* Source/PageDialogs.m */
+"Leave Page" = "Leave Page";
+
+/* Source/PageDialogs.m */
+"Log In to the Proxy %@" = "Log In to the Proxy %@";
+
+/* Source/PageDialogs.m */
+"Log In to %@" = "Log In to %@";
+
+/* Source/PageDialogs.m */
+"The user name or password was not accepted. Try again." = "The user name or password was not accepted. Try again.";
+
+/* Source/PageDialogs.m */
+"The site says: “%@”" = "The site says: “%@”";
+
+/* Source/PageDialogs.m */
+"The site asks for a user name and password." = "The site asks for a user name and password.";
+
+/* Source/PageDialogs.m */
+"User name:" = "User name:";
+
+/* Source/PageDialogs.m */
+"Password:" = "Password:";
+
+/* Source/PageDialogs.m */
+"Log In" = "Log In";
+
+/* Source/PageRecovery.m */
+"It used more memory than a page may." = "It used more memory than a page may.";
+
+/* Source/PageRecovery.m */
+"You stopped it because it was not responding." = "You stopped it because it was not responding.";
+
+/* Source/PageRecovery.m */
+"Something went wrong while showing it." = "Something went wrong while showing it.";
+
+/* Source/PageRecovery.m */
+"Page stopped working" = "Page stopped working";
+
+/* Source/PageRecovery.m */
+"This page stopped working" = "This page stopped working";
+
+/* Source/PageRecovery.m */
+"The rest of Browser is not affected." = "The rest of Browser is not affected.";
+
+/* Source/PageRecovery.m */
+"Load the page again" = "Load the page again";
+
+/* Source/PageRecovery.m */
+"This page is not responding" = "This page is not responding";
+
+/* Source/PageRecovery.m */
+"“%@” is busy and does not answer. You can wait for it, or stop it; the other tabs keep working either way." = "“%@” is busy and does not answer. You can wait for it, or stop it; the other tabs keep working either way.";
+
+/* Source/PageRecovery.m */
+"Wait" = "Wait";
+
+/* Source/PageRecovery.m */
+"Stop Page" = "Stop Page";
+
+/* Source/PageZoom.m */
+"Zoom %d%%" = "Zoom %d%%";
+
+/* Source/Permissions.m */
+"Camera" = "Camera";
+
+/* Source/Permissions.m */
+"Microphone" = "Microphone";
+
+/* Source/Permissions.m */
+"Notifications" = "Notifications";
+
+/* Source/Permissions.m */
+"%@ allowed" = "%@ allowed";
+
+/* Source/Permissions.m */
+"%@ blocked" = "%@ blocked";
+
+/* Source/Permissions.m */
+"Ask" = "Ask";
+
+/* Source/Permissions.m, Source/SerialChooser.m */
+"Allow" = "Allow";
+
+/* Source/Permissions.m */
+"Block" = "Block";
+
+/* Source/Permissions.m */
+"use your camera and microphone" = "use your camera and microphone";
+
+/* Source/Permissions.m */
+"use your camera" = "use your camera";
+
+/* Source/Permissions.m */
+"use your microphone" = "use your microphone";
+
+/* Source/Permissions.m */
+"use your MIDI devices, including changing their settings" = "use your MIDI devices, including changing their settings";
+
+/* Source/Permissions.m */
+"use your MIDI devices" = "use your MIDI devices";
+
+/* Source/Permissions.m */
+"show notifications" = "show notifications";
+
+/* Source/Permissions.m */
+"Allow “%@” to %@?" = "Allow “%@” to %@?";
+
+/* Source/Permissions.m */
+"Browser remembers your answer for this site. You can change it from the lock in the address field." = "Browser remembers your answer for this site. You can change it from the lock in the address field.";
+
+/* Source/Permissions.m */
+"Don't Allow" = "Don't Allow";
+
+/* Source/Permissions.m */
+"Allow “%@” to use its cookies and website data on “%@”?" = "Allow “%@” to use its cookies and website data on “%@”?";
+
+/* Source/Permissions.m */
+"This lets it sign you in or remember you here, as a sign-in box from another site needs to. It also lets “%@” see that you use “%@”." = "This lets it sign you in or remember you here, as a sign-in box from another site needs to. It also lets “%@” see that you use “%@”.";
+
+/* Source/Preferences.m */
+"Preferences" = "Preferences";
+
+/* Source/Preferences.m */
+"General" = "General";
+
+/* Source/Preferences.m */
+"Homepage:" = "Homepage:";
+
+/* Source/Preferences.m */
+"Set to Current Page" = "Set to Current Page";
+
+/* Source/Preferences.m */
+"Search engine:" = "Search engine:";
+
+/* Source/Preferences.m */
+"At launch:" = "At launch:";
+
+/* Source/Preferences.m */
+"Reopen windows and tabs from last time" = "Reopen windows and tabs from last time";
+
+/* Source/Preferences.m */
+"Default browser:" = "Default browser:";
+
+/* Source/Preferences.m */
+"Make Browser the Default" = "Make Browser the Default";
+
+/* Source/Preferences.m */
+"Browser opens web links and pages." = "Browser opens web links and pages.";
+
+/* Source/Preferences.m */
+"Privacy" = "Privacy";
+
+/* Source/Preferences.m */
+"Privacy:" = "Privacy:";
+
+/* Source/Preferences.m */
+"Prevent cross-site tracking" = "Prevent cross-site tracking";
+
+/* Source/Preferences.m */
+"Block cookies from other sites" = "Block cookies from other sites";
+
+/* Source/Preferences.m */
+"Ask websites not to track me" = "Ask websites not to track me";
+
+/* Source/Preferences.m */
+"Remove tracking codes from addresses" = "Remove tracking codes from addresses";
+
+/* Source/Preferences.m */
+"Keep videos quiet until I play them" = "Keep videos quiet until I play them";
+
+/* Source/Preferences.m */
+"Cookies and Website Data…" = "Cookies and Website Data…";
+
+/* Source/Preferences.m */
+"Content" = "Content";
+
+/* Source/Preferences.m */
+"Ads:" = "Ads:";
+
+/* Source/Preferences.m */
+"Block ads, trackers and malware" = "Block ads, trackers and malware";
+
+/* Source/Preferences.m */
+"Filter Lists…" = "Filter Lists…";
+
+/* Source/Preferences.m */
+"Videos:" = "Videos:";
+
+/* Source/Preferences.m */
+"Skip sponsors in YouTube videos" = "Skip sponsors in YouTube videos";
+
+/* Source/Preferences.m */
+"Choose What to Skip…" = "Choose What to Skip…";
+
+/* Source/SerialChooser.m */
+"“%@” wants to connect to a serial port." = "“%@” wants to connect to a serial port.";
+
+/* Source/SerialChooser.m */
+"No compatible devices found." = "No compatible devices found.";
+
+/* Source/SerialChooser.m */
+"Connect" = "Connect";
+
+/* Source/SerialChooser.m */
+"Serial Port" = "Serial Port";
+
+/* Source/SerialChooser.m */
+"Browser needs permission to use serial ports." = "Browser needs permission to use serial ports.";
+
+/* Source/SerialChooser.m */
+"Your account may not use “%@”. Allow Browser to give you access to it? You will be asked for your password." = "Your account may not use “%@”. Allow Browser to give you access to it? You will be asked for your password.";
+
+/* Source/SerialChooser.m */
+"Adds your account to the “%@” group, so serial ports open without asking from your next login on." = "Adds your account to the “%@” group, so serial ports open without asking from your next login on.";
+
+/* Source/SerialChooser.m */
+"Also allow this from now on" = "Also allow this from now on";
+
+/* Source/SerialChooser.m */
+"Serial port access" = "Serial port access";
+
+/* Source/SiteSheet.m */
+"This page is using your camera and microphone." = "This page is using your camera and microphone.";
+
+/* Source/SiteSheet.m */
+"This page is using your camera." = "This page is using your camera.";
+
+/* Source/SiteSheet.m */
+"This page is using your microphone." = "This page is using your microphone.";
+
+/* Source/SiteSheet.m */
+"Its cookies, storage and cache are removed 30 seconds after you leave it, and when Browser quits. Cookies you keep stay." = "Its cookies, storage and cache are removed 30 seconds after you leave it, and when Browser quits. Cookies you keep stay.";
+
+/* Source/SiteSheet.m, Source/WebsitesWindow.m */
+"Cookies of %@:" = "Cookies of %@:";
+
+/* Source/SiteSheet.m */
+"All Websites…" = "All Websites…";
+
+/* Source/SiteSheet.m */
+"Clear Site Now" = "Clear Site Now";
+
+/* Source/SiteSheet.m */
+"Forget this site when I leave" = "Forget this site when I leave";
+
+/* Source/SiteSheet.m */
+"Forget" = "Forget";
+
+/* Source/SiteSheet.m */
+"Serial ports:" = "Serial ports:";
+
+/* Source/SiteSheet.m */
+"Forgotten" = "Forgotten";
+
+/* Source/SponsorSegments.m */
+"Sponsors" = "Sponsors";
+
+/* Source/SponsorSegments.m */
+"Unpaid and self promotion" = "Unpaid and self promotion";
+
+/* Source/SponsorSegments.m */
+"Reminders to like or subscribe" = "Reminders to like or subscribe";
+
+/* Source/SponsorSegments.m */
+"Intermissions and intro animations" = "Intermissions and intro animations";
+
+/* Source/SponsorSegments.m */
+"End cards and credits" = "End cards and credits";
+
+/* Source/SponsorSegments.m */
+"Previews and recaps" = "Previews and recaps";
+
+/* Source/SponsorSegments.m */
+"Filler and tangents" = "Filler and tangents";
+
+/* Source/SponsorSegments.m */
+"Non-music parts of music videos" = "Non-music parts of music videos";
+
+/* Source/SponsorSkip.m */
+"Skip these parts of YouTube videos, as SponsorBlock's contributors marked them:" = "Skip these parts of YouTube videos, as SponsorBlock's contributors marked them:";
+
+/* Source/SponsorSkip.m */
+"Segments from SponsorBlock (sponsor.ajay.app) by its contributors, under CC BY-NC-SA 4.0. Only the start of a hash of the video goes there, not which video you watch." = "Segments from SponsorBlock (sponsor.ajay.app) by its contributors, under CC BY-NC-SA 4.0. Only the start of a hash of the video goes there, not which video you watch.";
+
+/* Source/SponsorSkip.m */
+"Skipping in Videos" = "Skipping in Videos";
+
+/* Source/TabStrip.m */
+"Tab" = "Tab";
+
+/* Source/TabStrip.m */
+"Unmute Tab" = "Unmute Tab";
+
+/* Source/TabStrip.m */
+"Mute Tab" = "Mute Tab";
+
+/* Source/TabStrip.m */
+"Unpin Tab" = "Unpin Tab";
+
+/* Source/TabStrip.m */
+"Pin Tab" = "Pin Tab";
+
+/* Source/TabStrip.m */
+"Duplicate Tab" = "Duplicate Tab";
+
+/* Source/TabStrip.m */
+"Close Other Tabs" = "Close Other Tabs";
+
+/* Source/WebApp.m */
+"Can't create %@." = "Can't create %@.";
+
+/* Source/WebApp.m */
+"Can't copy Browser into the new app." = "Can't copy Browser into the new app.";
+
+/* Source/WebApp.m */
+"Can't write the new app's Info-gnustep.plist." = "Can't write the new app's Info-gnustep.plist.";
+
+/* Source/WebApp.m */
+"Add this website to the Dock as an app:" = "Add this website to the Dock as an app:";
+
+/* Source/WebApp.m */
+"Add to Dock" = "Add to Dock";
+
+/* Source/WebApp.m */
+"The web app couldn't be made." = "The web app couldn't be made.";
+
+/* Source/WebApp.m */
+"Only a website (http or https) can be added to the Dock." = "Only a website (http or https) can be added to the Dock.";
+
+/* Source/WebSerial.m */
+"Browser could not add you to the group “%@”: %@" = "Browser could not add you to the group “%@”: %@";
+
+/* Source/WebsitesWindow.m */
+"Cookies" = "Cookies";
+
+/* Source/WebsitesWindow.m */
+"Storage" = "Storage";
+
+/* Source/WebsitesWindow.m */
+"Cache" = "Cache";
+
+/* Source/WebsitesWindow.m */
+"%llu KB" = "%llu KB";
+
+/* Source/WebsitesWindow.m */
+"Remove Data" = "Remove Data";
+
+/* Source/WebsitesWindow.m */
+"Remove All Data…" = "Remove All Data…";
+
+/* Source/WebsitesWindow.m */
+"Choose a site to see its cookies." = "Choose a site to see its cookies.";
+
+/* Source/WebsitesWindow.m */
+"What sites keep on this computer, and what they may use:" = "What sites keep on this computer, and what they may use:";
+
+/* Source/WebsitesWindow.m */
+"Forget when I leave" = "Forget when I leave";
+
+/* Source/WebsitesWindow.m */
+"Site" = "Site";
+
+/* Source/WebsitesWindow.m */
+"Keeps" = "Keeps";
+
+/* Source/WebsitesWindow.m */
+"Permissions" = "Permissions";
+
+/* Source/WebsitesWindow.m */
+"Size" = "Size";
+
+/* Source/WebsitesWindow.m */
+"Remove the data of all websites?" = "Remove the data of all websites?";
+
+/* Source/WebsitesWindow.m */
+"You will be signed out of every site, kept cookies included. Bookmarks, history and downloads stay." = "You will be signed out of every site, kept cookies included. Bookmarks, history and downloads stay.";
+
+/* Source/WebsitesWindow.m */
+"Remove All Data" = "Remove All Data";
+
+/* a group in Resources/FilterLists.plist */
+"uBlock Origin" = "uBlock Origin";
+
+/* a group in Resources/FilterLists.plist */
+"Ads" = "Ads";
+
+/* a group in Resources/FilterLists.plist */
+"Malware" = "Malware";
+
+/* a group in Resources/FilterLists.plist */
+"Multipurpose" = "Multipurpose";
+
+/* a group in Resources/FilterLists.plist */
+"Annoyances" = "Annoyances";
+
+/* a group in Resources/FilterLists.plist */
+"Custom" = "Custom";

@@ -10,6 +10,7 @@
 #import <GNUstepGUI/GSTheme.h>
 #import "Glyphs.h"
 #import "AppearanceMetrics.h"
+#import "Localized.h"
 
 /* GSTheme draws the tab fills with this; it is not in its public header. */
 @interface GSTheme (TabStripFill)
@@ -411,17 +412,17 @@ static void drawSpeaker(NSRect r, BOOL muted)
         return nil;
     }
     tab = [self tabAt:i];
-    menu = [[[NSMenu alloc] initWithTitle:@"Tab"] autorelease];
-    [[menu addItemWithTitle:[[tab webView] isMuted] ? @"Unmute Tab" : @"Mute Tab"
+    menu = [[[NSMenu alloc] initWithTitle:LZString(@"Tab")] autorelease];
+    [[menu addItemWithTitle:[[tab webView] isMuted] ? LZString(@"Unmute Tab") : LZString(@"Mute Tab")
                      action:@selector(toggleMute:) keyEquivalent:@""] setRepresentedObject:tab];
-    [[menu addItemWithTitle:[tab isPinned] ? @"Unpin Tab" : @"Pin Tab"
+    [[menu addItemWithTitle:[tab isPinned] ? LZString(@"Unpin Tab") : LZString(@"Pin Tab")
                      action:@selector(togglePin:) keyEquivalent:@""] setRepresentedObject:tab];
-    [[menu addItemWithTitle:@"Duplicate Tab" action:@selector(duplicateTab:)
+    [[menu addItemWithTitle:LZString(@"Duplicate Tab") action:@selector(duplicateTab:)
               keyEquivalent:@""] setRepresentedObject:tab];
     [menu addItem:[NSMenuItem separatorItem]];
-    [[menu addItemWithTitle:@"Close Tab" action:@selector(closeTabFromMenu:)
+    [[menu addItemWithTitle:LZString(@"Close Tab") action:@selector(closeTabFromMenu:)
               keyEquivalent:@""] setRepresentedObject:tab];
-    [[menu addItemWithTitle:@"Close Other Tabs" action:@selector(closeOtherTabs:)
+    [[menu addItemWithTitle:LZString(@"Close Other Tabs") action:@selector(closeOtherTabs:)
               keyEquivalent:@""] setRepresentedObject:tab];
     for (NSMenuItem *item in [menu itemArray]) {
         [item setTarget:self];

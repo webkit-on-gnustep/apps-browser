@@ -16,14 +16,14 @@ NSArray *SSCategories(void)
 
     if (!categories) {
         NSArray *pairs = [NSArray arrayWithObjects:
-            @"sponsor", @"Sponsors",
-            @"selfpromo", @"Unpaid and self promotion",
-            @"interaction", @"Reminders to like or subscribe",
-            @"intro", @"Intermissions and intro animations",
-            @"outro", @"End cards and credits",
-            @"preview", @"Previews and recaps",
-            @"filler", @"Filler and tangents",
-            @"music_offtopic", @"Non-music parts of music videos", nil];
+            @"sponsor", NSLocalizedString(@"Sponsors", nil),
+            @"selfpromo", NSLocalizedString(@"Unpaid and self promotion", nil),
+            @"interaction", NSLocalizedString(@"Reminders to like or subscribe", nil),
+            @"intro", NSLocalizedString(@"Intermissions and intro animations", nil),
+            @"outro", NSLocalizedString(@"End cards and credits", nil),
+            @"preview", NSLocalizedString(@"Previews and recaps", nil),
+            @"filler", NSLocalizedString(@"Filler and tangents", nil),
+            @"music_offtopic", NSLocalizedString(@"Non-music parts of music videos", nil), nil];
         NSMutableArray *a = [NSMutableArray array];
         NSUInteger i;
 

@@ -10,6 +10,7 @@
 #import "FindBar.h"
 #import "PageZoom.h"
 #import "ContextMenu.h"
+#import "Localized.h"
 
 @implementation BrowserWindowController (Features)
 - (NSTabView *)tabView        { return _tabView; }
@@ -46,25 +47,25 @@ static NSMenuItem *add(NSMenu *m, NSString *title, SEL sel, NSString *key)
 void BFAddMenuItems(NSMenu *menu)
 {
     /* Edit › Find */
-    NSMenu *edit = submenu(menu, @"Edit", -1);
-    NSMenu *find = [[[NSMenu alloc] initWithTitle:@"Find"] autorelease];
-    add(find, @"Find…", @selector(browserFind:), @"f");
-    add(find, @"Find Next", @selector(browserFindNext:), @"g");
-    add(find, @"Find Previous", @selector(browserFindPrevious:), @"G");
-    add(find, @"Use Selection for Find", @selector(browserUseSelectionForFind:), @"e");
-    NSMenuItem *findItem = add(edit, @"Find", NULL, @"");
+    NSMenu *edit = submenu(menu, LZString(@"Edit"), -1);
+    NSMenu *find = [[[NSMenu alloc] initWithTitle:LZString(@"Find")] autorelease];
+    add(find, LZString(@"Find…"), @selector(browserFind:), @"f");
+    add(find, LZString(@"Find Next"), @selector(browserFindNext:), @"g");
+    add(find, LZString(@"Find Previous"), @selector(browserFindPrevious:), @"G");
+    add(find, LZString(@"Use Selection for Find"), @selector(browserUseSelectionForFind:), @"e");
+    NSMenuItem *findItem = add(edit, LZString(@"Find"), NULL, @"");
     [edit setSubmenu:find forItem:findItem];
 
     /* View, after Edit */
-    NSInteger at = [menu indexOfItemWithTitle:@"Edit"];
-    NSMenu *view = submenu(menu, @"View", at >= 0 ? at + 1 : -1);
-    add(view, @"Zoom In", @selector(browserZoomIn:), @"+");
-    add(view, @"Zoom Out", @selector(browserZoomOut:), @"-");
-    add(view, @"Actual Size", @selector(browserActualSize:), @"0");
+    NSInteger at = [menu indexOfItemWithTitle:LZString(@"Edit")];
+    NSMenu *view = submenu(menu, LZString(@"View"), at >= 0 ? at + 1 : -1);
+    add(view, LZString(@"Zoom In"), @selector(browserZoomIn:), @"+");
+    add(view, LZString(@"Zoom Out"), @selector(browserZoomOut:), @"-");
+    add(view, LZString(@"Actual Size"), @selector(browserActualSize:), @"0");
 
     /* Window, last */
-    NSMenu *window = submenu(menu, @"Window", -1);
-    NSMenuItem *dl = add(window, @"Downloads", @selector(showDownloads:), @"l");
+    NSMenu *window = submenu(menu, LZString(@"Window"), -1);
+    NSMenuItem *dl = add(window, LZString(@"Downloads"), @selector(showDownloads:), @"l");
     [dl setKeyEquivalentModifierMask:NSCommandKeyMask | NSAlternateKeyMask];
     [dl setTarget:[DownloadManager sharedManager]];
 }

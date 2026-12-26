@@ -9,6 +9,7 @@
 #import "URLFetch.h"
 #import "AppearanceMetrics.h"
 #import "SheetControls.h"
+#import "Localized.h"
 #import <AppKit/AppKit.h>
 #import <WebKit/WebKit.h>
 
@@ -156,11 +157,11 @@ void SSPrepareView(WebView *view)
     if (!(self = [super init])) {
         return nil;
     }
-    intro = SCLabel(@"Skip these parts of YouTube videos, as SponsorBlock's contributors marked them:",
+    intro = SCLabel(LZString(@"Skip these parts of YouTube videos, as SponsorBlock's contributors marked them:"),
                     inner, METRICS_FONT_SYSTEM_REGULAR_13);
-    credit = SCLabel(@"Segments from SponsorBlock (sponsor.ajay.app) by its contributors, under "
-                     @"CC BY-NC-SA 4.0. Only the start of a hash of the video goes there, not "
-                     @"which video you watch.", inner, METRICS_FONT_SYSTEM_REGULAR_11);
+    credit = SCLabel(LZString(@"Segments from SponsorBlock (sponsor.ajay.app) by its contributors, under "
+                              @"CC BY-NC-SA 4.0. Only the start of a hash of the video goes there, not "
+                              @"which video you watch."), inner, METRICS_FONT_SYSTEM_REGULAR_11);
     h = METRICS_CONTENT_TOP_MARGIN + NSHeight([intro frame]) + METRICS_SPACE_8
         + [categories count] * METRICS_RADIO_BUTTON_LINE_SPACING + METRICS_SPACE_8
         + NSHeight([credit frame]) + METRICS_BUTTON_VERT_INTERSPACE * 2 + METRICS_BUTTON_HEIGHT
@@ -168,7 +169,7 @@ void SSPrepareView(WebView *view)
     _panel = [[NSPanel alloc] initWithContentRect:NSMakeRect(0, 0, w, h)
                                         styleMask:NSTitledWindowMask | NSClosableWindowMask
                                           backing:NSBackingStoreBuffered defer:YES];
-    [_panel setTitle:@"Skipping in Videos"];
+    [_panel setTitle:LZString(@"Skipping in Videos")];
     [_panel setReleasedWhenClosed:NO];
 
     y = h - METRICS_CONTENT_TOP_MARGIN - NSHeight([intro frame]);
@@ -190,7 +191,7 @@ void SSPrepareView(WebView *view)
     [credit setFrameOrigin:NSMakePoint(m, y)];
     [[_panel contentView] addSubview:credit];
 
-    done = SCButton(@"Done", self, @selector(done:));
+    done = SCButton(LZString(@"Done"), self, @selector(done:));
     [done setKeyEquivalent:@"\r"];
     [done setFrameOrigin:NSMakePoint(w - m - NSWidth([done frame]), METRICS_CONTENT_BOTTOM_MARGIN)];
     [[_panel contentView] addSubview:done];

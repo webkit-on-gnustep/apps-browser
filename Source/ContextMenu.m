@@ -10,6 +10,7 @@
 #import "BrowserFeatures.h"
 #import "Downloads.h"
 #import "SearchEngines.h"
+#import "Localized.h"
 
 /* What is at (x, y), given as fractions of the view: {seen: the page has
  * had the right click, prevented: it handled it itself, link, linkText, image, alt, editable, selection:
@@ -142,7 +143,7 @@ static NSString *shortText(NSString *s, NSUInteger max)
     if (![[name pathExtension] length]) name = [name stringByAppendingPathExtension:@"png"];
 
     NSSavePanel *panel = [NSSavePanel savePanel];
-    [panel setTitle:@"Save Image"];
+    [panel setTitle:LZString(@"Save Image")];
     NSString *dl = [NSHomeDirectory() stringByAppendingPathComponent:@"Downloads"];
     if ([panel runModalForDirectory:dl file:name] == NSOKButton)
         [[DownloadManager sharedManager] downloadURL:url toPath:[panel filename]];
@@ -214,31 +215,31 @@ static NSMenu *menuFor(WebView *w, NSDictionary *info)
     BOOL editable = [[info objectForKey:@"editable"] boolValue];
 
     if ([link length]) {
-        addItem(m, @"Open Link in New Tab", @selector(openLinkInNewTab:), YES);
-        addItem(m, @"Open Link in New Window", @selector(openLinkInNewWindow:), YES);
-        addItem(m, @"Download Linked File", @selector(downloadLinkedFile:), YES);
-        addItem(m, @"Copy Link", @selector(copyLink:), YES);
+        addItem(m, LZString(@"Open Link in New Tab"), @selector(openLinkInNewTab:), YES);
+        addItem(m, LZString(@"Open Link in New Window"), @selector(openLinkInNewWindow:), YES);
+        addItem(m, LZString(@"Download Linked File"), @selector(downloadLinkedFile:), YES);
+        addItem(m, LZString(@"Copy Link"), @selector(copyLink:), YES);
     }
     if ([image length]) {
         if ([m numberOfItems]) [m addItem:[NSMenuItem separatorItem]];
-        addItem(m, @"Save Image…", @selector(saveImage:), YES);
-        addItem(m, @"Copy Image", @selector(copyImage:), YES);
+        addItem(m, LZString(@"Save Image…"), @selector(saveImage:), YES);
+        addItem(m, LZString(@"Copy Image"), @selector(copyImage:), YES);
     }
     if (editable) {
         if ([m numberOfItems]) [m addItem:[NSMenuItem separatorItem]];
-        addItem(m, @"Cut", @selector(cutText:), [sel length] > 0);
-        addItem(m, @"Copy", @selector(copyText:), [sel length] > 0);
-        addItem(m, @"Paste", @selector(pasteText:), YES);
+        addItem(m, LZString(@"Cut"), @selector(cutText:), [sel length] > 0);
+        addItem(m, LZString(@"Copy"), @selector(copyText:), [sel length] > 0);
+        addItem(m, LZString(@"Paste"), @selector(pasteText:), YES);
     } else if ([sel length]) {
         if ([m numberOfItems]) [m addItem:[NSMenuItem separatorItem]];
-        addItem(m, @"Copy", @selector(copySelection:), YES);
-        addItem(m, [NSString stringWithFormat:@"Search %@ for “%@”", SECurrentEngineName(),
+        addItem(m, LZString(@"Copy"), @selector(copySelection:), YES);
+        addItem(m, [NSString stringWithFormat:LZString(@"Search %@ for “%@”"), SECurrentEngineName(),
                        shortText(sel, 28)], @selector(searchSelection:), YES);
     }
     if (![m numberOfItems]) {
-        addItem(m, @"Back", @selector(back:), [w canGoBack]);
-        addItem(m, @"Forward", @selector(forward:), [w canGoForward]);
-        addItem(m, @"Reload", @selector(reloadPage:), YES);
+        addItem(m, LZString(@"Back"), @selector(back:), [w canGoBack]);
+        addItem(m, LZString(@"Forward"), @selector(forward:), [w canGoForward]);
+        addItem(m, LZString(@"Reload"), @selector(reloadPage:), YES);
     }
     return m;
 }

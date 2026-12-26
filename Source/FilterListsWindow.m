@@ -8,6 +8,7 @@
 #import "ContentBlocking.h"
 #import "AppearanceMetrics.h"
 #import "SheetControls.h"
+#import "Localized.h"
 
 static NSString *const kOn = @"On";
 static NSString *const kList = @"Title";
@@ -95,12 +96,12 @@ static NSTextField *label(NSRect frame, NSString *text)
                                           styleMask:NSTitledWindowMask | NSClosableWindowMask
                                                   | NSMiniaturizableWindowMask | NSResizableWindowMask
                                             backing:NSBackingStoreBuffered defer:YES];
-    [_window setTitle:@"Filter Lists"];
+    [_window setTitle:LZString(@"Filter Lists")];
     [_window setReleasedWhenClosed:NO];
     [_window setMinSize:NSMakeSize(w, 300)];
 
     /* The window's row: what is in force, and updating it, at the right. */
-    _update = [self _button:@"Update Now" action:@selector(updateNow:) x:0];
+    _update = [self _button:LZString(@"Update Now") action:@selector(updateNow:) x:0];
     [_update setFrameOrigin:NSMakePoint(w - m - NSWidth([_update frame]), METRICS_CONTENT_BOTTOM_MARGIN)];
     [_update setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
     _status = [label(NSMakeRect(m, METRICS_CONTENT_BOTTOM_MARGIN + 1,
@@ -114,15 +115,15 @@ static NSTextField *label(NSRect frame, NSString *text)
        outlines make one line. */
     y = METRICS_CONTENT_BOTTOM_MARGIN + METRICS_BUTTON_HEIGHT + METRICS_BUTTON_VERT_INTERSPACE;
     add = [self _square:@"+" action:@selector(addList:) x:m y:y];
-    [add setToolTip:@"Add a filter list by its address"];
+    [add setToolTip:LZString(@"Add a filter list by its address")];
     _remove = [self _square:@"-" action:@selector(removeList:) x:NSMaxX([add frame]) - 1 y:y];
-    [_remove setToolTip:@"Remove the chosen list of your own"];
+    [_remove setToolTip:LZString(@"Remove the chosen list of your own")];
     [_remove setEnabled:NO];
     y += METRICS_BUTTON_HEIGHT;
 
     top = h - METRICS_CONTENT_TOP_MARGIN - 18;
     intro = label(NSMakeRect(m, top, inner, 18),
-                  @"Ads, trackers and malware are blocked with these lists, as in uBlock Origin:");
+                  LZString(@"Ads, trackers and malware are blocked with these lists, as in uBlock Origin:"));
     [intro setAutoresizingMask:NSViewWidthSizable | NSViewMinYMargin];
     [[_window contentView] addSubview:intro];
 
@@ -132,15 +133,15 @@ static NSTextField *label(NSRect frame, NSString *text)
     [scroll setBorderType:NSBezelBorder];
     [scroll setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
     _table = [[NSTableView alloc] initWithFrame:[[scroll contentView] bounds]];
-    on = [self _column:kOn title:@"On" width:36];
+    on = [self _column:kOn title:LZString(@"On") width:36];
     box = [[[NSButtonCell alloc] init] autorelease];
     [box setButtonType:NSSwitchButton];
     [box setTitle:@""];
     [on setDataCell:box];
     [on setEditable:YES];
-    [self _column:kList title:@"List" width:inner - 36 - 110 - 140 - 30];
-    [self _column:kGroup title:@"Kind" width:110];
-    [self _column:kUpdated title:@"Updated" width:140];
+    [self _column:kList title:LZString(@"List") width:inner - 36 - 110 - 140 - 30];
+    [self _column:kGroup title:LZString(@"Kind") width:110];
+    [self _column:kUpdated title:LZString(@"Updated") width:140];
     [_table setDataSource:(id)self];
     [_table setDelegate:(id)self];
     [_table setAllowsEmptySelection:YES];
@@ -206,7 +207,7 @@ static NSTextField *label(NSRect frame, NSString *text)
 
     (void)sender;
     if (!_addSheet) {
-        prompt = SCLabel(@"Address of a filter list in uBlock Origin's or a hosts file's format:",
+        prompt = SCLabel(LZString(@"Address of a filter list in uBlock Origin's or a hosts file's format:"),
                          inner, METRICS_FONT_SYSTEM_REGULAR_13);
         h = METRICS_CONTENT_TOP_MARGIN + NSHeight([prompt frame]) + METRICS_BUTTON_VERT_INTERSPACE
             + METRICS_TEXT_INPUT_FIELD_HEIGHT + METRICS_CONTENT_BOTTOM_MARGIN + METRICS_BUTTON_HEIGHT
@@ -222,12 +223,12 @@ static NSTextField *label(NSRect frame, NSString *text)
             NSMakeRect(m, y, inner, METRICS_TEXT_INPUT_FIELD_HEIGHT)];
         [[_addField cell] setPlaceholderString:@"https://"];
         [[_addSheet contentView] addSubview:_addField];
-        ok = SCButton(@"Add", self, @selector(addSheetDone:));
+        ok = SCButton(LZString(@"Add"), self, @selector(addSheetDone:));
         [ok setTag:NSOKButton];
         [ok setKeyEquivalent:@"\r"];
         [ok setFrameOrigin:NSMakePoint(w - m - NSWidth([ok frame]), METRICS_CONTENT_BOTTOM_MARGIN)];
         [[_addSheet contentView] addSubview:ok];
-        cancel = SCButton(@"Cancel", self, @selector(addSheetDone:));
+        cancel = SCButton(LZString(@"Cancel"), self, @selector(addSheetDone:));
         [cancel setTag:NSCancelButton];
         [cancel setKeyEquivalent:@"\e"];
         [cancel setFrameOrigin:NSMakePoint(NSMinX([ok frame]) - METRICS_BUTTON_HORIZ_INTERSPACE
@@ -274,9 +275,13 @@ static NSTextField *label(NSRect frame, NSString *text)
             return [list objectForKey:@"Error"];
         }
         if (!updated) {
-            return [[list objectForKey:kOn] boolValue] ? @"Not yet" : @"";
+            return [[list objectForKey:kOn] boolValue] ? LZString(@"Not yet") : @"";
         }
         return [updated descriptionWithCalendarFormat:@"%Y-%m-%d %H:%M" timeZone:nil locale:nil];
+    }
+    /* The groups of Resources/FilterLists.plist, and Custom. */
+    if ([identifier isEqualToString:kGroup]) {
+        return LZString([list objectForKey:kGroup]);
     }
     return [list objectForKey:identifier];
 }

@@ -7,6 +7,7 @@
 #import "BrowserWindowController.h"
 #import "BrowserTab.h"
 #import "BrowserFeatures.h"
+#import "Localized.h"
 
 /* Safari's steps. */
 static const double zoomSteps[] = {
@@ -74,7 +75,7 @@ void PZApplyZoom(WebView *w)
     setZoomFor(site, z);
     setPageZoom(w, z);
     [[self statusBar] setText:
-        [NSString stringWithFormat:@"Zoom %d%%", (int)(z * 100 + 0.5)]];
+        [NSString stringWithFormat:LZString(@"Zoom %d%%"), (int)(z * 100 + 0.5)]];
 }
 
 - (void)browserZoomIn:(id)sender     { (void)sender; [self _zoomStep:1]; }

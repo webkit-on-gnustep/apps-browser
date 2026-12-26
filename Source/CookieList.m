@@ -6,6 +6,7 @@
 
 #import "CookieList.h"
 #import "SiteData.h"
+#import "Localized.h"
 #import <WebKit/WebKit.h>
 
 static NSString *const kName = @"Name";
@@ -37,14 +38,14 @@ static NSString *const kKeep = @"Keep";
     [_scroll setHasVerticalScroller:YES];
     [_scroll setBorderType:NSBezelBorder];
     _table = [[NSTableView alloc] initWithFrame:[[_scroll contentView] bounds]];
-    keep = [self _column:kKeep title:@"Keep" width:40];
+    keep = [self _column:kKeep title:LZString(@"Keep") width:40];
     box = [[[NSButtonCell alloc] init] autorelease];
     [box setButtonType:NSSwitchButton];
     [box setTitle:@""];
     [keep setDataCell:box];
     [keep setEditable:YES];
-    [self _column:kName title:@"Name" width:NSWidth(frame) - 40 - 150 - 30];
-    [self _column:kUntil title:@"Expires" width:150];
+    [self _column:kName title:LZString(@"Name") width:NSWidth(frame) - 40 - 150 - 30];
+    [self _column:kUntil title:LZString(@"Expires") width:150];
     [_table setDataSource:(id)self];
     [_table setDelegate:(id)self];
     [_table setAllowsEmptySelection:YES];
@@ -128,7 +129,7 @@ static NSString *const kKeep = @"Keep";
         return [c name];
     }
     if ([c isSessionOnly] || ![c expiresDate]) {
-        return @"When Browser quits";
+        return LZString(@"When Browser quits");
     }
     return [NSDateFormatter localizedStringFromDate:[c expiresDate]
                                           dateStyle:NSDateFormatterMediumStyle

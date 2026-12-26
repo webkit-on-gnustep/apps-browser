@@ -19,7 +19,9 @@ typedef enum {
 
 /* The permissions a site can be asked about, in the order they are shown. */
 NSArray *PMPermissions(void);   /* NSNumber of WebPermissions, one bit each */
+/* The name answers are stored under, and the one that is shown. */
 NSString *PMNameOfPermission(WebPermissions permission);
+NSString *PMTitleOfPermission(WebPermissions permission);
 
 PMDecision PMDecisionForSite(NSString *site, WebPermissions permission);
 /* Every site with an answer remembered for some permission. */

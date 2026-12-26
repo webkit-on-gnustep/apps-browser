@@ -10,6 +10,7 @@
 #import "BrowserTab.h"
 #import "AppearanceMetrics.h"
 #import "SheetControls.h"
+#import "Localized.h"
 
 @interface BrowserTab (PageDialogs)
 @end
@@ -18,8 +19,8 @@ static NSString *askerOf(WebView *view)
 {
     NSString *host = [[NSURL URLWithString:[view mainFrameURL]] host];
 
-    return [host length] ? [NSString stringWithFormat:@"The page at %@ says:", host]
-                         : @"This page says:";
+    return [host length] ? [NSString stringWithFormat:LZString(@"The page at %@ says:"), host]
+                         : LZString(@"This page says:");
 }
 
 /* A question with text fields under it, which NSAlert here cannot hold:
@@ -143,7 +144,7 @@ static void runSheetAndWait(NSWindow *sheet, NSWindow *window)
     [okButton setFrameOrigin:NSMakePoint(w - METRICS_CONTENT_SIDE_MARGIN - NSWidth([okButton frame]), y)];
     [okButton setTag:1];
     [okButton setKeyEquivalent:@"\r"];
-    cancelButton = SCButton(@"Cancel", panel, @selector(answer:));
+    cancelButton = SCButton(LZString(@"Cancel"), panel, @selector(answer:));
     [cancelButton setFrameOrigin:NSMakePoint(NSMinX([okButton frame]) - METRICS_BUTTON_HORIZ_INTERSPACE
                                              - NSWidth([cancelButton frame]), y)];
     [cancelButton setKeyEquivalent:@"\e"];
@@ -223,7 +224,7 @@ static NSInteger runAlertSheet(NSAlert *alert, NSWindow *window)
     [alert setMessageText:askerOf(sender)];
     [alert setInformativeText:message];
     [alert addButtonWithTitle:@"OK"];
-    [alert addButtonWithTitle:@"Cancel"];
+    [alert addButtonWithTitle:LZString(@"Cancel")];
     return runAlertSheet(alert, [sender window]) == NSAlertFirstButtonReturn;
 }
 
@@ -248,11 +249,11 @@ static NSInteger runAlertSheet(NSAlert *alert, NSWindow *window)
 
     (void)message;
     (void)frame;
-    [alert setMessageText:@"Leave this page?"];
-    [alert setInformativeText:@"Changes you made on it may not be saved."];
+    [alert setMessageText:LZString(@"Leave this page?")];
+    [alert setInformativeText:LZString(@"Changes you made on it may not be saved.")];
     /* Staying is the default: Return must not lose what the user typed. */
-    [alert addButtonWithTitle:@"Stay on Page"];
-    [alert addButtonWithTitle:@"Leave Page"];
+    [alert addButtonWithTitle:LZString(@"Stay on Page")];
+    [alert addButtonWithTitle:LZString(@"Leave Page")];
     return runAlertSheet(alert, [sender window]) == NSAlertSecondButtonReturn;
 }
 
@@ -267,23 +268,23 @@ static NSInteger runAlertSheet(NSAlert *alert, NSWindow *window)
 {
     NSString *where = port && port != 80 && port != 443
         ? [NSString stringWithFormat:@"%@:%ld", host, (long)port] : host;
-    NSString *title = isProxy ? [NSString stringWithFormat:@"Log In to the Proxy %@", where]
-                              : [NSString stringWithFormat:@"Log In to %@", where];
+    NSString *title = isProxy ? [NSString stringWithFormat:LZString(@"Log In to the Proxy %@"), where]
+                              : [NSString stringWithFormat:LZString(@"Log In to %@"), where];
     NSString *message = previousFailureCount
-        ? @"The user name or password was not accepted. Try again."
-        : [realm length] ? [NSString stringWithFormat:@"The site says: \u201c%@\u201d", realm]
-                         : @"The site asks for a user name and password.";
+        ? LZString(@"The user name or password was not accepted. Try again.")
+        : [realm length] ? [NSString stringWithFormat:LZString(@"The site says: “%@”"), realm]
+                         : LZString(@"The site asks for a user name and password.");
     NSArray *answers;
 
     answers = [AskPanel askWithTitle:title message:message
                               fields:[NSArray arrayWithObjects:
                                   [NSDictionary dictionaryWithObjectsAndKeys:
-                                      @"User name:", @"label", @"", @"value", nil],
+                                      LZString(@"User name:"), @"label", @"", @"value", nil],
                                   [NSDictionary dictionaryWithObjectsAndKeys:
-                                      @"Password:", @"label", @"", @"value",
+                                      LZString(@"Password:"), @"label", @"", @"value",
                                       [NSNumber numberWithBool:YES], @"secure", nil],
                                   nil]
-                             okTitle:@"Log In"
+                             okTitle:LZString(@"Log In")
                             onWindow:[sender window]];
     if (!answers) {
         return nil;
