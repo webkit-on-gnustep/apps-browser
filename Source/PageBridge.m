@@ -5,10 +5,11 @@
  */
 
 #import "PageBridge.h"
+#import "WebApp.h"
 
 static NSString *resource(NSString *name)
 {
-    NSString *path = [[NSBundle mainBundle] pathForResource:name ofType:@"js"];
+    NSString *path = WAPathForResource(name, @"js");
     NSString *source = path ? [NSString stringWithContentsOfFile:path
                                                         encoding:NSUTF8StringEncoding
                                                            error:NULL] : nil;

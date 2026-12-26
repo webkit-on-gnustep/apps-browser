@@ -7,6 +7,7 @@
 #import "WebSerial.h"
 #import "PageBridge.h"
 #import "SiteData.h"
+#import "WebApp.h"
 
 #include "WakeQueue.h"
 #include "WebSerialAccess.h"
@@ -656,7 +657,7 @@ static void openWithSudo(NSString *path, NSString *group, BOOL addToGroup,
                          void (^done)(int fd, NSString *failure),
                          void (^groupFailed)(NSString *failure))
 {
-    NSString *helper = [[NSBundle mainBundle] pathForResource:@"SerialPortOpener" ofType:nil];
+    NSString *helper = WAPathForResource(@"SerialPortOpener", nil);
     struct passwd *pw = getpwuid(getuid());
     const char *askpass = getenv("SUDO_ASKPASS");
     WSCommand commands[WS_MAX_COMMANDS];

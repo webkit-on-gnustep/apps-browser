@@ -35,6 +35,11 @@ BOOL WAIsWebApp(void);
 NSString *WAStartURL(void);
 NSString *WAName(void);
 
+/* The path of a file in Browser's Resources, or nil. A web app has only its
+   icon in its own: what Browser reads as it runs comes from the Browser.app
+   the web app was made from. */
+NSString *WAPathForResource(NSString *name, NSString *type);
+
 /* A web app's start script put its Browser's WebKit first in
    LD_LIBRARY_PATH: put it back as it was, so nothing the web app starts
    inherits it. Call first thing in main(). */

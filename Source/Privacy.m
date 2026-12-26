@@ -5,6 +5,7 @@
  */
 
 #import "Privacy.h"
+#import "WebApp.h"
 #import <WebKit/WebKit.h>
 
 static NSString *const kTrackingKey = @"PreventCrossSiteTracking";
@@ -114,7 +115,7 @@ void PRPreparePages(WebView *view)
     if (!PRKeepsAutoplayQuiet()) {
         return;
     }
-    path = [[NSBundle mainBundle] pathForResource:@"AudioResume" ofType:@"js"];
+    path = WAPathForResource(@"AudioResume", @"js");
     source = path ? [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding
                                                   error:NULL] : nil;
     if (!source) {

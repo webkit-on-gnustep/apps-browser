@@ -9,6 +9,7 @@
 #import "URLFetch.h"
 #import "AppearanceMetrics.h"
 #import "SheetControls.h"
+#import "WebApp.h"
 #import <AppKit/AppKit.h>
 #import <WebKit/WebKit.h>
 
@@ -117,7 +118,7 @@ void SSPrepareView(WebView *view)
         return;
     }
     if (!source) {
-        NSString *path = [[NSBundle mainBundle] pathForResource:@"SponsorSkip" ofType:@"js"];
+        NSString *path = WAPathForResource(@"SponsorSkip", @"js");
         source = [[NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding
                                                error:NULL] retain];
         if (!source) {

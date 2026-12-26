@@ -77,6 +77,14 @@ static NSString *WABrowserBundle(void)
     return nil;
 }
 
+NSString *WAPathForResource(NSString *name, NSString *type)
+{
+    NSString *browser = WAIsWebApp() ? WABrowserBundle() : nil;
+    NSBundle *bundle = browser ? [NSBundle bundleWithPath:browser] : [NSBundle mainBundle];
+
+    return [bundle pathForResource:name ofType:type];
+}
+
 /* ---- A web app's programs (nextbsd/nextbsd#893) ----
    Software builds Browser for each architecture NextBSD runs on
    (nextbsd/nextbsd#839): Browser.app/Browser is then a launcher script and

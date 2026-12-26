@@ -335,7 +335,7 @@ static NSString *escapeHTML(NSString *s)
 - (void)openTestPage:(id)s
 {
     NSString *name = [s representedObject];
-    NSString *path = [[NSBundle mainBundle] pathForResource:name ofType:@"html"];
+    NSString *path = WAPathForResource(name, @"html");
     NSString *html = path ? [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding
                                                          error:NULL] : nil;
     BrowserTab *tab;
