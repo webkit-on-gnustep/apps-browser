@@ -11,6 +11,7 @@
 #import "BrowserWindowController.h"
 #import "BrowserTab.h"
 #import "Localized.h"
+#import "WebApp.h"
 #import <AppKit/AppKit.h>
 #import <WebKit/WebKit.h>
 
@@ -88,7 +89,7 @@ static NSArray *CBCatalog(void)
     static NSArray *catalog;
 
     if (!catalog) {
-        NSString *path = [[NSBundle mainBundle] pathForResource:@"FilterLists" ofType:@"plist"];
+        NSString *path = WAPathForResource(@"FilterLists", @"plist");
         catalog = [[NSArray arrayWithContentsOfFile:path] retain];
         if (![catalog count]) {
             [NSException raise:NSInternalInconsistencyException
@@ -212,7 +213,7 @@ NSString *CBScriptletsSource(NSArray *calls)
     NSData *json = [NSJSONSerialization dataWithJSONObject:calls options:0 error:NULL];
 
     if (!library) {
-        NSString *path = [[NSBundle mainBundle] pathForResource:@"Scriptlets" ofType:@"js"];
+        NSString *path = WAPathForResource(@"Scriptlets", @"js");
         library = [[NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:NULL] retain];
         if (!library) {
             [NSException raise:NSInternalInconsistencyException
